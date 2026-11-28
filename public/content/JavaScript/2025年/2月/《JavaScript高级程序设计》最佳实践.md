@@ -1,7 +1,7 @@
 ---
 title: 《JavaScript高级程序设计》最佳实践
 date: 2025-02-22
-cover: /img/d7.webp
+cover: /img/d1.webp
 desc: 《JavaScript高级程序设计》最佳实践
 tags: [JavaScript]
 sticky: false
