@@ -71,7 +71,15 @@ const prefersReducedMotion = () =>
  * 挂载雪景，返回销毁函数。
  * 只应调用一次；调用前若已有实例，请先销毁。
  */
+/** 已挂载的雪的清理函数；非 null 表示已经在跑，避免重复创建 canvas 和 rAF 循环 */
+let mounted: (() => void) | null = null
+
+/**
+ * 挂载雪景。重复调用只会生效一次 ——
+ * 每次调用都会新建 canvas 并启动一个 rAF 循环，重复调用等于叠了好几层，非常耗帧。
+ */
 export function initSnow(): () => void {
+  if (mounted) return mounted
   // 尊重"减少动画"偏好：干脆不画，比画一张静止的雪更省事
   if (prefersReducedMotion()) return () => {}
 
@@ -215,12 +223,15 @@ export function initSnow(): () => void {
   document.addEventListener('visibilitychange', onVisibility)
   window.addEventListener('resize', onResize, { passive: true })
 
-  // 返回销毁函数
-  return () => {
+  // 返回销毁函数，并记录到 mounted
+  const dispose = () => {
+    mounted = null
     stop()
     document.removeEventListener('visibilitychange', onVisibility)
     window.removeEventListener('resize', onResize)
     canvas.remove()
     flakes = []
   }
+  mounted = dispose
+  return dispose
 }
