@@ -61,8 +61,13 @@ export default function vitePluginCdn(base:string): Plugin {
         <script src="${base}wf_public.js"></script>
         `;
 
-        const scriptReplace = '<script replace />';
-        html = html.replace(scriptReplace, originalScriptTag);
+        // 用正则而不是精确字符串：index.html 里的占位符可能带缩进/换行，
+        // 精确匹配一旦格式变动就会静默失败，导致入口脚本注入不进去、页面卡在 Loading。
+        const scriptReplaceRe = /<script\s+replace\s*\/>/i;
+        if (!scriptReplaceRe.test(html)) {
+          console.warn('[vite-plugin-cdn] no <script replace /> placeholder found');
+        }
+        html = html.replace(scriptReplaceRe, originalScriptTag);
 
         return html;
       }
