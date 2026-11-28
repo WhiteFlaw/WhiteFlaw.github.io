@@ -399,35 +399,20 @@ const loading = ref(true)
 // 拉取失败（限流 / 断网）就保持空列表，不显示这一块，也不报错打扰用户。
 interface CommitItem { date: string; text: string; url: string; author: string; avatar: string }
 const changelog = ref<CommitItem[]>([])
-const GITHUB_REPO = 'WhiteFlaw/WhiteFlaw.github.io'
 
 const loadChangelog = async () => {
-  // 清掉历史版本留下的缓存，免得旧数据一直躺在那儿
+  // 清掉历史版本留下的 localStorage 缓存，免得旧数据一直躺着
   try { localStorage.removeItem('whiteflaw_blog_changelog') } catch { /* ignore */ }
 
-  // 不做本地缓存，每次进页面都重新拉。
-  // 代价是 GitHub 未认证 API 每小时只有 60 次额度，刷得太勤会 403 ——
-  // 那种情况下列表会空着，等额度恢复就好。
+  // 读构建时生成的静态 JSON，不再直连 GitHub API。
+  // 之前直连会撞上未认证 API 每小时 60 次的限制（按 IP），
+  // 刷几次就 403，整块模块消失。
   try {
-    // 多要几条，因为下面要滤掉合并提交
-    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/commits?per_page=12`)
+    const base = getEnvVariable('VITE_BASE') || '/'
+    const res = await fetch(`${base}generated/changelog.json`, { cache: 'no-store' })
     if (!res.ok) return
     const data = await res.json()
-    if (!Array.isArray(data)) return
-
-    changelog.value = data
-      .map((c: any) => ({
-        date: String(c?.commit?.author?.date ?? c?.commit?.committer?.date ?? '').slice(0, 10),
-        // 合并请求的提交信息通常有换行，只显示第一行
-        text: String(c?.commit?.message ?? '').split('\n')[0] ?? '',
-        url: String(c?.html_url ?? ''),
-        // author 为 null 表示提交者邮箱没关联到 GitHub 账号，退回提交里的姓名
-        author: String(c?.author?.login ?? c?.commit?.author?.name ?? ''),
-        avatar: String(c?.author?.avatar_url ?? ''),
-      }))
-      // 合并提交标题没有信息量，滤掉
-      .filter((c: CommitItem) => c.text && !/^Merge\s+(pull request|branch|remote-tracking)/i.test(c.text))
-      .slice(0, 8)
+    if (Array.isArray(data)) changelog.value = data
   } catch { /* 静默失败 */ }
 }
 const isMobileMenuOpen = ref(false)

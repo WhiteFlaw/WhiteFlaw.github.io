@@ -14,6 +14,7 @@ import {getCDN} from './package/build_cdn'
 import vitePluginCdn from './package/vite-plugin-cdn'
 import {createHtmlPlugin} from 'vite-plugin-html'
 import htmlDataPlugin from './package/vite-plugin-html-data'
+import changelogPlugin from './package/vite-plugin-changelog'
 import { rssPlugin } from './package/vite-plugin-rss'
 import { sitemapPlugin } from './package/vite-plugin-sitemap'
 import {VitePWA} from 'vite-plugin-pwa'
@@ -199,6 +200,7 @@ export default defineConfig((config) => {
             createHtmlPlugin({ minify: true }),
             isProduction&&versionPlugin (),
             autoPasswordHashPlugin(),
+            changelogPlugin({ repo: 'WhiteFlaw/WhiteFlaw.github.io' }),
             rssPlugin(),
             sitemapPlugin(),
         ].filter(Boolean),
