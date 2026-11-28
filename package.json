@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "build": "vue-tsc -b && vite build && node scripts/check-build.mjs",
     "preview": "vite preview",
     "gen:encrypt-key": "node scripts/generate-encryption-key.cjs",
     "lint": "eslint . --fix",
@@ -13,7 +13,8 @@
     "format": "prettier --write \"src/**/*.{vue,ts,js,css,json}\"",
     "format:check": "prettier --check \"src/**/*.{vue,ts,js,css,json}\"",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "check:build": "node scripts/check-build.mjs"
   },
   "dependencies": {
     "@vueuse/core": "^14.3.0",
