@@ -43,11 +43,9 @@ export const lenis = new Lenis({
     lerp: 0.1
 })
 
-function raf(t: number) {
-    lenis.raf(t)
-    requestAnimationFrame(raf)
-}
-requestAnimationFrame(raf)
+// 注意：Lenis 配置里已开 autoRaf: true，它内部会自己跑 requestAnimationFrame。
+// 这里不能再手动 raf 循环 —— 否则 lenis.raf() 每帧被调用两次，平滑滚动的计算量翻倍，
+// 而且多出一个永远空转的 rAF 循环，这是之前帧率低的直接原因。
 
 // 更好的主题管理
 function initializeTheme() {

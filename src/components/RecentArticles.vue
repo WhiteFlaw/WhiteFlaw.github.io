@@ -1,5 +1,5 @@
 <template>
-  <div class="p-5">
+  <div class="p-5 flex flex-col flex-1 min-h-0">
     <div class="flex justify-between items-center mb-5">
       <h3 class="text-lg font-bold flex items-center gap-2 theme-title">
         <IconCarbonRecentlyViewed class="w-5 h-5 text-cyber-500" />
@@ -21,7 +21,7 @@
       </p>
     </div>
     
-    <div v-else data-lenis-prevent class="space-y-3 h-[240px] overflow-y-auto pr-1 toc-scrollbar">
+    <div v-else data-lenis-prevent class="space-y-3 flex-1 min-h-0 overflow-y-auto pr-1 toc-scrollbar">
       <router-link
         v-for="article in recentArticles"
         :key="article.path"

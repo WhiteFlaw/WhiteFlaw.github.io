@@ -288,12 +288,13 @@
 
 
             <!-- 最新文章：同样限高 240px，与上面等高 -->
-            <div class="flex-1 min-h-0 p-5 flex flex-col">
+            <div class="flex-shrink-0 p-5 pt-4 flex flex-col">
               <h3 class="text-lg font-bold mb-4 flex items-center gap-2 theme-title">
                 <IconCarbonRecentlyViewed class="w-5 h-5 text-cyber-500" />
                 {{ t('latestPosts') }}
               </h3>
-              <div data-lenis-prevent class="flex-1 min-h-0 space-y-2 overflow-y-auto pr-2 toc-scrollbar">
+              <div class="bg-gray-50 theme-panel rounded-xl p-4">
+              <div data-lenis-prevent class="space-y-2 h-[240px] overflow-y-auto pr-2 toc-scrollbar">
                 <router-link
                     v-for="(post, i) in latestPosts"
                     :key="post.path"
@@ -315,6 +316,7 @@
                     </p>
                   </div>
                 </router-link>
+              </div>
               </div>
             </div>
           </div>
