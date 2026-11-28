@@ -25,10 +25,10 @@
     }
     </script>
 
-  <!-- PWA Manifest -->
-  <% if (process.env.NODE_ENV==='production' ) { %>
-    <link rel="manifest" href="/manifest.webmanifest">
-    <% } %>
+  <!-- PWA Manifest（仅生产环境） -->
+  <!-- @WF_PROD_START@ -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <!-- @WF_PROD_END@ -->
       <meta name="theme-color" content="#0a0514" />
 </head>
 <style>
@@ -169,20 +169,17 @@
     <div style="text-align: center">请开启 JavaScript</div>
   </noscript>
   <script type="module" src="/src/main.ts"></script>
-  <script>  window.WF_BLOG_NAV_NAME = '<%= WF_BLOG_NAV_NAME %>';
-    window.WF_BLOG_TREE_NAME = '<%= WF_BLOG_TREE_NAME %>';
+  <script>
+    window.WF_BLOG_NAV_NAME = "@WF_NAV_NAME@";
+    window.WF_BLOG_TREE_NAME = "@WF_TREE_NAME@";
   </script>
-  <% if (cdn) { %>
-    <script>
-  <% for (const item of global_cdn) { %><%- item %>
-  <% } %>
-  // 定义资源列表
-  const mainJs = [<% for (const item of mainJsList) { %> `<%= item %>`,<% } %>];
-      const cssResources = [<% for (const item of cssList) { %> `<%= item %>`,<% } %>];
-      const jsResources = [<% for (const item of jsList) { %> `<%= item %>`,<% } %>];
-    </script>
-    <script replace />
-    <% } %>
+  <!-- CDN 资源列表：生产环境注入，内容由 vite-plugin-html-data 生成 -->
+  <!-- @WF_CDN_START@ -->
+  <script>
+    // @WF_CDN_CONFIG@
+  </script>
+  <script replace />
+  <!-- @WF_CDN_END@ -->
       <script>
         (function () {
           let progress = 0;

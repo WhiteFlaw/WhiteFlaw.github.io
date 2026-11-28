@@ -13,6 +13,7 @@ import {ViteImageOptimizer} from 'vite-plugin-image-optimizer'
 import {getCDN} from './package/build_cdn'
 import vitePluginCdn from './package/vite-plugin-cdn'
 import {createHtmlPlugin} from 'vite-plugin-html'
+import htmlDataPlugin from './package/vite-plugin-html-data'
 import { rssPlugin } from './package/vite-plugin-rss'
 import { sitemapPlugin } from './package/vite-plugin-sitemap'
 import {VitePWA} from 'vite-plugin-pwa'
@@ -184,21 +185,18 @@ export default defineConfig((config) => {
                 externals: cdnConfig.global
             }),
             openCdn && vitePluginCdn(base),
-            createHtmlPlugin({
-                minify: true,
-                // template: './index.html',
-                inject: {
-                    data: {
-                        cdn: isProduction,
-                        global_cdn: cdnConfig.global_cdn || [],
-                        cssList: cdnConfig.css || [],
-                        mainJsList: cdnConfig.mainJs || [],
-                        jsList: cdnConfig.js || [],
-                        WF_BLOG_NAV_NAME,
-                        WF_BLOG_TREE_NAME
-                    }
-                }
+            // 纯 HTML 占位符注入（替代 EJS 模板）
+            htmlDataPlugin({
+                isProd: isProduction,
+                navName: WF_BLOG_NAV_NAME,
+                treeName: WF_BLOG_TREE_NAME,
+                globalCdn: cdnConfig.global_cdn || [],
+                mainJs: cdnConfig.mainJs || [],
+                js: cdnConfig.js || [],
+                css: cdnConfig.css || [],
             }),
+            // 只保留 HTML 压缩，不再用它的 EJS 注入
+            createHtmlPlugin({ minify: true }),
             isProduction&&versionPlugin (),
             autoPasswordHashPlugin(),
             rssPlugin(),
