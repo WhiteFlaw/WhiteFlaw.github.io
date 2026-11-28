@@ -400,44 +400,34 @@ const loading = ref(true)
 interface CommitItem { date: string; text: string; url: string; author: string; avatar: string }
 const changelog = ref<CommitItem[]>([])
 const GITHUB_REPO = 'WhiteFlaw/WhiteFlaw.github.io'
-const CHANGELOG_CACHE_KEY = 'whiteflaw_blog_changelog'
-const CHANGELOG_TTL = 1000 * 60 * 30
 
 const loadChangelog = async () => {
-  // 1. 先看缓存
-  try {
-    const raw = localStorage.getItem(CHANGELOG_CACHE_KEY)
-    if (raw) {
-      const { at, items } = JSON.parse(raw)
-      if (Array.isArray(items) && Date.now() - at < CHANGELOG_TTL) {
-        changelog.value = items
-        return
-      }
-    }
-  } catch { /* 缓存损坏就当没有 */ }
+  // 清掉历史版本留下的缓存，免得旧数据一直躺在那儿
+  try { localStorage.removeItem('whiteflaw_blog_changelog') } catch { /* ignore */ }
 
-  // 2. 再请 GitHub（多要几条，因为下面要滤掉合并提交）
+  // 不做本地缓存，每次进页面都重新拉。
+  // 代价是 GitHub 未认证 API 每小时只有 60 次额度，刷得太勤会 403 ——
+  // 那种情况下列表会空着，等额度恢复就好。
   try {
+    // 多要几条，因为下面要滤掉合并提交
     const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/commits?per_page=12`)
     if (!res.ok) return
     const data = await res.json()
     if (!Array.isArray(data)) return
 
-    changelog.value = data.map((c: any) => ({
-      date: String(c?.commit?.author?.date ?? c?.commit?.committer?.date ?? '').slice(0, 10),
-      // 合并请求的提交信息通常有换行，只显示第一行
-      // noUncheckedIndexedAccess 下 split()[0] 是 string | undefined，补个兜底
-      text: String(c?.commit?.message ?? '').split('\n')[0] ?? '',
-      url: String(c?.html_url ?? ''),
-      // author 为 null 表示提交者邮箱没关联到 GitHub 账号，退回提交里的姓名
-      author: String(c?.author?.login ?? c?.commit?.author?.name ?? ''),
-      avatar: String(c?.author?.avatar_url ?? ''),
-    }))
-      // 合并提交（Merge pull request / Merge branch）标题没有信息量，滤掉，只留实际改动
+    changelog.value = data
+      .map((c: any) => ({
+        date: String(c?.commit?.author?.date ?? c?.commit?.committer?.date ?? '').slice(0, 10),
+        // 合并请求的提交信息通常有换行，只显示第一行
+        text: String(c?.commit?.message ?? '').split('\n')[0] ?? '',
+        url: String(c?.html_url ?? ''),
+        // author 为 null 表示提交者邮箱没关联到 GitHub 账号，退回提交里的姓名
+        author: String(c?.author?.login ?? c?.commit?.author?.name ?? ''),
+        avatar: String(c?.author?.avatar_url ?? ''),
+      }))
+      // 合并提交标题没有信息量，滤掉
       .filter((c: CommitItem) => c.text && !/^Merge\s+(pull request|branch|remote-tracking)/i.test(c.text))
       .slice(0, 8)
-
-    localStorage.setItem(CHANGELOG_CACHE_KEY, JSON.stringify({ at: Date.now(), items: changelog.value }))
   } catch { /* 静默失败 */ }
 }
 const isMobileMenuOpen = ref(false)
