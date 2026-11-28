@@ -174,7 +174,7 @@
   </script>
   <% if (cdn) { %>
     <script>
-  <% for (const item of global_cdn) { %><% - item %>
+  <% for (const item of global_cdn) { %><%- item %>
   <% } %>
   // 定义资源列表
   const mainJs = [<% for (const item of mainJsList) { %> `<%= item %>`,<% } %>];
