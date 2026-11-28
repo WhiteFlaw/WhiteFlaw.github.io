@@ -54,7 +54,7 @@ function buildCdnScript(data: HtmlData): string {
 function applyBlocks(html: string, data: HtmlData): string {
   return html.replace(
     /<!--\s*@WF_(\w+)_START@\s*-->([\s\S]*?)<!--\s*@WF_\1_END@\s*-->/g,
-    (_match, name: string, body: string) => {
+    (_match, _name: string, body: string) => {
       // 目前只有 PROD 和 CDN 两种块，开发环境都该删掉
       if (data.isProd) return body
       return ''
