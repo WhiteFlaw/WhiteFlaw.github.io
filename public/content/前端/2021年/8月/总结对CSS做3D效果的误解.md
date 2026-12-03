@@ -2,8 +2,8 @@
 title: 总结对CSS做3D效果的误解
 date: 2021-08-13
 cover: /img/d4.webp
-desc: 总结对CSS做3D效果的误解
-tags: [CSS, 前端]
+desc: "perspective-origin 只管观看方位，transform 的坐标轴会跟着元素自身转，配上 preserve-3d 才有真正的纵深效果。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

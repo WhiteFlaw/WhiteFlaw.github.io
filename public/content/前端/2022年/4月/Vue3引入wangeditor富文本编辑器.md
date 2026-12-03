@@ -2,8 +2,8 @@
 title: Vue3引入wangeditor富文本编辑器
 date: 2022-04-28
 cover: /img/d6.webp
-desc: Vue3引入wangeditor富文本编辑器
-tags: [Vue, 前端]
+desc: "想在网页里直接写文章，装上 wangeditor 后在 onMounted 里 new 一次、再 create() 才算真正挂到页面上"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

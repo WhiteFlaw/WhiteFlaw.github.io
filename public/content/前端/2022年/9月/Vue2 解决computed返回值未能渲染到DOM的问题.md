@@ -2,8 +2,8 @@
 title: Vue2 解决computed返回值未能渲染到DOM的问题
 date: 2022-09-13
 cover: /img/d3.webp
-desc: Vue2 解决computed返回值未能渲染到DOM的问题
-tags: [Vue, 前端]
+desc: "computed的值首轮没渲染到静态小表格，主表靠v-for的key重渲染，标题表加v-if让它在数据变化后重新判定。"
+tags: ["前端","Vue2","踩坑记录"]
 sticky: false
 ---
 

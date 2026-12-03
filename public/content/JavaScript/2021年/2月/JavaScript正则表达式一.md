@@ -2,8 +2,8 @@
 title: JavaScript正则表达式一
 date: 2021-02-24
 cover: /img/d1.webp
-desc: JavaScript正则表达式一
-tags: [JavaScript, 前端]
+desc: "把正则当成字符串选择器，讲清元字符、量词、括号和修饰符的作用，以及 RegExp 的 test、exec、compile 与 match 用法。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

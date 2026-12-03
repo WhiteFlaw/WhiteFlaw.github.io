@@ -2,8 +2,8 @@
 title: Vue2 切割纵向合并的原生表格实现分页
 date: 2022-10-31
 cover: /img/d2.webp
-desc: Vue2 切割纵向合并的原生表格实现分页
-tags: [Vue, 前端]
+desc: "带纵向合并的原生表格按页切割会错栏，改成先分页再算 colspan 和每行 id，长栏就能在两页各显示一次"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

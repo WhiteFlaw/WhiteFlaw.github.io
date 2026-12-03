@@ -2,8 +2,8 @@
 title: 读《学习JavaScript数据结构与算法》第三章补
 date: 2022-08-03
 cover: /img/d6.webp
-desc: 读《学习JavaScript数据结构与算法》第三章补
-tags: [JavaScript, 前端]
+desc: "补全 ES6 数组方法，扩展运算符能展开参数、合并数组、克隆数组和对象，还记了 Array.from、fill、find 等实际表现。"
+tags: ["JavaScript","数据结构"]
 sticky: false
 ---
 

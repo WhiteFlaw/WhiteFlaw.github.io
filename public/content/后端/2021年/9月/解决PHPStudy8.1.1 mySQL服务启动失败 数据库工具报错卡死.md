@@ -2,8 +2,8 @@
 title: 解决PHPStudy8.1.1 mySQL服务启动失败 数据库工具报错卡死
 date: 2021-09-26
 cover: /img/d5.webp
-desc: 解决PHPStudy8.1.1 mySQL服务启动失败 数据库工具报错卡死
-tags: [后端]
+desc: "PHPStudy 8.1.1 里 MySQL 起不来、SQL_Front 一打开就卡死，折腾两小时后换成 5.5.29 版本，两个工具才都能用"
+tags: ["后端","数据库","踩坑记录"]
 sticky: false
 ---
 

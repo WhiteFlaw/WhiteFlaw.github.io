@@ -2,8 +2,8 @@
 title: Vue3+cli4使用Element-ui
 date: 2021-09-15
 cover: /img/d1.webp
-desc: Vue3+cli4使用Element-ui
-tags: [Vue, 前端]
+desc: "报 Cannot read property prototype 是装了 element-ui，Vue3 得换 element-plus，卸干净后原组件照样能渲染。"
+tags: ["前端","Vue2","Vue3","Element"]
 sticky: false
 ---
 

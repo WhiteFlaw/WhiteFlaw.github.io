@@ -2,8 +2,8 @@
 title: Invalid prop type check failed for prop ““. Expected Number or String, got Array
 date: 2022-04-30
 cover: /img/d1.webp
-desc: Invalid prop type check failed for prop ““. Expected Number or String, got Array
-tags: [Vue, 前端]
+desc: "给 el-avatar 的 size 传值多写了一层中括号，被当成数组判型失败；去掉方括号直接绑计算属性就好"
+tags: ["前端","踩坑记录"]
 sticky: false
 ---
 

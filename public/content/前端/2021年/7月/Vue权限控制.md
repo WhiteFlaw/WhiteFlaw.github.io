@@ -2,8 +2,8 @@
 title: Vue权限控制
 date: 2021-07-26
 cover: /img/d5.webp
-desc: Vue权限控制
-tags: [Vue, 前端]
+desc: "用路由 meta 标记哪些页面要登录，再在 beforeEach 里按 to.matched 判断放行或踢回登录页，addRoutes 动态注入留到后续。"
+tags: ["前端","踩坑记录","Vue2"]
 sticky: false
 ---
 

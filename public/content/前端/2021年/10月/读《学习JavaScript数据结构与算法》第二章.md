@@ -2,8 +2,8 @@
 title: 读《学习JavaScript数据结构与算法》第二章
 date: 2021-10-14
 cover: /img/d5.webp
-desc: 读《学习JavaScript数据结构与算法》第二章
-tags: [JavaScript, 前端]
+desc: "这一章基本没碰数据结构，讲的全是 ES6 语法：let/const、模板字面量、默认参数、展开运算符、解构赋值和乘方运算符。"
+tags: ["前端","数据结构","JavaScript"]
 sticky: false
 ---
 

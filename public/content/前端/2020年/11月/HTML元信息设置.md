@@ -2,8 +2,8 @@
 title: HTML元信息设置
 date: 2020-11-20
 cover: /img/d2.webp
-desc: HTML元信息设置
-tags: [HTML, 前端]
+desc: "head 里的 meta、title、link 不显示在页面上却影响布局和 SEO，讲清 charset、name、http-equiv 怎么用，也说明堆关键词没用。"
+tags: ["前端","浏览器 API"]
 sticky: false
 ---
 

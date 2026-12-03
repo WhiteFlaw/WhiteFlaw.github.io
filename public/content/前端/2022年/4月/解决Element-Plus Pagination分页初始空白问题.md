@@ -2,8 +2,8 @@
 title: 解决Element-Plus Pagination分页初始空白问题
 date: 2022-04-28
 cover: /img/d2.webp
-desc: 解决Element-Plus Pagination分页初始空白问题
-tags: [Vue, 前端]
+desc: "el-pagination 第一页初始空白，单页时还点不动，在 onUpdated 里手动调一次 current-change 对应的方法就正常了"
+tags: ["前端","Vue2","Vue3","Element","踩坑记录"]
 sticky: false
 ---
 

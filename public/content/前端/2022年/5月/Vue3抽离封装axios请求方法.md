@@ -2,8 +2,8 @@
 title: Vue3抽离封装axios请求方法
 date: 2022-05-15
 cover: /img/d1.webp
-desc: Vue3抽离封装axios请求方法
-tags: [Vue, 前端]
+desc: "把 axios 封装分成基础层和接口层两层，基础层按请求方法建实例固定 baseURL，接口层收敛 url，页面只传数据。"
+tags: ["前端","Vue3","浏览器 API"]
 sticky: false
 ---
 

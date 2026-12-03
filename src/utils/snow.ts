@@ -38,9 +38,23 @@ interface LayerSpec {
 /**
  * 帧间隔下限（ms）。
  * 雪是永不停歇的动画，跑满 60fps 时每秒要做上万次绘制调用。
- * 限到 30fps 后视觉几乎无差别，主线程与 GPU 占用直接减半。
+ * 这种慢速飘落限到 24fps 视觉几乎无差别，主线程与 GPU 占用直接砍掉六成。
  */
-const FRAME_INTERVAL = 1000 / 30
+const FRAME_INTERVAL = 1000 / 24
+
+/**
+ * 画布物理像素预算（约 160 万）。
+ * 雪花是 2~6px 的硬边方块，用不着高分辨率；而 4K 屏按 dpr=2 算就是
+ * 3300 万像素，每秒清屏 24 次，核显根本扛不住。超出预算就按比例降采样。
+ */
+const MAX_CANVAS_PIXELS = 1_600_000
+
+/**
+ * 环形域的缓冲带：粒子在屏幕外留出这么宽再绕回来，
+ * 保证绕回动作发生在看不见的地方，不会在可见区里"瞬移"。
+ */
+const WRAP_PAD_X = 140
+const WRAP_PAD_Y = 100
 
 /** 雪花颜色：深色底用浅灰，浅色底用深灰，否则任一方都会看不见 */
 const SNOW_COLOR_DARK = '#9ca3af'
@@ -49,16 +63,16 @@ const SNOW_COLOR_LIGHT = '#64748b'
 const currentSnowColor = () =>
   document.documentElement.classList.contains('dark') ? SNOW_COLOR_DARK : SNOW_COLOR_LIGHT
 
-/** 四层规格：远 → 近 */
+/** 四层规格：远 → 近。片数比之前略多，因为环形域里有一部分在屏幕外 */
 const LAYERS: LayerSpec[] = [
   // 远景：小而密，慢，淡
-  { count: 42, sizeMin: 2, sizeMax: 2, speedMin: 55, speedMax: 80, driftMin: -30, driftMax: -55, alphaMin: 0.18, alphaMax: 0.42 },
+  { count: 48, sizeMin: 2, sizeMax: 2, speedMin: 55, speedMax: 80, driftMin: -30, driftMax: -55, alphaMin: 0.18, alphaMax: 0.42 },
   // 中景
-  { count: 34, sizeMin: 3, sizeMax: 4, speedMin: 85, speedMax: 120, driftMin: -55, driftMax: -95, alphaMin: 0.28, alphaMax: 0.6 },
+  { count: 40, sizeMin: 3, sizeMax: 4, speedMin: 85, speedMax: 120, driftMin: -55, driftMax: -95, alphaMin: 0.28, alphaMax: 0.6 },
   // 近景：最大最快最亮
-  { count: 26, sizeMin: 5, sizeMax: 6, speedMin: 140, speedMax: 200, driftMin: -90, driftMax: -150, alphaMin: 0.45, alphaMax: 0.85 },
+  { count: 30, sizeMin: 5, sizeMax: 6, speedMin: 140, speedMax: 200, driftMin: -90, driftMax: -150, alphaMin: 0.45, alphaMax: 0.85 },
   // 最前：快速掠过的小片，制造速度感
-  { count: 28, sizeMin: 2, sizeMax: 3, speedMin: 110, speedMax: 160, driftMin: -100, driftMax: -170, alphaMin: 0.25, alphaMax: 0.55 },
+  { count: 32, sizeMin: 2, sizeMax: 3, speedMin: 110, speedMax: 160, driftMin: -100, driftMax: -170, alphaMin: 0.25, alphaMax: 0.55 },
 ]
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min)
@@ -101,7 +115,6 @@ export function initSnow(): () => void {
     return () => {}
   }
 
-  let dpr = 1
   let width = 0   // CSS 像素宽
   let height = 0  // CSS 像素高
   let flakes: Flake[] = []
@@ -109,24 +122,18 @@ export function initSnow(): () => void {
   let lastTime = 0
   let running = false
 
-  /** 从顶部外侧生成一片雪；initial 为 true 时允许出生在屏幕内 */
-  const makeFlake = (layerIndex: number, initial: boolean): Flake => {
+  /** 生成一片雪。位置在"屏幕 + 缓冲带"这个环形域里均匀铺开 */
+  const makeFlake = (layerIndex: number): Flake => {
     const spec = LAYERS[layerIndex]!
     const size = Math.round(rand(spec.sizeMin, spec.sizeMax)) // 整数尺寸 = 像素感
 
-    // x 必须覆盖整个屏宽，否则两侧会出现"真空区"：
-    //   · 起点太大 → 左侧没有新雪补给（左上角空）
-    //   · 起点太小 → 右侧被风吹空后补不上（右下角空）
-    // 所以从屏幕左侧外侧一直生成到右侧外侧，右边多留一点余量，
-    // 抵掉风向左吹造成的流失。
-    const x = initial
-      ? rand(-80, width + 80)
-      : rand(-120, width + 320)
-
+    // 覆盖范围必须比屏幕宽两侧各一个缓冲带，且初始 y 铺满整屏。
+    // 早期版本只在顶部一小段出生、飘出屏幕再回收，结果雪全挤在
+    // 右上到左下这条轨迹带上，左上和右下是空的。
     return {
       layer: layerIndex,
-      x,
-      y: initial ? rand(-40, height) : rand(-size * 4, -size),
+      x: rand(-WRAP_PAD_X, width + WRAP_PAD_X),
+      y: rand(-WRAP_PAD_Y, height),
       size,
       speed: rand(spec.speedMin, spec.speedMax),
       drift: rand(spec.driftMin, spec.driftMax),
@@ -139,18 +146,25 @@ export function initSnow(): () => void {
     flakes = []
     for (let li = 0; li < LAYERS.length; li++) {
       const spec = LAYERS[li]!
-      for (let i = 0; i < spec.count; i++) flakes.push(makeFlake(li, true))
+      for (let i = 0; i < spec.count; i++) flakes.push(makeFlake(li))
     }
   }
 
-  /** 尺寸变化：按设备像素比重设画布，并重建雪花避免坐标错位 */
+  /** 尺寸变化：按像素预算重设画布，并重建雪花避免坐标错位 */
   const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2) // 上限 2，避免高分屏上画布过大
     width = window.innerWidth
     height = window.innerHeight
-    canvas.width = Math.round(width * dpr)
-    canvas.height = Math.round(height * dpr)
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+    // dpr 先封顶 2，再按像素预算压一层：4K 屏光清屏就是几千万像素，
+    // 而降采样对 2~6px 的方块几乎看不出区别。
+    const dprCap = Math.min(window.devicePixelRatio || 1, 2)
+    const budgetScale = Math.sqrt(MAX_CANVAS_PIXELS / Math.max(width * height, 1))
+    // 下限 0.5：再低就糊得明显了
+    const scale = Math.max(0.5, Math.min(dprCap, budgetScale))
+
+    canvas.width = Math.round(width * scale)
+    canvas.height = Math.round(height * scale)
+    ctx.setTransform(scale, 0, 0, scale, 0, 0)
     // 收尾时关掉抗锯齿，方块边缘保持硬边
     ctx.imageSmoothingEnabled = false
     respawnAll()
@@ -162,16 +176,21 @@ export function initSnow(): () => void {
     // 在深色背景上等于什么都没画（这就是之前"完全看不见"的真正原因）
     ctx.fillStyle = currentSnowColor()
 
+    const xSpan = width + WRAP_PAD_X * 2
+    const ySpan = height + WRAP_PAD_Y
+
     for (const f of flakes) {
       f.y += f.speed * delta
       f.x += f.drift * delta
 
-      // 落出底部、或吹出左右任一侧：回收重生回顶部
-      if (f.y - f.size > height || f.x + f.size < -100 || f.x - f.size > width + 100) {
-        // 数组长度恒定：这里只是把同一个对象搬回顶部，不删不建
-        Object.assign(f, makeFlake(f.layer, false))
-        continue
-      }
+      // 环形环绕：吹出左边的从右边接回来，落到底部的从顶部再来一遍。
+      // 不回收重生，因为"重生"只能发生在顶部一小段，屏幕上下密度就不均了。
+      if (f.x < -WRAP_PAD_X) f.x += xSpan
+      else if (f.x > width + WRAP_PAD_X) f.x -= xSpan
+      if (f.y > height + WRAP_PAD_Y) f.y -= ySpan
+
+      // 缓冲带里的不画
+      if (f.x < -f.size || f.x > width || f.y < -f.size || f.y > height) continue
 
       ctx.globalAlpha = f.alpha
       // 用矩形而不是路径：像素方块就是要硬边直角

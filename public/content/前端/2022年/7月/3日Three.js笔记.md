@@ -2,8 +2,8 @@
 title: 3日Three.js笔记
 date: 2022-07-03
 cover: /img/d6.webp
-desc: 3日Three.js笔记
-tags: [JavaScript, 前端]
+desc: "跟教程过一遍 Three.js，同时翻文档把用到的属性方法补齐，重点记 ArrayCamera 这类多机位方案和各相机的差异，方便自己搭场景。"
+tags: ["前端"]
 sticky: false
 ---
 

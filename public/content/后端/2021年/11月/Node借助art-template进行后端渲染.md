@@ -2,8 +2,8 @@
 title: Node借助art-template进行后端渲染
 date: 2021-11-14
 cover: /img/d4.webp
-desc: Node借助art-template进行后端渲染
-tags: [Node, 后端]
+desc: "前端用 ajax 取数据，后端配好 art-template 与 body-parser，由 controller、router 分层渲染，顺带说清模板路径怎么配。"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 

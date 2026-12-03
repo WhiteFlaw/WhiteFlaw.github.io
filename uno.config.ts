@@ -20,8 +20,6 @@ export default defineConfig({
         'btn': 'px-6 py-3 rounded-lg bg-cyber-600 text-white hover:bg-cyber-700 transition-colors',
         'btn-secondary': 'px-6 py-3 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors',
         // 常用工具类
-        'line-clamp-2': 'overflow-hidden overflow-ellipsis',
-        'scrollbar-hide': 'overflow-auto',
         'toc-scrollbar': 'overflow-y-auto',
         // 页面级复用组件
         'sticky-header': 'sticky top-0 z-50 px-4 sm:px-6 lg:px-8 border-b border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-black backdrop-blur-sm transition-colors duration-300',

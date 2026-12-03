@@ -2,8 +2,8 @@
 title: is a Vue CLI 3 only command and you are using Vue CLI 2.9.6. You may
 date: 2021-05-24
 cover: /img/d5.webp
-desc: is a Vue CLI 3 only command and you are using Vue CLI 2.9.6. You may
-tags: [Vue, 前端]
+desc: "vue create 提示只有 CLI 3 能用，多半是旧版残留在干扰，删掉 .npmrc 和旧 vue 命令后重装 @vue/cli 4.5.13 就成功了。"
+tags: ["前端","webpack","Vue2"]
 sticky: false
 ---
 

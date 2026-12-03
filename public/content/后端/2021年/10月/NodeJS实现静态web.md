@@ -2,8 +2,8 @@
 title: NodeJS实现静态web
 date: 2021-10-30
 cover: /img/d5.webp
-desc: NodeJS实现静态web
-tags: [Node, 后端]
+desc: "把 routes.js 里的 static() 与 getFileMime() 讲透，带扩展名的请求取静态文件，其余交给路由处理"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: 26日Node笔记
 date: 2021-10-26
 cover: /img/d3.webp
-desc: 26日Node笔记
-tags: [Node, 后端]
+desc: "从 commonJS 模块规范说起，把 http、url、path 几个核心模块和 fs 的 readFile、mkdir 等文件操作挨个过了一遍"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 

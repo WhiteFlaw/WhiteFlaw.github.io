@@ -2,8 +2,8 @@
 title: axios get post传参
 date: 2022-05-27
 cover: /img/d3.webp
-desc: axios get post传参
-tags: [JavaScript, 前端]
+desc: "GET 传参用 params 落到后端 req.query，POST 用 data 落到 req.body，两种请求方式后端怎么接、拿到什么值，都实测了一遍。"
+tags: ["前端","浏览器 API"]
 sticky: false
 ---
 

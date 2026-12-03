@@ -2,8 +2,8 @@
 title: HTML5 classList操作类名
 date: 2021-09-28
 cover: /img/d3.webp
-desc: HTML5 classList操作类名
-tags: [JavaScript, 前端]
+desc: "classList 的 add、remove、toggle、replace 怎么用，重点是摘掉类名再重新加上，好让同一个 CSS 动画能反复播放。"
+tags: ["前端","浏览器 API"]
 sticky: false
 ---
 

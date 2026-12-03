@@ -2,8 +2,8 @@
 title: 数据标注系统实现2D标注功能
 date: 2023-03-27
 cover: /img/d1.webp
-desc: 数据标注系统实现2D标注功能
-tags: [Node, 后端]
+desc: "Win11上新装Node后先清一遍系统Path，再用npm config set prefix和cache把全局包与缓存指到自建目录，每一步都配有截图。"
+tags: ["前端","Node.js"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: 理解JavaScript的宏微任务
 date: 2021-09-24
 cover: /img/d4.webp
-desc: 理解JavaScript的宏微任务
-tags: [JavaScript, 前端]
+desc: "JS 单线程下把异步任务分进宏任务和微任务两条队列，每轮先跑同步代码再清空微任务，剩下的留给下一轮事件循环。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

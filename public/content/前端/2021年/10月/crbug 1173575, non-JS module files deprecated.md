@@ -2,8 +2,8 @@
 title: crbug 1173575, non-JS module files deprecated
 date: 2021-10-23
 cover: /img/d6.webp
-desc: crbug 1173575, non-JS module files deprecated
-tags: [JavaScript, 前端]
+desc: "调试时冒 crbug 1173575 和 non-JS module files deprecated，问题出在 launch.json 的 url 没指对，换成实际访问地址就好。"
+tags: ["前端","踩坑记录"]
 sticky: false
 ---
 

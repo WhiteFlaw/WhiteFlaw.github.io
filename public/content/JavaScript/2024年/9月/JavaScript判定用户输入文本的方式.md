@@ -2,8 +2,8 @@
 title: JavaScript判定用户输入文本的方式
 date: 2024-09-21
 cover: /img/d1.webp
-desc: JavaScript判定用户输入文本的方式
-tags: [JavaScript, 前端]
+desc: "监听 textInput 事件后读 event.inputMethod，用 1 到 9 的值区分键盘、粘贴、IME、手写和脚本赋值等输入手段。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

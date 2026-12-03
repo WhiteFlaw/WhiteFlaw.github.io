@@ -2,8 +2,8 @@
 title: Auto.js 各种数据获取方法
 date: 2021-10-23
 cover: /img/d5.webp
-desc: Auto.js 各种数据获取方法
-tags: [JavaScript, 前端]
+desc: "Auto.js 信息获取命令速查，把 app、device、currentPackage 这些接口按应用、系统、设备、文件、颜色分好类。"
+tags: ["前端","Auto.js"]
 sticky: false
 ---
 

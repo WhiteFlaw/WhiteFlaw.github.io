@@ -2,8 +2,8 @@
 title: 如何让CSS动画中途停止
 date: 2021-09-24
 cover: /img/d6.webp
-desc: 如何让CSS动画中途停止
-tags: [CSS, 前端]
+desc: "把 animation-play-state 设成 paused，动画就停在当前那一帧，改回 running 还能从原位接着播，比重算角度省事太多。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

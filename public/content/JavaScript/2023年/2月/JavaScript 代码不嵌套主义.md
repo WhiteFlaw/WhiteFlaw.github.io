@@ -2,8 +2,8 @@
 title: JavaScript 代码不嵌套主义
 date: 2023-02-18
 cover: /img/d6.webp
-desc: JavaScript 代码不嵌套主义
-tags: [JavaScript, 前端]
+desc: "嵌套超过三层基本就是多个算法混在一起，靠提炼抽离、提前 return 和卫语句把 if 与 for 摊平，少来几层 Tab。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

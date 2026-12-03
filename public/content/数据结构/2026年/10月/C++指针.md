@@ -2,8 +2,8 @@
 title: C++指针
 date: 2026-10-11
 cover: /img/d3.webp
-desc: C++指针
-tags: [数据结构]
+desc: "把 & 和 * 在声明与表达式里的两种身份拆开讲，重点说清 PNode *&P 这种指针的引用为什么能改到外面的值"
+tags: ["数据结构"]
 sticky: false
 ---
 

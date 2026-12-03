@@ -2,8 +2,8 @@
 title: No data sources are configured to run this SQL and provide advanced code assistanc
 date: 2022-06-07
 cover: /img/d1.webp
-desc: No data sources are configured to run this SQL and provide advanced code assistanc
-tags: [后端]
+desc: "PhpStorm 里 SQL 全标黄、提示没有数据源，跟代码无关，去 database 面板手动添加一个 MySQL 连接即可"
+tags: ["后端","数据库","踩坑记录"]
 sticky: false
 ---
 

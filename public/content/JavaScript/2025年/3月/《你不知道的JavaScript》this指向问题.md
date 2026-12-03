@@ -2,8 +2,8 @@
 title: 《你不知道的JavaScript》this指向问题
 date: 2025-03-22
 cover: /img/d1.webp
-desc: 《你不知道的JavaScript》this指向问题
-tags: [JavaScript]
+desc: "按 new、call/apply、上下文调用、默认绑定这个优先级判断 this 指向，箭头函数则跟随定义时所在的作用域。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

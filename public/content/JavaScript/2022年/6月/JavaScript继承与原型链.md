@@ -2,8 +2,8 @@
 title: JavaScript继承与原型链
 date: 2022-06-23
 cover: /img/d5.webp
-desc: JavaScript继承与原型链
-tags: [JavaScript, 前端]
+desc: "继承只在查属性时体现，给对象赋值只动自身；找不到就沿 __proto__ 向上找，这条链就是原型链，重写 prototype 会切断已有实例。"
+tags: ["JavaScript","原型与继承"]
 sticky: false
 ---
 

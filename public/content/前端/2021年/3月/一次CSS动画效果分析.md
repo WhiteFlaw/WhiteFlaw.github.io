@@ -2,8 +2,8 @@
 title: 一次CSS动画效果分析
 date: 2021-03-28
 cover: /img/d3.webp
-desc: 一次CSS动画效果分析
-tags: [CSS, 前端]
+desc: "动画拆开就是起始、过程、目标三段，用 transform 定终点，再靠 transition 或 animation 配 @keyframes 控制中间怎么走。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

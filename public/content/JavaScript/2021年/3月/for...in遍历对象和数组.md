@@ -2,8 +2,8 @@
 title: for...in遍历对象和数组
 date: 2021-03-04
 cover: /img/d1.webp
-desc: for...in遍历对象和数组
-tags: [JavaScript, 前端]
+desc: "for...in 遍历对象拿到属性名，遍历数组拿到的却是索引号，取值要靠 file[k]，不能当值直接用。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

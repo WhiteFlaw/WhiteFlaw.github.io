@@ -2,8 +2,8 @@
 title: Node的Express路由和express路由比较
 date: 2021-11-14
 cover: /img/d3.webp
-desc: Node的Express路由和express路由比较
-tags: [Node, 后端]
+desc: "照着 express 的样子手写路由，把 send、get、post、static 和中间件注册逐个对照，弄懂框架到底替我们做了什么"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 

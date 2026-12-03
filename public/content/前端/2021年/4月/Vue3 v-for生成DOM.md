@@ -2,8 +2,8 @@
 title: Vue3 v-for生成DOM
 date: 2021-04-15
 cover: /img/d6.webp
-desc: Vue3 v-for生成DOM
-tags: [Vue, 前端]
+desc: "v-for 按 data 里数组或对象的长度批量生成页面元素并绑定数据，省掉手写一堆重复标签的功夫。"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

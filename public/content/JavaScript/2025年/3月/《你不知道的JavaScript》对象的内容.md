@@ -2,8 +2,8 @@
 title: 《你不知道的JavaScript》对象的内容
 date: 2025-03-29
 cover: /img/d3.webp
-desc: 《你不知道的JavaScript》对象的内容
-tags: [JavaScript]
+desc: "对象里存的是属性名对真实值的引用，[[Get]] 找不到会顺着原型链找，[[Put]] 则受 setter 和 writable 影响。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

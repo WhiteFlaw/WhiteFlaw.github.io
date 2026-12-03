@@ -2,8 +2,8 @@
 title: Vue3 Element-Plus Tree组件的使用
 date: 2022-04-29
 cover: /img/d2.webp
-desc: Vue3 Element-Plus Tree组件的使用
-tags: [Vue, 前端]
+desc: "Element-Plus 的 el-tree 靠 :data 和 :props 说明谁当父谁当子，默认展开和点击事件跟着配一遍"
+tags: ["前端","Vue3","Element"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: 对Vue生命周期的简单见解
 date: 2021-04-14
 cover: /img/d5.webp
-desc: 对Vue生命周期的简单见解
-tags: [Vue, 前端]
+desc: "把 Vue 实例从 beforeCreate 到 destroyed 的八个钩子按执行顺序走了一遍，弄清哪一步能拿到 data、哪一步 DOM 才真正挂上。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

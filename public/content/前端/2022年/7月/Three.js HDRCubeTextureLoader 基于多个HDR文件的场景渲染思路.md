@@ -2,8 +2,8 @@
 title: Three.js HDRCubeTextureLoader 基于多个HDR文件的场景渲染思路
 date: 2022-07-08
 cover: /img/d6.webp
-desc: Three.js HDRCubeTextureLoader 基于多个HDR文件的场景渲染思路
-tags: [JavaScript, 前端]
+desc: "官网示例把 6 张 HDR 图拼成环境贴图，跟只认单张的 RGBELoader 不同，这里把示例精简到能跑并说明用法。"
+tags: ["前端"]
 sticky: false
 ---
 

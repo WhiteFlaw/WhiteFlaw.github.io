@@ -2,8 +2,8 @@
 title: MongoDB常用数据库命令
 date: 2021-12-04
 cover: /img/d4.webp
-desc: MongoDB常用数据库命令
-tags: [后端]
+desc: "show dbs、use、db.dropDatabase() 这些库和集合操作命令按用途排好，每条都标了能不能带参数"
+tags: ["后端","数据库"]
 sticky: false
 ---
 

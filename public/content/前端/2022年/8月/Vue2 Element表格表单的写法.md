@@ -2,8 +2,8 @@
 title: Vue2 Element表格表单的写法
 date: 2022-08-13
 cover: /img/d1.webp
-desc: Vue2 Element表格表单的写法
-tags: [Vue, 前端]
+desc: "表头用 label 和 prop 拼成数组交给 v-for 生成，数据源单独放一个变量，单元格靠 slot-scope 取行数据，整理出一套能直接套用的写法。"
+tags: ["前端","Vue2","Element"]
 sticky: false
 ---
 

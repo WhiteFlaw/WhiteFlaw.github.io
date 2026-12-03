@@ -2,8 +2,8 @@
 title: 《JavaScript高级程序设计》最佳实践
 date: 2025-02-22
 cover: /img/d1.webp
-desc: 《JavaScript高级程序设计》最佳实践
-tags: [JavaScript]
+desc: "挑出还没落实的编码规范，从命名、事件解耦讲到反向遍历和卫语句，目的都是少查作用域链、少做无用功。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

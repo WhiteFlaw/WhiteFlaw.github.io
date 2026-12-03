@@ -2,8 +2,8 @@
 title: JavaScipt代理模式保护代理
 date: 2022-07-29
 cover: /img/d4.webp
-desc: JavaScipt代理模式保护代理
-tags: [JavaScript, 前端]
+desc: "HR 替公司筛人就是保护代理：转发前按条件过滤请求，放行时仍调用真实对象的 join 方法，代理不能自己另造一套行为。"
+tags: ["前端","浏览器 API","JavaScript"]
 sticky: false
 ---
 

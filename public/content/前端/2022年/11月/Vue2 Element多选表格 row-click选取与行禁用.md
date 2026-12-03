@@ -2,8 +2,8 @@
 title: Vue2 Element多选表格 row-click选取与行禁用
 date: 2022-11-08
 cover: /img/d5.webp
-desc: Vue2 Element多选表格 row-click选取与行禁用
-tags: [Vue, 前端]
+desc: "勾选框太小，改用 row-click 配合 toggleRowSelection 让整行都能点选，行禁用还得 selectable 和 rowClick 一起拦。"
+tags: ["前端","Vue2","Element"]
 sticky: false
 ---
 

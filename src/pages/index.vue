@@ -4,14 +4,6 @@
     <!-- Header -->
     <AppNavBar :show-back="false" :show-menu="true" @menu-click="toggleMobileMenu" />
 
-    <!-- 移动端搜索栏 - sticky 定位确保滚动时可见 -->
-    <div class="md:hidden px-4 pt-4 sticky top-[72px] z-30">
-      <div class="relative">
-        <input type="text" :placeholder="t('searchPlaceholder')" class="w-full py-3.5 px-5 rounded-xl shadow-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 transition-shadow duration-200 cursor-pointer" @click="openSearch" readonly>
-        <IconCarbonSearch class="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-400 dark:text-gray-300" />
-      </div>
-    </div>
-
     <!-- 热门标签快速筛选 -->
     <div class="px-4 sm:px-6 lg:px-8 py-4 border-b border-gray-200 dark:border-gray-700">
       <div class="max-w-7xl mx-auto">
@@ -21,10 +13,10 @@
             <button
                 v-for="tag in hotTags"
                 :key="tag"
-                @click="selectedTag = selectedTag === tag ? '' : tag"
+                @click="toggleTag(tag)"
                 :class="[
                 'flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer',
-                selectedTag === tag
+                selectedTags.includes(tag)
                   ? 'bg-cyber-600 text-white shadow-sm'
                   : 'bg-white theme-text theme-panel border border-gray-300 dark:border-gray-600 hover:border-cyber-400'
               ]"
@@ -32,7 +24,7 @@
               {{ tag }}
             </button>
           </div>
-          <button @click="selectedTag = ''" v-if="selectedTag" class="flex-shrink-0 ml-2 text-sm text-gray-600 hover:text-gray-800 theme-text dark:hover:text-gray-200 transition-colors cursor-pointer">
+          <button @click="clearTags" v-if="selectedTags.length" class="flex-shrink-0 ml-2 text-sm text-gray-600 hover:text-gray-800 theme-text dark:hover:text-gray-200 transition-colors cursor-pointer">
             {{ t('clear') || '清除' }}
           </button>
         </div>
@@ -40,23 +32,22 @@
     </div>
 
     <!-- 主体布局：左侧目录 + 中间内容 + 右侧最新文章 -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-grow">
       <div class="flex flex-col lg:flex-row gap-8">
         <!-- 左侧目录树（移动端抽屉） -->
         <aside :class="[
           'lg:w-80 flex-shrink-0',
-          'lg:sticky lg:top-16 lg:self-start',
           // 固定视口高度：与右侧栏一致，两边底部才能对齐
-          'lg:h-[calc(100vh-7rem)]',
-          'fixed inset-0 left-0 z-50 w-4/5 bg-white theme-panel shadow-2xl lg:relative lg:shadow-lg transform transition-transform duration-300 ease-out',
+          'lg:h-[calc(100vh-10rem)]',
+          'fixed inset-0 left-0 z-50 w-4/5 bg-white theme-panel shadow-2xl lg:relative lg:z-auto lg:bg-transparent lg:shadow-none transform transition-transform duration-300 ease-out',
           isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         ]">
-          <div class="h-full flex flex-col">
+          <div class="h-full flex flex-col bg-white theme-panel lg:rounded-xl lg:shadow-sm lg:overflow-hidden">
             <!-- 移动端头部 -->
             <div class="flex-shrink-0 flex justify-between items-center p-5 border-b border-gray-200 dark:border-gray-700 lg:hidden">
               <h2 class="text-lg font-bold flex items-center gap-2 theme-title">
                 <IconCarbonBook class="w-5 h-5 text-cyber-500" />
-                {{ t('articleDirectory') }}
+                {{ t('articleCategories') }}
               </h2>
               <button @click="toggleMobileMenu" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer">
                 <IconCarbonClose class="w-5 h-5" />
@@ -68,7 +59,7 @@
               <div class="flex justify-between items-center">
                 <h2 class="text-lg font-bold flex items-center gap-2 theme-title">
                   <IconCarbonBook class="w-5 h-5 text-cyber-500" />
-                  {{ t('articleDirectory') }}
+                  {{ t('articleCategories') }}
                 </h2>
               </div>
             </div>
@@ -76,75 +67,15 @@
             <!-- 目录树：滚动发生在卡片内部，滚动条不会贴到侧栏边缘 -->
             <div class="flex-1 min-h-0 px-6 pb-4">
               <div class="h-full bg-gray-50 theme-panel rounded-xl p-4">
-                <div data-lenis-prevent class="h-full overflow-y-auto pr-2 toc-scrollbar">
+                <div data-lenis-prevent class="h-full overflow-y-auto pr-2 toc-scrollbar fade-bottom">
                   <NavTree :tree="tree" />
                 </div>
               </div>
             </div>
 
-            <!-- 更新日志（PC）：独立一块，固定高度，内部滚动 -->
-            <div v-if="changelog.length" class="hidden lg:block flex-shrink-0 px-6 pb-4 pt-5">
-
-              <h3 class="text-lg font-bold mb-4 flex items-center gap-2 theme-title">
-                <IconCarbonRecentlyViewed class="w-5 h-5 text-cyber-500" />
-                                  更新日志
-              </h3>
-              <div class="bg-gray-50 theme-panel rounded-xl p-4">
-                <ul data-lenis-prevent class="space-y-3 h-[240px] overflow-y-auto pr-2 toc-scrollbar">
-                  <li v-for="(item, i) in changelog" :key="i" class="flex gap-2.5">
-                    <img
-                      v-if="item.avatar"
-                      :src="item.avatar"
-                      :alt="item.author"
-                      class="w-6 h-6 rounded-full flex-shrink-0 mt-0.5 ring-1 ring-black/5 dark:ring-white/10"
-                      loading="lazy"
-                      decoding="async"
-                    >
-                    <div class="min-w-0 flex-1">
-                      <div class="flex items-baseline gap-2">
-                        <span class="text-[11px] text-gray-400 theme-text tabular-nums">{{ item.date }}</span>
-                        <span v-if="item.author" class="text-[11px] text-cyber-600 dark:text-cyber-400 truncate">{{ item.author }}</span>
-                      </div>
-                      <a
-                        :href="item.url"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="block text-xs leading-relaxed text-gray-600 theme-text mt-0.5 hover:text-cyber-600 dark:hover:text-cyber-400 transition-colors line-clamp-2"
-                        :title="item.text"
-                      >{{ item.text }}</a>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- 移动端最新文章（在抽屉底部） -->
-            <div data-lenis-prevent class="flex-shrink-0 lg:hidden p-6 border-t border-gray-200 dark:border-gray-700 max-h-[40vh] overflow-y-auto pr-2">
-              <h3 class="text-lg font-bold mb-4 flex items-center gap-2 theme-title">
-                <IconCarbonRecentlyViewed class="w-5 h-5 text-cyber-500" />
-                {{ t('latestPosts') }}
-              </h3>
-              <div class="space-y-3">
-                <router-link
-                    v-for="(post, i) in latestPosts"
-                    :key="post.path"
-                    :to="post.path"
-                    @click="toggleMobileMenu"
-                    class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group cursor-pointer"
-                >
-                  <div class="w-8 h-8 rounded-full bg-cyber-600 flex items-center justify-center text-white text-xs font-bold">
-                    {{ i + 1 }}
-                  </div>
-                  <div class="flex-1 min-w-0">
-                    <h4 class="text-sm font-medium text-gray-900 theme-title truncate group-hover:text-cyber-600 dark:group-hover:text-cyber-400 transition-colors">{{ post.title }}</h4>
-                    <p class="text-xs text-gray-500 theme-text mt-1 flex items-center">
-                      <IconCarbonTime class="w-3 h-3 mr-1" />
-                      {{ formatDate(post.date) }}
-                    </p>
-                  </div>
-                </router-link>
-              </div>
-            </div>
+            <!-- 更新日志：桌面放左栏底部，移动端放抽屉底部 -->
+            <ChangelogList />
+            <ChangelogList variant="drawer" />
           </div>
         </aside>
 
@@ -152,7 +83,7 @@
         <div v-if="isMobileMenuOpen" class="fixed inset-0 bg-black/50 z-40 lg:hidden animate-fade-in" @click.self="toggleMobileMenu"></div>
 
         <!-- 主内容区（卡片网格） -->
-        <main class="flex-1 min-w-0">
+        <main ref="mainEl" data-lenis-prevent class="flex-1 min-w-0 lg:h-[calc(100vh-10rem)] lg:overflow-y-auto lg:pr-2 lg:pb-8">
           <!-- 骨架屏 -->
           <div v-if="loading" class="grid gap-8 sm:grid-cols-1 xl:grid-cols-2 auto-rows-fr">
             <div v-for="i in 6" :key="i" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden animate-pulse border border-gray-100 dark:border-gray-700 flex flex-col">
@@ -224,7 +155,7 @@
                   </h2>
 
                   <!-- 摘要 -->
-                  <p class="text-sm text-gray-600 theme-text mt-1.5 leading-relaxed line-clamp-1">
+                  <p class="text-sm text-gray-600 theme-text mt-1.5 leading-relaxed line-clamp-2">
                     {{ post.excerpt || t('noExcerpt') || '暂无摘要' }}
                   </p>
 
@@ -249,9 +180,9 @@
                         <IconCarbonTime class="w-3.5 h-3.5" />
                         {{ formatDate(post.date) }}
                       </time>
-                      <span v-if="post.excerpt" class="text-xs text-gray-400 theme-text whitespace-nowrap flex items-center gap-1">
+                      <span v-if="post.wordCount" class="text-xs text-gray-400 theme-text whitespace-nowrap flex items-center gap-1">
                         <IconCarbonBook class="w-3.5 h-3.5" />
-                        {{ Math.max(1, Math.ceil((post.excerpt?.length || 0) / 100)) }}min
+                        {{ estimateReadingMinutes(post.wordCount) }}min
                       </span>
                     </div>
                     <!-- 阅读箭头 -->
@@ -263,25 +194,25 @@
               </router-link>
             </article>
 
-            <!-- 加载更多按钮（无限滚动触发器） -->
-            <div v-if="hasManualPagination && !loading" ref="loadMoreTrigger" class="col-span-full text-center py-12">
-              <button @click="loadMore" class="px-8 py-3 rounded-full bg-cyber-600 text-white font-medium hover:bg-cyber-700 shadow-sm transition-colors duration-200 cursor-pointer">
-                {{ t('loadMore') || '加载更多' }}
-              </button>
-            </div>
-
             <!-- 空状态 -->
             <div v-if="!loading && displayedPosts.length === 0" class="col-span-full text-center py-20 animate-fade-in">
               <IconCarbonFaceDizzy class="w-20 h-20 mx-auto text-gray-400" />
               <p class="mt-4 text-xl text-gray-600 theme-text">
-                {{ selectedTag ? t('noArticlesWithTag', { tag: selectedTag }) : t('noArticles') }}
+                {{ selectedTags.length ? t('noArticlesWithTag', { tag: selectedTags.join('、') }) : t('noArticles') }}
               </p>
             </div>
+          </div>
+
+          <!-- 加载更多：放在网格外面，不然 auto-rows-fr 会把这一行撑成一整屏高 -->
+          <div v-if="hasManualPagination && !loading" class="mt-6 flex justify-center">
+            <button @click="loadMore" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer bg-white theme-text theme-panel border border-gray-300 dark:border-gray-600 hover:border-cyber-400">
+              {{ t('loadMore') || '加载更多' }}
+            </button>
           </div>
         </main>
 
         <!-- 右侧栏（仅 ≥xl 显示）：最近浏览 + 最新文章，宽度与左侧栏一致 -->
-        <aside class="hidden xl:block w-80 flex-shrink-0 h-[calc(100vh-7rem)] xl:sticky xl:top-16 xl:self-start">
+        <aside class="hidden xl:block w-80 flex-shrink-0 h-[calc(100vh-10rem)]">
           <div class="h-full flex flex-col bg-white theme-panel rounded-xl shadow-sm overflow-hidden">
             <!-- 最近浏览：组件内部已限高 240px -->
             <RecentArticles />
@@ -294,7 +225,7 @@
                 {{ t('latestPosts') }}
               </h3>
               <div class="bg-gray-50 theme-panel rounded-xl p-4">
-              <div data-lenis-prevent class="space-y-2 h-[240px] overflow-y-auto pr-2 toc-scrollbar">
+              <div data-lenis-prevent class="space-y-2 h-[160px] overflow-y-auto pr-2 toc-scrollbar fade-bottom">
                 <router-link
                     v-for="(post, i) in latestPosts"
                     :key="post.path"
@@ -366,12 +297,15 @@
 <script setup lang="ts">
 import AppNavBar from '@/components/AppNavBar.vue'
 import { ref, onMounted, onUnmounted, computed, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import NavTree from '@/components/NavTree.vue'
 import Footer from '@/components/Footer.vue'
 import RecentArticles from '@/components/RecentArticles.vue'
+import ChangelogList from '@/components/ChangelogList.vue'
 import { t } from '@/utils/i18n'
 import {HOT_TAGS} from '@/constants'
+import { readIndexPage, saveIndexScroll, takeIndexScrollY } from '@/utils/index-scroll'
+import { estimateReadingMinutes } from '@/utils/reading-time'
 import {fetchWithFallback, formatDate, getEnvVariable, showSuccess} from "@/utils/tool";
 import { passwordApi } from '@/utils/password';
 import {addFavorite, isFavorite, removeFavorite} from "@/utils/favorites";
@@ -394,43 +328,81 @@ const latestPosts = ref<any[]>([])
 const tree = ref<any>({})
 const loading = ref(true)
 
-// 侧栏更新日志：直接读 GitHub 仓库的提交记录，不手写。
-// 限制：未认证的 GitHub API 每 IP 每小时只有 60 次，所以结果缓存 30 分钟；
-// 拉取失败（限流 / 断网）就保持空列表，不显示这一块，也不报错打扰用户。
-interface CommitItem { date: string; text: string; url: string; author: string; avatar: string }
-const changelog = ref<CommitItem[]>([])
-
-const loadChangelog = async () => {
-  // 清掉历史版本留下的 localStorage 缓存，免得旧数据一直躺着
-  try { localStorage.removeItem('whiteflaw_blog_changelog') } catch { /* ignore */ }
-
-  // 读构建时生成的静态 JSON，不再直连 GitHub API。
-  // 之前直连会撞上未认证 API 每小时 60 次的限制（按 IP），
-  // 刷几次就 403，整块模块消失。
-  try {
-    const base = getEnvVariable('VITE_BASE') || '/'
-    const res = await fetch(`${base}generated/changelog.json`, { cache: 'no-store' })
-    if (!res.ok) return
-    const data = await res.json()
-    if (Array.isArray(data)) changelog.value = data
-  } catch { /* 静默失败 */ }
-}
 const isMobileMenuOpen = ref(false)
 
 // 无限滚动 + 标签筛选
-const pageSize = 12
-const currentPage = ref(1)
-const selectedTag = ref('')
+const pageSize = 10
+
+// 从文章页退回首页时，列表要接着原来那一屏显示：页码和滚动位置由 utils/index-scroll 记
+const currentPage = ref(readIndexPage())
+// 选中的热门标签，空数组表示不筛
+const selectedTags = ref<string[]>([])
+
+// 点一下选中、再点取消。换筛选条件要回到第一页，否则会停在上一次的页码上
+const toggleTag = (tag: string) => {
+  const i = selectedTags.value.indexOf(tag)
+  if (i >= 0) selectedTags.value.splice(i, 1)
+  else selectedTags.value.push(tag)
+  currentPage.value = 1
+}
+
+const clearTags = () => {
+  selectedTags.value = []
+  currentPage.value = 1
+}
 const showBackTop = ref(false);
 const headerScrolled = ref(false);
 
+// 桌面端列表在自己的容器里滚（lg 以上），移动端还是整页滚。
+// 所以所有"滚动到哪了"的判断都要问这里，不能直接看 window.scrollY。
+const mainEl = ref<HTMLElement | null>(null)
+const isWideLayout = () => window.matchMedia('(min-width: 1024px)').matches && !!mainEl.value
+
+const currentScrollTop = () => {
+  if (isWideLayout()) return mainEl.value!.scrollTop
+  return window.scrollY
+}
+
+const scrollTo = (top: number, smooth = false) => {
+  if (isWideLayout()) {
+    mainEl.value!.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' })
+    return
+  }
+  if (smooth) lenis.scrollTo(top, { duration: 1 })
+  else lenis.scrollTo(top, { immediate: true, force: true })
+}
+
 const handleScroll = () => {
-  showBackTop.value = window.scrollY > 300;
-  headerScrolled.value = window.scrollY > 20;
+  const y = currentScrollTop()
+  showBackTop.value = y > 300;
+  headerScrolled.value = y > 20;
 };
 
 const scrollToTop = () => {
-  lenis.scrollTo(0, { duration: 1 })
+  scrollTo(0, true)
+};
+
+// 等列表渲染完再恢复，否则页高不够，滚不到位
+const restoreIndexScroll = () => {
+  const savedY = takeIndexScrollY()
+  if (savedY <= 0) {
+    scrollToTop()
+    return
+  }
+  const apply = () => scrollTo(savedY)
+  apply()
+
+  // 封面图是懒加载的，加载完页面会变高，位置就偏了。
+  // 盯着页面高度变化，每次变高重新对齐一次，稳定 400ms 后收工。
+  let settleTimer: ReturnType<typeof setTimeout> | undefined
+  const observer = new ResizeObserver(() => {
+    apply()
+    clearTimeout(settleTimer)
+    settleTimer = setTimeout(() => observer.disconnect(), 400)
+  })
+  observer.observe(document.documentElement)
+  // 兜底：最多盯 2 秒，免得页面里有什么一直在动，observer 停不下来
+  setTimeout(() => observer.disconnect(), 2000)
 };
 
 /* 点击卡片：克隆一份飞到屏幕中心并放大，动画结束再跳转。
@@ -623,13 +595,17 @@ const toggleContextFavorite = () => {
 // 热门标签（从常量中导入）
 const hotTags = ref(HOT_TAGS)
 
-const displayedPosts = computed(() => {
-  let list = selectedTag.value
-      ? allPosts.value.filter(p => p.tags?.includes(selectedTag.value))
-      : allPosts.value
+// 多选按"与"筛：选中的标签必须全部命中才显示
+const filteredPosts = computed(() => {
+  if (!selectedTags.value.length) return allPosts.value
+  return allPosts.value.filter((p: any) => {
+    const tags: string[] = p.tags || []
+    return selectedTags.value.every((tag) => tags.includes(tag))
+  })
+})
 
-  // 按置顶属性和日期排序，置顶的文章排在前面
-  const sorted = [...list].sort((a, b) => {
+const displayedPosts = computed(() => {
+  const sorted = [...filteredPosts.value].sort((a, b) => {
     // 如果其中一个是置顶文章，优先显示
     if (a.sticky && !b.sticky) return -1
     if (!a.sticky && b.sticky) return 1
@@ -640,43 +616,16 @@ const displayedPosts = computed(() => {
 
   return sorted.slice(0, currentPage.value * pageSize);
 })
-const maxAutoLoadPages = 5;
-const hasMore = computed(() => {
-  const total = selectedTag.value
-      ? allPosts.value.filter(p => p.tags?.includes(selectedTag.value)).length
-      : allPosts.value.length;
-
-  const loadedCount = currentPage.value * pageSize;
-  return loadedCount < Math.min(total, maxAutoLoadPages * pageSize);
-})
+// 还有没显示的才给"加载更多"
 const hasManualPagination = computed(() => {
-  const total = selectedTag.value
-      ? allPosts.value.filter(p => p.tags?.includes(selectedTag.value)).length
-      : allPosts.value.length;
-  return currentPage.value * pageSize < total;
+  return currentPage.value * pageSize < filteredPosts.value.length;
 });
 
-// 无限滚动
-let observer: IntersectionObserver | null = null
-const loadMoreTrigger = ref<HTMLElement | null>(null)
-
-const loadMore = async () => {
-  if (!hasMore.value) return
+// 一次只多渲染一页。不再做滚动到底自动追加 —— 那会让 DOM 一直堆下去，
+// 滚动和筛选都越来越重，而且用户根本追不到列表底部。
+const loadMore = () => {
+  if (!hasManualPagination.value) return
   currentPage.value++
-  await nextTick()
-  setupObserver()
-}
-
-const setupObserver = () => {
-  if (observer) observer.disconnect()
-  nextTick(() => {
-    if (loadMoreTrigger.value && hasMore.value) {
-      observer = new IntersectionObserver(entries => {
-        if (entries[0] && entries[0].isIntersecting) loadMore()
-      }, { rootMargin: '400px' })
-      observer.observe(loadMoreTrigger.value!)
-    }
-  })
 }
 
 
@@ -684,19 +633,12 @@ const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value
 }
 
-const openSearch = () => {
-  window.dispatchEvent(new CustomEvent('open-search-modal'))
-}
-
-onMounted(() => {
-  scrollToTop()
-  // 更新日志不阻塞首屏：发起请求即可，回来自己更新
-  loadChangelog()
-})
 onMounted(async () => {
   checkLogin();
   try {
     window.addEventListener('scroll', handleScroll);
+    // 桌面端主滚动在 main 容器里，单独听一份
+    mainEl.value?.addEventListener('scroll', handleScroll, { passive: true });
     const navName=getEnvVariable('WF_BLOG_NAV_NAME')
     const treeName=getEnvVariable('WF_BLOG_TREE_NAME')
     const base=getEnvVariable('VITE_BASE')||'/'
@@ -725,13 +667,19 @@ onMounted(async () => {
   } finally {
     loading.value = false
     await nextTick()
-    setupObserver()
+    // 列表已经渲染出来，这时候恢复滚动位置才滚得到
+    restoreIndexScroll()
   }
+})
+
+// 走之前记下位置。onUnmounted 时 DOM 已经换成新页面了，取值就不准了
+onBeforeRouteLeave(() => {
+  saveIndexScroll(currentScrollTop(), currentPage.value)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
-  if (observer) observer.disconnect()
+  mainEl.value?.removeEventListener('scroll', handleScroll)
 })
 </script>
 

@@ -2,8 +2,8 @@
 title: 解决Three.js纹理渲染后模型黑色问题
 date: 2022-07-05
 cover: /img/d6.webp
-desc: 解决Three.js纹理渲染后模型黑色问题
-tags: [JavaScript, 前端]
+desc: "模型贴图后一片黑，挨个排查路径写错、TextureLoader 异步没在 load 里回调、缺光源、color 加了引号，最后靠 require 引入图片解决。"
+tags: ["前端","踩坑记录"]
 sticky: false
 ---
 

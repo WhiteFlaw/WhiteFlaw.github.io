@@ -2,8 +2,8 @@
 title: Component is not found in path “miniprogram_npm weui-miniprogram“
 date: 2022-07-24
 cover: /img/d2.webp
-desc: Component is not found in path “miniprogram_npm weui-miniprogram“
-tags: [前端]
+desc: "开发者工具用游客账号登录时，weui 组件明明引对了也会报 Component is not found，换自己的微信账号登录重新编译就好了。"
+tags: ["前端","微信小程序","踩坑记录"]
 sticky: false
 ---
 

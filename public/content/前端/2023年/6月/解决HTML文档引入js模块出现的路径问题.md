@@ -2,8 +2,8 @@
 title: 解决HTML文档引入js模块出现的路径问题
 date: 2023-06-12
 cover: /img/d1.webp
-desc: 解决HTML文档引入js模块出现的路径问题
-tags: [JavaScript, 前端]
+desc: "HTML里直接import three和gsap会报模块标识符解析失败，加importmap把裸包名映射到node_modules里的实际文件。"
+tags: ["前端","踩坑记录"]
 sticky: false
 ---
 

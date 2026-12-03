@@ -2,8 +2,8 @@
 title: Vue2+Vuex在大型项目中的应用
 date: 2023-01-13
 cover: /img/d4.webp
-desc: Vue2+Vuex在大型项目中的应用
-tags: [Vue, 前端]
+desc: "以几百页的ERP财务模块为例，说namespaced Vuex怎么按页面和模块分层建目录、拆state与mutations，避免store臃肿。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

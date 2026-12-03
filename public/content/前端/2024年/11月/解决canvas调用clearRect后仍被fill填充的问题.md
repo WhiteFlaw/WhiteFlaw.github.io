@@ -2,8 +2,8 @@
 title: 解决canvas调用clearRect后仍被fill填充的问题
 date: 2024-11-16
 cover: /img/d4.webp
-desc: 解决canvas调用clearRect后仍被fill填充的问题
-tags: [前端]
+desc: "clearRect擦掉的内容还会被fill重新填出来，因为fill和stroke会重绘上下文里所有路径，改用fillRect绘制就没事了。"
+tags: ["前端","浏览器 API","踩坑记录"]
 sticky: false
 ---
 

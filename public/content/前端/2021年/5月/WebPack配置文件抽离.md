@@ -2,8 +2,8 @@
 title: WebPack配置文件抽离
 date: 2021-05-24
 cover: /img/d3.webp
-desc: WebPack配置文件抽离
-tags: [前端]
+desc: "把 webpack.config.js 拆成 base、dev、prod 三份，用 webpack-merge 把公共部分接回来，开发和发布各取所需。"
+tags: ["前端","webpack"]
 sticky: false
 ---
 

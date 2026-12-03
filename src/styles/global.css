@@ -171,3 +171,9 @@ canvas {
 .card-corner:hover::after {
   opacity: 1;
 }
+
+/* 侧栏里的滚动列表：底部渐隐，避免最后一条被硬切一半 */
+.fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+}

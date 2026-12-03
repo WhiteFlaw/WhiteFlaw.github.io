@@ -2,8 +2,8 @@
 title: JavaScript Hashmap散列算法
 date: 2023-01-29
 cover: /img/d2.webp
-desc: JavaScript Hashmap散列算法
-tags: [JavaScript, 前端]
+desc: "散列表是字典的一种实现，靠散列函数把 key 映射到表内位置，把查找从 O(n) 降到接近常数，还要处理冲突与扩容。"
+tags: ["JavaScript","数据结构"]
 sticky: false
 ---
 

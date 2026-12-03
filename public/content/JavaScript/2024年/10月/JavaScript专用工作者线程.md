@@ -2,8 +2,8 @@
 title: JavaScript专用工作者线程
 date: 2024-10-19
 cover: /img/d4.webp
-desc: JavaScript专用工作者线程
-tags: [JavaScript, 前端]
+desc: "专用 Worker 在页面之外跑计算和请求，可用 Blob 加对象 URL 行内创建省掉网络延迟，序列化函数时用不到 window。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

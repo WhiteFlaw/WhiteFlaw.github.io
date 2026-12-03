@@ -2,8 +2,8 @@
 title: JavaScript赛博八音盒调制《ENDER LILIES-Harmonious》
 date: 2024-10-26
 cover: /img/d2.webp
-desc: JavaScript赛博八音盒调制《ENDER LILIES-Harmonious》
-tags: [JavaScript]
+desc: "拿 AudioContext 的振荡器配上音高频率表，把乐谱逐音放出来，再用 CSS 变色，做成能听的赛博八音盒。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

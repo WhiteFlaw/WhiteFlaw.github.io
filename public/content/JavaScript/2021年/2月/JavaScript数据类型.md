@@ -2,8 +2,8 @@
 title: JavaScript数据类型
 date: 2021-02-07
 cover: /img/d6.webp
-desc: JavaScript数据类型
-tags: [JavaScript, 前端]
+desc: "JS 是弱类型，数据分为数字、字符串、布尔、undefined、null 这些简单类型和对象、数组、函数等复杂类型，具体类型运行时才定。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

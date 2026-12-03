@@ -2,8 +2,8 @@
 title: 演示Flex布局的各种属性
 date: 2021-12-15
 cover: /img/d5.webp
-desc: 演示Flex布局的各种属性
-tags: [CSS, 前端]
+desc: "justify-content、align-items、flex-wrap 这些 flex 属性挨个演示了一遍，每一档取值都配了截图，顺带讲了主轴方向怎么切。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

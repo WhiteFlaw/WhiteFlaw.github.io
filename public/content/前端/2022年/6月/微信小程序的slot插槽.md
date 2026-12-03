@@ -2,8 +2,8 @@
 title: 微信小程序的slot插槽
 date: 2022-06-11
 cover: /img/d2.webp
-desc: 微信小程序的slot插槽
-tags: [前端]
+desc: "小程序的基本插槽只会插进第一个，具名插槽要在 Component 的 options 里开 multipleSlots: true，这点和 Vue 不同。"
+tags: ["前端","微信小程序"]
 sticky: false
 ---
 

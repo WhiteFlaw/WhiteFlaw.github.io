@@ -457,6 +457,7 @@ import type {FavoriteItem} from "@/utils/favorites"
 import {addFavorite, isFavorite, removeFavorite} from "@/utils/favorites";
 import {fetchWithFallback, formatDate, getEnvVariable} from "@/utils/tool";
 import {addRecentArticle, getReadingProgress, saveReadingProgress} from '@/utils/reading-progress';
+import {countContentChars, estimateReadingMinutes} from '@/utils/reading-time';
 import {setupSEO, updateArticleSEO, updateArticleJsonLd} from '@/plugins/seo';
 import {lenis} from '@/main';
 
@@ -1138,8 +1139,6 @@ const loadArticle = async (filePath: string) => {
     articleMeta.value.cover = articleInfo.cover || '';
     articleMeta.value.tags = articleInfo.tags || [];
     articleMeta.value.excerpt = articleInfo.excerpt || ''
-    const words = content.trim().split(/\s+/).length
-    readingTime.value = Math.ceil(words / 200) + ' ' + t('readingTime')
 
     if (!isMarkdown) {
       if (actualFilePath.endsWith('.html')) {
@@ -1153,8 +1152,7 @@ const loadArticle = async (filePath: string) => {
       }
 
       // 计算 TXT 和 HTML 文件的阅读时间
-      const words = contentText.trim().split(/\s+/).length;
-      readingTime.value = Math.ceil(words / 200) + ' ' + t('readingTime');
+      readingTime.value = estimateReadingMinutes(countContentChars(contentText)) + ' ' + t('readingTime');
     }else{
       // 移除 BOM 字符和开头空白后匹配 frontmatter
       const trimmedContent = contentText.replace(/^\uFEFF/, '').trimStart()
@@ -1164,6 +1162,8 @@ const loadArticle = async (filePath: string) => {
       } else {
         content = trimmedContent
       }
+      // 和首页卡片同源：优先用构建时算好的 wordCount，取不到再按当前正文兜底
+      readingTime.value = estimateReadingMinutes(articleInfo.wordCount || countContentChars(content)) + ' ' + t('readingTime')
     }
 
     html.value = content

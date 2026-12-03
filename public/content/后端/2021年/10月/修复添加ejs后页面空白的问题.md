@@ -2,8 +2,8 @@
 title: 修复添加ejs后页面空白的问题
 date: 2021-10-28
 cover: /img/d4.webp
-desc: 修复添加ejs后页面空白的问题
-tags: [Node, 后端]
+desc: "加上 ejs 的 for 循环后页面整片空白，折腾半天才查出是 writeHead 里 charset 的 utf-8 少了引号"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 

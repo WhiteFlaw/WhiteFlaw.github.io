@@ -2,8 +2,8 @@
 title: An arithmetic operand must be of type ‘any‘, ‘number‘, ‘bigint‘ or an enum type
 date: 2023-07-18
 cover: /img/d5.webp
-desc: An arithmetic operand must be of type ‘any‘, ‘number‘, ‘bigint‘ or an enum type
-tags: [JavaScript, 前端]
+desc: "TS里把类型写成大写的Number，导致对数字做++时报运算操作数错误，Number是包装对象，改成小写number就正常。"
+tags: ["前端","TypeScript"]
 sticky: false
 ---
 

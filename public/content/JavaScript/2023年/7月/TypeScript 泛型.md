@@ -2,8 +2,8 @@
 title: JavaScript for与forEach结束本轮循环与跳出循环
 date: 2023-07-17
 cover: /img/d3.webp
-desc: JavaScript for与forEach结束本轮循环与跳出循环
-tags: [JavaScript, 前端]
+desc: "把类型当成可以传进去的变量，函数、接口和类就能在不写 any 的前提下复用同一份结构，还保持参数类型一致。"
+tags: ["JavaScript","TypeScript"]
 sticky: false
 ---
 

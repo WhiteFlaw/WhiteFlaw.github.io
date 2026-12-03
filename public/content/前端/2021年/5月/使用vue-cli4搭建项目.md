@@ -2,8 +2,8 @@
 title: 使用vue-cli4搭建项目
 date: 2021-05-29
 cover: /img/d3.webp
-desc: 使用vue-cli4搭建项目
-tags: [Vue, 前端]
+desc: "从 npm i @vue/cli -g 到 vue create 手动挑插件、开 history 模式，一步步记下来，选错了还能进 Vue UI 改。"
+tags: ["前端","webpack"]
 sticky: false
 ---
 

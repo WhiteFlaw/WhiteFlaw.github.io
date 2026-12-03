@@ -2,8 +2,8 @@
 title: GiWiFi普通用户无客户端登入
 date: 2021-11-27
 cover: /img/d2.webp
-desc: GiWiFi普通用户无客户端登入
-tags: [前端]
+desc: "学校 GiWiFi 断线后强制要求装 PC 客户端，其实把登录 URL 末尾的 2 改成 0 切到普通用户渠道，网页就能直接登。"
+tags: ["前端","踩坑记录"]
 sticky: false
 ---
 

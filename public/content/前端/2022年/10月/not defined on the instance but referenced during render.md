@@ -2,8 +2,8 @@
 title: not defined on the instance but referenced during render
 date: 2022-10-11
 cover: /img/d6.webp
-desc: not defined on the instance but referenced during render
-tags: [Vue, 前端]
+desc: "Element 表单的 data 里拿 props 对象的子属性当默认值会报未定义，改成整个对象传进去才行"
+tags: ["前端","踩坑记录"]
 sticky: false
 ---
 

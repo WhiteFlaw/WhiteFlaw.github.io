@@ -2,8 +2,8 @@
 title: Vue2 $emit传函数类型回调获取父组件参数
 date: 2022-11-08
 cover: /img/d4.webp
-desc: Vue2 $emit传函数类型回调获取父组件参数
-tags: [Vue, 前端]
+desc: "想在 $emit 之后等父组件请求完再清空表单，就往 $emit 里塞个回调函数，父组件调完再执行"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: 从何处入手写canvas游戏
 date: 2024-12-21
 cover: /img/d6.webp
-desc: 从何处入手写canvas游戏
-tags: [前端]
+desc: "不局部擦除而是只维护数据，每帧用一个大的clearRect全量重画，样式靠beginPath分段或叠多个canvas图层控制。"
+tags: ["前端","浏览器 API"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: MongoDB启动失败 此应用无法在你的电脑上运行
 date: 2021-11-26
 cover: /img/d1.webp
-desc: MongoDB启动失败 此应用无法在你的电脑上运行
-tags: [后端]
+desc: "命令行敲 Mongo 报「此应用无法在你的电脑上运行」，删服务重建都没用，卸载重装后执行 mongod --install 才恢复"
+tags: ["后端","数据库"]
 sticky: false
 ---
 

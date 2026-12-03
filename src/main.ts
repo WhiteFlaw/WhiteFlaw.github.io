@@ -17,6 +17,7 @@ import {passwordApi} from "@/utils/password";
 import { initCursorTrail } from '@/utils/cursor-trail'
 import { initSnow } from '@/utils/snow'
 import { migrateLegacyStorage } from '@/utils/storage-migrate'
+import { clearIndexScroll } from '@/utils/index-scroll'
 
 // 开发环境下 Vite 的 HMR 会以动态 import 重新执行本模块（而不是整页刷新），
 // 导致 Lenis、主题监听、createApp().mount() 等被重复初始化。
@@ -46,6 +47,15 @@ export const lenis = new Lenis({
 // 注意：Lenis 配置里已开 autoRaf: true，它内部会自己跑 requestAnimationFrame。
 // 这里不能再手动 raf 循环 —— 否则 lenis.raf() 每帧被调用两次，平滑滚动的计算量翻倍，
 // 而且多出一个永远空转的 rAF 循环，这是之前帧率低的直接原因。
+
+// 滚动位置由页面自己接管（首页回位、文章阅读进度），别让浏览器在前进后退时插一脚
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual'
+}
+
+// 整页刷新等于重新打开，上一次记的首页位置作废
+const navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+if (navEntry?.type === 'reload') clearIndexScroll()
 
 // 更好的主题管理
 function initializeTheme() {

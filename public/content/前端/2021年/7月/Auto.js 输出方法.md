@@ -2,8 +2,8 @@
 title: Auto.js 输出方法
 date: 2021-10-23
 cover: /img/d1.webp
-desc: Auto.js 输出方法
-tags: [JavaScript, 前端]
+desc: "Auto.js 的输出命令清单，console.show 拉出日志面板，再用 toast、toastLog 和 dialogs 把运行状态显示出来。"
+tags: ["前端","Auto.js"]
 sticky: false
 ---
 

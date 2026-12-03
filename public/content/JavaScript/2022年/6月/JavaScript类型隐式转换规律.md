@@ -2,8 +2,8 @@
 title: JavaScript类型隐式转换规律
 date: 2022-06-01
 cover: /img/d6.webp
-desc: JavaScript类型隐式转换规律
-tags: [JavaScript, 前端]
+desc: "除 + 优先做字符串拼接外，其他运算符都先把两边转成 Number，转不了就变成 NaN，最后归纳成两句话方便记。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

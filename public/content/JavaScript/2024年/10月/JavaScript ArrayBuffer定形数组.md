@@ -2,8 +2,8 @@
 title: JavaScript ArrayBuffer定形数组
 date: 2024-10-13
 cover: /img/d3.webp
-desc: JavaScript ArrayBuffer定形数组
-tags: [JavaScript, 前端]
+desc: "定型数组是 ArrayBuffer 的另一种视图，比 DataView 顺手，按类型构造时元素个数和 buffer 长度会随之换算。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

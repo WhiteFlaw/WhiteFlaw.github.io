@@ -2,8 +2,8 @@
 title: let、const块级作用域
 date: 2021-03-08
 cover: /img/d2.webp
-desc: let、const块级作用域
-tags: [JavaScript, 前端]
+desc: "let 与 const 只在有声明的大括号内构成块级作用域，不能重复声明也不会提升，const 锁的是绑定而不是对象里的值。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

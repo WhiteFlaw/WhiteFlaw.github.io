@@ -2,8 +2,8 @@
 title: CSS选择器的种类与使用
 date: 2020-11-22
 cover: /img/d3.webp
-desc: CSS选择器的种类与使用
-tags: [CSS, 前端]
+desc: "从标签、类、ID 到子代、相邻、属性匹配，把 CSS 选择器按简单、复合几类理了一遍，每种都给了写法和示例。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

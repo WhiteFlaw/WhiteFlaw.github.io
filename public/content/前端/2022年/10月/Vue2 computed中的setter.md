@@ -2,8 +2,8 @@
 title: Vue2 computed中的setter
 date: 2022-10-02
 cover: /img/d3.webp
-desc: Vue2 computed中的setter
-tags: [Vue, 前端]
+desc: "computed 默认只读，赋值会报没有 setter；给计算属性补上 set 函数就能绕开副作用和 Eslint 报错"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

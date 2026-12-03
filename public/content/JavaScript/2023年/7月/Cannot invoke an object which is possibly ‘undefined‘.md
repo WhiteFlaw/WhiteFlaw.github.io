@@ -2,8 +2,8 @@
 title: Cannot invoke an object which is possibly ‘undefined‘
 date: 2023-07-15
 cover: /img/d2.webp
-desc: Cannot invoke an object which is possibly ‘undefined‘
-tags: [JavaScript, 前端]
+desc: "子组件用 props 接收父组件传来的函数并调用时，TS 会报函数可能为 undefined，可在括号前加 ! 断言或先判空再调用。"
+tags: ["JavaScript","TypeScript","踩坑记录"]
 sticky: false
 ---
 

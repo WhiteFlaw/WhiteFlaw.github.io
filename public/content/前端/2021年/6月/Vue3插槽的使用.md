@@ -2,8 +2,8 @@
 title: Vue3插槽的使用
 date: 2021-06-25
 cover: /img/d3.webp
-desc: Vue3插槽的使用
-tags: [Vue, 前端]
+desc: "拿黑板举例讲默认插槽、具名插槽、动态插槽名和作用域插槽，看完就清楚组件的内容该怎样留给父组件来填。"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

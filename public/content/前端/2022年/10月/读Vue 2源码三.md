@@ -2,8 +2,8 @@
 title: 读Vue 2源码三
 date: 2022-10-09
 cover: /img/d5.webp
-desc: 读Vue 2源码三
-tags: [Vue, 前端]
+desc: "接着读 Vue 2 的 initState，看 props、methods、data、computed、watch 初始化各自做什么，响应式核心仍落在 defineReactive。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

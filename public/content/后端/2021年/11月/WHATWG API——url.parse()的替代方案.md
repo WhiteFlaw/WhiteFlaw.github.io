@@ -2,8 +2,8 @@
 title: WHATWG API——url.parse()的替代方案
 date: 2021-11-05
 cover: /img/d6.webp
-desc: WHATWG API——url.parse()的替代方案
-tags: [Node, 后端]
+desc: "url.parse() 被官方弃用后，改用 new URL() 解析，作者把新旧属性名对照和编码集的差别都列了出来"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 

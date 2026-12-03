@@ -2,8 +2,8 @@
 title: 用接口调试工具Insomnia发送请求
 date: 2021-11-14
 cover: /img/d4.webp
-desc: 用接口调试工具Insomnia发送请求
-tags: [Node, 后端]
+desc: "用 Insomnia 建好 Document、切到 DEBUG 模式再发请求，顺手提醒后端得先 app.use(bodyParser.json()) 才能解析。"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 

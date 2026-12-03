@@ -2,8 +2,8 @@
 title: Vue2 Vuex的使用
 date: 2022-07-15
 cover: /img/d1.webp
-desc: Vue2 Vuex的使用
-tags: [Vue, 前端]
+desc: "在 el-input 的 @input 里把处理函数的返回值直接赋回 v-model 绑的变量，输入的同时就完成限字数、去中文、转大写，不用再写 watch。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

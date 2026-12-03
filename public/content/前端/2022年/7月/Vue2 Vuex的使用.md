@@ -2,8 +2,8 @@
 title: Vue2 Vuex的使用
 date: 2022-07-15
 cover: /img/d5.webp
-desc: Vue2 Vuex的使用
-tags: [Vue, 前端]
+desc: "store 集中存共享数据，state 负责取值、mutation 同步改值、action 处理异步请求，再用 mapState 这类辅助函数少写样板代码。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

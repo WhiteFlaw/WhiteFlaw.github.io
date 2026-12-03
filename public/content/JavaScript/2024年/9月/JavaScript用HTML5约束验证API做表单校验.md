@@ -2,8 +2,8 @@
 title: JavaScript用requestAnimationFrame与定时器做节流
 date: 2024-09-28
 cover: /img/d6.webp
-desc: JavaScript用requestAnimationFrame与定时器做节流
-tags: [JavaScript, 前端]
+desc: "用 required、pattern 属性和 checkValidity() 判断表单能否通过，再读 validity 上的字段定位是哪条规则没过。"
+tags: ["JavaScript","浏览器 API"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: Promise回调地狱优化
 date: 2023-09-15
 cover: /img/d2.webp
-desc: Promise回调地狱优化
-tags: [JavaScript, 前端]
+desc: "顺着Promise的特性讲执行器顺序、then里抛错和非重入，再用工厂函数把重复的串行期约抽出来，削弱回调嵌套。"
+tags: ["前端","性能优化","JavaScript"]
 sticky: false
 ---
 

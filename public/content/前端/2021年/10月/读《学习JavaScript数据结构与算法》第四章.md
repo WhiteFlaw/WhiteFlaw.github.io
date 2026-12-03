@@ -2,8 +2,8 @@
 title: 读《学习JavaScript数据结构与算法》第四章
 date: 2021-10-22
 cover: /img/d1.webp
-desc: 读《学习JavaScript数据结构与算法》第四章
-tags: [JavaScript, 前端]
+desc: "用数组和对象各实现一个 Stack，再借 Symbol、WeakMap 藏住内部元素，最后拿十进制转二进制演示栈的用法。"
+tags: ["前端","数据结构","JavaScript"]
 sticky: false
 ---
 

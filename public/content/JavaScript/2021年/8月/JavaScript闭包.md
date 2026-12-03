@@ -2,8 +2,8 @@
 title: JavaScript闭包
 date: 2021-08-04
 cover: /img/d2.webp
-desc: JavaScript闭包
-tags: [JavaScript, 前端]
+desc: "闭包让父函数执行完后内部变量仍能被访问，配合立即执行函数能单独固定每次循环的值，代价是变量常驻内存。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: JavaScript new Set抽离数组中具备相同属性值的对象
 date: 2022-10-11
 cover: /img/d6.webp
-desc: JavaScript new Set抽离数组中具备相同属性值的对象
-tags: [JavaScript, 前端]
+desc: "先用 new Set 加 Array.from 取出 sacNam 的所有取值，再按每种值 filter 抽成子数组，省掉 43 个 case 的 switch。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

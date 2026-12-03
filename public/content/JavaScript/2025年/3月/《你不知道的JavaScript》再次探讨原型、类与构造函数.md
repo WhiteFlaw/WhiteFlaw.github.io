@@ -2,8 +2,8 @@
 title: 《你不知道的JavaScript》再次探讨原型、类与构造函数
 date: 2025-04-05
 cover: /img/d5.webp
-desc: 《你不知道的JavaScript》再次探讨原型、类与构造函数
-tags: [JavaScript]
+desc: "JS 没有复制式的继承，new 只是把对象挂到 prototype 上、之后靠委托找属性，constructor 也不代表谁构造了谁。"
+tags: ["JavaScript","原型与继承"]
 sticky: false
 ---
 

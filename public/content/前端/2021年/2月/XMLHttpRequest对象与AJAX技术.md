@@ -2,8 +2,8 @@
 title: XMLHttpRequest对象与AJAX技术
 date: 2021-02-25
 cover: /img/d1.webp
-desc: XMLHttpRequest对象与AJAX技术
-tags: [JavaScript, 前端]
+desc: "Ajax 靠 XMLHttpRequest 不刷新页面就能跟服务器换数据，讲了它的属性和 open/send 流程，以及 jQuery 封装。"
+tags: ["前端","浏览器 API"]
 sticky: false
 ---
 

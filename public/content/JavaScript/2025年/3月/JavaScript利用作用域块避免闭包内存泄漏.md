@@ -2,8 +2,8 @@
 title: JavaScript利用作用域块避免闭包内存泄漏
 date: 2025-03-19
 cover: /img/d1.webp
-desc: JavaScript利用作用域块避免闭包内存泄漏
-tags: [JavaScript]
+desc: "把只用一次的大数据裹进显式作用域块，让闭包只留住真正要用的引用，回收时就不会被整块拖住。"
+tags: ["JavaScript","性能优化"]
 sticky: false
 ---
 

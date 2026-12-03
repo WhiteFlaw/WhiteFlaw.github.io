@@ -2,8 +2,8 @@
 title: property ‘modelViewMatrix‘ is a read-only and non-configurable data property
 date: 2023-06-13
 cover: /img/d4.webp
-desc: property ‘modelViewMatrix‘ is a read-only and non-configurable data property
-tags: [JavaScript, 前端]
+desc: "Vue3 把 scene、camera 塞进 reactive，渲染就报 modelViewMatrix 只读，这类对象本来也不必响应式，改回普通变量即可。"
+tags: ["前端","踩坑记录"]
 sticky: false
 ---
 

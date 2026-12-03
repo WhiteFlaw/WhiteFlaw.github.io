@@ -2,8 +2,8 @@
 title: Vue3 $emit父子传值
 date: 2021-07-27
 cover: /img/d1.webp
-desc: Vue3 $emit父子传值
-tags: [Vue, 前端]
+desc: "子组件在 setup 里用 emit 抛出事件并带上参数，父组件用 @事件名 接住回调，就能拿到子组件的值去发请求。"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

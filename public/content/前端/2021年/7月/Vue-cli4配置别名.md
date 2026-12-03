@@ -2,8 +2,8 @@
 title: Vue-cli4配置别名
 date: 2021-07-03
 cover: /img/d4.webp
-desc: Vue-cli4配置别名
-tags: [Vue, 前端]
+desc: "照抄 vue.config.js 里的别名写法根本没生效，最后直接去 @vue/cli-service 的 base.js 改 alias 设置才成功。"
+tags: ["前端","webpack","Vue2"]
 sticky: false
 ---
 

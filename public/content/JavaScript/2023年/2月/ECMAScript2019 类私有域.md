@@ -2,8 +2,8 @@
 title: JavaScript 代码不嵌套主义
 date: 2023-02-01
 cover: /img/d3.webp
-desc: JavaScript 代码不嵌套主义
-tags: [JavaScript, 前端]
+desc: "以 # 开头的字段是 ECMAScript2019 的私有标识符，类外访问直接报错，只在类内可用，顺带纠正了把只读属性当成私有的误会。"
+tags: ["JavaScript","原型与继承"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: Auto.js 硬件监听语法
 date: 2022-05-04
 cover: /img/d4.webp
-desc: Auto.js 硬件监听语法
-tags: [JavaScript, 前端]
+desc: "Auto.js 的按键监听：events.observeKey() 启动，再用 onKeyDown、onKeyUp、once 系列注册回调，附按键名和移除方法。"
+tags: ["前端","Auto.js"]
 sticky: false
 ---
 

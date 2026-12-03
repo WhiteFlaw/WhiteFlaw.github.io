@@ -2,8 +2,8 @@
 title: npm ERR code ELIFECYCLE npm ERR errno 1 npm ERR node-sass
 date: 2021-06-17
 cover: /img/d1.webp
-desc: npm ERR code ELIFECYCLE npm ERR errno 1 npm ERR node-sass
-tags: [前端]
+desc: "node-sass 的 postinstall 报 ELIFECYCLE，多半是二进制包拉不下来，把 sass_binary_site 指向淘宝镜像再重装就好。"
+tags: ["前端","Node.js","踩坑记录"]
 sticky: false
 ---
 

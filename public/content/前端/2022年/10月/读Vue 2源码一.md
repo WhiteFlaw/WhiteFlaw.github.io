@@ -2,8 +2,8 @@
 title: 读Vue 2源码一
 date: 2022-10-05
 cover: /img/d4.webp
-desc: 读Vue 2源码一
-tags: [Vue, 前端]
+desc: "从构造函数入口开读 Vue 2.6.13 源码，顺着 _init 往下摸 mergeOptions 怎么把父子两边的配置一层层合并起来"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

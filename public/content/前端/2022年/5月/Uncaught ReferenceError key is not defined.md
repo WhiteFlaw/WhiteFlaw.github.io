@@ -2,8 +2,8 @@
 title: Uncaught ReferenceError key is not defined
 date: 2022-05-03
 cover: /img/d3.webp
-desc: Uncaught ReferenceError key is not defined
-tags: [JavaScript, 前端]
+desc: "for...in 里直接用没声明的 key 会报 ReferenceError，补上 let 就好；但换成 item 不声明却没事，作者也没搞懂"
+tags: ["前端","踩坑记录"]
 sticky: false
 ---
 

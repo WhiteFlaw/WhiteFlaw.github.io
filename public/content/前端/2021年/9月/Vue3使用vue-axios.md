@@ -2,8 +2,8 @@
 title: Vue3使用vue-axios
 date: 2021-09-09
 cover: /img/d5.webp
-desc: Vue3使用vue-axios
-tags: [Vue, 前端]
+desc: "vue-axios 只是把 axios 挂到实例上省掉每次 import，Vue3 里改用 app.config.globalProperties 绑定，请求写法没变。"
+tags: ["前端","Vue3","浏览器 API"]
 sticky: false
 ---
 

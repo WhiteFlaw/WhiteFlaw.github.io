@@ -2,8 +2,8 @@
 title: JavaScript事件处理的优化
 date: 2024-09-27
 cover: /img/d4.webp
-desc: JavaScript事件处理的优化
-tags: [JavaScript, 前端]
+desc: "移除 DOM 前先把 onclick 置 null 或解绑监听，onload 里挂了什么，onunload 里就摘什么，否则都回收不了。"
+tags: ["JavaScript","浏览器 API","性能优化"]
 sticky: false
 ---
 

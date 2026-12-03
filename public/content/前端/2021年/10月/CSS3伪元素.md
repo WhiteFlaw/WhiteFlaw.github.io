@@ -2,8 +2,8 @@
 title: CSS3伪元素
 date: 2021-10-04
 cover: /img/d2.webp
-desc: CSS3伪元素
-tags: [CSS, 前端]
+desc: "::before、::after、::first-letter、::selection 能凭空往元素里塞内容或单独改样式，CSS3 起官方写法统一成双冒号。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

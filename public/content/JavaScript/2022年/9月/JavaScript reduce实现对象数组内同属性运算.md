@@ -2,8 +2,8 @@
 title: 读《学习JavaScript数据结构与算法》第三章补
 date: 2022-09-22
 cover: /img/d1.webp
-desc: 读《学习JavaScript数据结构与算法》第三章补
-tags: [JavaScript, 前端]
+desc: "月财务表格要前端自己求和，用 reduce 把每行对象的 trxnAmt 累加，含初始值、空数组判定和对象数组分组求和。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

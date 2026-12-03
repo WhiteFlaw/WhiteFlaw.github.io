@@ -2,8 +2,8 @@
 title: JavaScript for与forEach结束本轮循环与跳出循环
 date: 2023-05-25
 cover: /img/d4.webp
-desc: JavaScript for与forEach结束本轮循环与跳出循环
-tags: [JavaScript, 前端]
+desc: "for 里用 continue 跳过本轮、break 直接跳出，forEach 只能靠 return 结束当前次，想整体中断只好抛异常。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

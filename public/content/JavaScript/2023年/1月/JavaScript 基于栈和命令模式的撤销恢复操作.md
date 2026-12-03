@@ -2,8 +2,8 @@
 title: JavaScript 基于栈和命令模式的撤销恢复操作
 date: 2023-01-06
 cover: /img/d6.webp
-desc: JavaScript 基于栈和命令模式的撤销恢复操作
-tags: [JavaScript, 前端]
+desc: "撤销恢复用栈存状态，每次操作把命令对象连同参数压栈，撤销弹栈回填，重做再压回另一条栈，执行器按 name 分发。"
+tags: ["JavaScript","数据结构"]
 sticky: false
 ---
 

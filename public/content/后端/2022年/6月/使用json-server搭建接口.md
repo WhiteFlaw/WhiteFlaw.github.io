@@ -2,8 +2,8 @@
 title: 使用json-server搭建接口
 date: 2022-06-12
 cover: /img/d3.webp
-desc: 使用json-server搭建接口
-tags: [Node, 后端]
+desc: "一个 json 文件加 json-server --watch，就能在 3000 端口跑出带增删改查的一套接口，练手不用再等后端"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 
