@@ -2,8 +2,8 @@
 title: Node Sass version 6.0.0 is incompatible with ^4.0.0
 date: 2021-06-17
 cover: /img/d6.webp
-desc: Node Sass version 6.0.0 is incompatible with ^4.0.0
-tags: [前端]
+desc: "node-sass 6.0.0 和 vue-router 4.0.0 版本对不上导致编译失败，换成 node-sass@4.14.1 重新编译就正常了。"
+tags: ["前端","Node.js","踩坑记录"]
 sticky: false
 ---
 

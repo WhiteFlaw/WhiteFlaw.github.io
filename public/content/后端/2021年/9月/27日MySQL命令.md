@@ -2,8 +2,8 @@
 title: 27日MySQL命令
 date: 2021-09-27
 cover: /img/d5.webp
-desc: 27日MySQL命令
-tags: [后端]
+desc: "从 SHOW DATABASES、USE 到 CREATE TABLE、INSERT INTO，建库建表插数据的命令排了一遍，还标出多余的逗号会导致报错"
+tags: ["后端","数据库"]
 sticky: false
 ---
 

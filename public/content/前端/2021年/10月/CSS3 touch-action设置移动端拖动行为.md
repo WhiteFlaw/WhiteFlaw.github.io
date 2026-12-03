@@ -2,8 +2,8 @@
 title: CSS3 touch-action设置移动端拖动行为
 date: 2021-10-13
 cover: /img/d4.webp
-desc: CSS3 touch-action设置移动端拖动行为
-tags: [CSS, 前端]
+desc: "移动端拖动时浏览器默认滚动行为碍事，用 touch-action 的 pan-up、pan-down、none 改策略，每个值都配了演示。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

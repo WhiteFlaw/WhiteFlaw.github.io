@@ -2,8 +2,8 @@
 title: Auto.js实现自动填充文本
 date: 2021-05-23
 cover: /img/d2.webp
-desc: Auto.js实现自动填充文本
-tags: [JavaScript, 前端]
+desc: "Auto.js 里 input() 和 setText() 填不上文本，多数是没取到控件，实在不行就用 setClip 写剪贴板再模拟点击粘贴。"
+tags: ["前端","Auto.js"]
 sticky: false
 ---
 

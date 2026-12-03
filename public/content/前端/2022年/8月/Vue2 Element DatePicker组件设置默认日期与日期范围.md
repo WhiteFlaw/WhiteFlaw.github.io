@@ -2,8 +2,8 @@
 title: Vue2 Element DatePicker组件设置默认日期与日期范围
 date: 2022-08-23
 cover: /img/d3.webp
-desc: Vue2 Element DatePicker组件设置默认日期与日期范围
-tags: [Vue, 前端]
+desc: "默认日期别指望 placeholder，给 v-model 一个初始值即可，format 和 value-format 分管显示与取值，日期区间交给 picker-options 限制。"
+tags: ["前端","Vue2","Element"]
 sticky: false
 ---
 

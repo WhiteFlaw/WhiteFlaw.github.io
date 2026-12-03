@@ -2,8 +2,8 @@
 title: 微信小程序triggerEvent组件传值
 date: 2022-06-05
 cover: /img/d4.webp
-desc: 微信小程序triggerEvent组件传值
-tags: [前端]
+desc: "子组件用 this.triggerEvent 抛自定义事件，父组件 bind:事件名 监听，值从 evt.detail 取，相当于 Vue 的 $emit。"
+tags: ["前端","微信小程序"]
 sticky: false
 ---
 

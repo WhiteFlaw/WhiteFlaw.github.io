@@ -2,8 +2,8 @@
 title: CSS如何让hover效果平滑过渡回初始状态
 date: 2021-09-24
 cover: /img/d5.webp
-desc: CSS如何让hover效果平滑过渡回初始状态
-tags: [CSS, 前端]
+desc: "把 transition 写在非 hover 的样式里，鼠标移开时动画才不会被掐断，能顺着原路平滑退回初始状态。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

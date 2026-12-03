@@ -2,8 +2,8 @@
 title: JavaScript WeakMap
 date: 2023-01-24
 cover: /img/d1.webp
-desc: JavaScript WeakMap
-tags: [JavaScript, 前端]
+desc: "WeakMap 的键是弱引用，键对象被回收后条目自动消失，因此不可枚举也没有 size，适合做缓存，要遍历时还得用 Map。"
+tags: ["JavaScript","数据结构"]
 sticky: false
 ---
 

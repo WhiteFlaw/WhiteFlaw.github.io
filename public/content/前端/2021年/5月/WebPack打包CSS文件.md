@@ -2,8 +2,8 @@
 title: WebPack打包CSS文件
 date: 2021-05-15
 cover: /img/d1.webp
-desc: WebPack打包CSS文件
-tags: [前端]
+desc: "webpack 本身不认 CSS，得装 css-loader 和 style-loader，在 module.rules 里写好 test 和 use，不然打包直接报错。"
+tags: ["前端","CSS","webpack"]
 sticky: false
 ---
 

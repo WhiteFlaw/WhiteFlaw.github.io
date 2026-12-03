@@ -2,8 +2,8 @@
 title: GitHub改token验证后如何提交
 date: 2021-09-04
 cover: /img/d6.webp
-desc: GitHub改token验证后如何提交
-tags: [前端]
+desc: "GitHub 停用密码推送后，去 Developer settings 生成带 repo 权限的 token，提交时代替密码填进去就能推了。"
+tags: ["前端","Git"]
 sticky: false
 ---
 

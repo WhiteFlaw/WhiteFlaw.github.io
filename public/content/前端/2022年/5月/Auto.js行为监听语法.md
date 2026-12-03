@@ -2,8 +2,8 @@
 title: Auto.js行为监听语法
 date: 2022-05-04
 cover: /img/d5.webp
-desc: Auto.js行为监听语法
-tags: [JavaScript, 前端]
+desc: "Auto.js 里摸一下屏幕能触发什么：events.observeTouch() 起监听，onTouch、setTouchEventTimeout 接回调和设最小间隔，需要 root。"
+tags: ["前端","Auto.js"]
 sticky: false
 ---
 

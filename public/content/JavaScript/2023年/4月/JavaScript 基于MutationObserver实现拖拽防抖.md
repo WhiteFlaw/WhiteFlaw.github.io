@@ -2,8 +2,8 @@
 title: JavaScript 基于MutationObserver实现拖拽防抖
 date: 2023-04-16
 cover: /img/d5.webp
-desc: JavaScript 基于MutationObserver实现拖拽防抖
-tags: [JavaScript, 前端]
+desc: "DOM 上没法用 resize，改用 MutationObserver 监听属性变化，再由防抖在拖拽停下 1 秒后统一更新标签位置。"
+tags: ["JavaScript","浏览器 API","性能优化"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: JavaScript 二叉树
 date: 2023-02-13
 cover: /img/d5.webp
-desc: JavaScript 二叉树
-tags: [JavaScript, 前端]
+desc: "二叉搜索树左小右大，实现了插入、查找、三种遍历和删除，删有两个子节点的节点时用右子树最小节点顶上。"
+tags: ["JavaScript","数据结构"]
 sticky: false
 ---
 

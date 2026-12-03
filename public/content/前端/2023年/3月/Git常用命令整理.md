@@ -2,8 +2,8 @@
 title: 数据标注系统实现2D标注功能
 date: 2023-03-06
 cover: /img/d5.webp
-desc: 数据标注系统实现2D标注功能
-tags: [JavaScript, 前端]
+desc: "从头过一遍版本控制的三代演变，再列git init、add、commit、log这些本地命令和VSCode里的文件状态标记。"
+tags: ["前端","Git"]
 sticky: false
 ---
 

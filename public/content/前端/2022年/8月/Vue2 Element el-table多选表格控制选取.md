@@ -2,8 +2,8 @@
 title: Vue2 Element el-table多选表格控制选取
 date: 2022-08-29
 cover: /img/d5.webp
-desc: Vue2 Element el-table多选表格控制选取
-tags: [Vue, 前端]
+desc: "加一列 type=\"selection\" 就能多选，v-for 生成列得用 template 包住，勾选控制要拿事件参数去调 toggleSelection。"
+tags: ["前端","Vue2","Element"]
 sticky: false
 ---
 

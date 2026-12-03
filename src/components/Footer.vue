@@ -4,8 +4,8 @@
       <div class="flex flex-col md:flex-row justify-between items-center">
         <div class="mb-4 md:mb-0">
           <div class="flex items-center space-x-3">
-            <div class="w-8 h-8 rounded-xl bg-cyber-600 flex-center">
-              <span class="text-white font-bold text-lg">{{ SITE_CONFIG.icon }}</span>
+            <div class="w-8 h-8 rounded-xl overflow-hidden bg-cyber-600 flex-center flex-shrink-0">
+              <img src="/img/192x192.png" alt="logo" class="w-full h-full object-cover" loading="lazy">
             </div>
             <span class="text-lg font-bold bg-cyber-600 bg-clip-text text-transparent">
               {{ t('siteTitle') }}
@@ -15,7 +15,7 @@
             {{ t('footerDescription') }}
           </p>
           <button @click="toDev"
-              class="dark:text-gray-400 flex items-center p-1 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:scale-110 hover:-rotate-3"
+              class="mt-3 inline-flex items-center gap-1 p-1 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover:scale-110 hover:-rotate-3 dark:text-gray-400"
               :aria-label="t('dataManager')">
             <IconCarbonLogoGithub class="w-4 h-4 dark:text-gray-300" />
             {{ t('dataManager') }}

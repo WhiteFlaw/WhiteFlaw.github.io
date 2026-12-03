@@ -2,8 +2,8 @@
 title: 解读ES6 Promise
 date: 2021-09-07
 cover: /img/d2.webp
-desc: 解读ES6 Promise
-tags: [JavaScript, 前端]
+desc: "Promise 本质是构造函数，resolve 把结果交给 then、reject 把错误交给 catch，all 处理并发请求，避免回调地狱。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

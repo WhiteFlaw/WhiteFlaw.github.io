@@ -2,8 +2,8 @@
 title: Vue2 element selection组件设置默认选项
 date: 2022-08-22
 cover: /img/d2.webp
-desc: Vue2 element selection组件设置默认选项
-tags: [Vue, 前端]
+desc: "下拉选项是远程对象，v-model 绑数组能拿到值但默认显示一坨数据，绑文字又拿不到值，于是默认填文字、提交前再按格式判一次。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

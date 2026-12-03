@@ -2,8 +2,8 @@
 title: CSS解决line-height=height时纵向不居中问题
 date: 2022-05-01
 cover: /img/d1.webp
-desc: CSS解决line-height=height时纵向不居中问题
-tags: [CSS, 前端]
+desc: "line-height 设成和 height 一样还是不居中，先排查 margin 重置与 font 覆盖，再靠 padding、vertical-align 或套一层元素救回来。"
+tags: ["前端","CSS","踩坑记录"]
 sticky: false
 ---
 

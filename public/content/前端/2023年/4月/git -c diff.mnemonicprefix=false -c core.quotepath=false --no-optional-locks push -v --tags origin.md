@@ -2,8 +2,8 @@
 title: git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks push -v --tags origin
 date: 2023-04-13
 cover: /img/d4.webp
-desc: git -c diff.mnemonicprefix=false -c core.quotepath=false --no-optional-locks push -v --tags origin
-tags: [前端]
+desc: "SourceTree提交时报一大串git -c push命令的错误，其实是认证失效，改填GitHub token并设为默认账号后就能推。"
+tags: ["前端","Git"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: JavaScipt代理模式一
 date: 2022-07-29
 cover: /img/d3.webp
-desc: JavaScipt代理模式一
-tags: [JavaScript, 前端]
+desc: "拿花店替男生送花讲代理模式：代理对象持有真实对象的方法并由自己调用，常规写法走不通时才用，别为了用而用。"
+tags: ["前端","浏览器 API","JavaScript"]
 sticky: false
 ---
 

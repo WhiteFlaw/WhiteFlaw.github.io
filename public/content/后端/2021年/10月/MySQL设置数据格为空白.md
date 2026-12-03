@@ -2,8 +2,8 @@
 title: MySQL设置数据格为空白
 date: 2021-10-12
 cover: /img/d3.webp
-desc: MySQL设置数据格为空白
-tags: [后端]
+desc: "想让 MySQL 的某些格子留空，得靠 DEFAULT '' 或者 DEFAULT NULL，直接少传一个值数据库只会报错"
+tags: ["后端","数据库"]
 sticky: false
 ---
 

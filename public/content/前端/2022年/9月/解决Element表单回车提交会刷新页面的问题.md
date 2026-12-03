@@ -2,8 +2,8 @@
 title: 解决Element表单回车提交会刷新页面的问题
 date: 2022-09-22
 cover: /img/d1.webp
-desc: 解决Element表单回车提交会刷新页面的问题
-tags: [Vue, 前端]
+desc: "Element表单回车提交偶尔刷新整页，原因是原生form的默认提交事件没去掉，在el-form上加@submit.native.prevent就行。"
+tags: ["前端","Element","踩坑记录"]
 sticky: false
 ---
 

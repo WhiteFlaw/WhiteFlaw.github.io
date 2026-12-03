@@ -2,8 +2,8 @@
 title: Vue2 Element Pagination组件 每页数据量不同的解决方案
 date: 2022-09-07
 cover: /img/d2.webp
-desc: Vue2 Element Pagination组件 每页数据量不同的解决方案
-tags: [Vue, 前端]
+desc: "前端分页每页条数不一致时，固定一个较大的pageSize，再用空对象占位填补空缺，免得Element平均分页把下一页数据挤上来。"
+tags: ["前端","Vue2","Element","踩坑记录"]
 sticky: false
 ---
 

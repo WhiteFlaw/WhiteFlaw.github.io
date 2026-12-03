@@ -2,8 +2,8 @@
 title: Javascript利用对象池避免频繁的垃圾回收
 date: 2024-09-08
 cover: /img/d5.webp
-desc: Javascript利用对象池避免频繁的垃圾回收
-tags: [JavaScript, 前端]
+desc: "频繁新建和丢弃临时对象会招来垃圾回收，改成对象池借出再归还，对象不重新初始化，回收自然就少了。"
+tags: ["JavaScript","性能优化"]
 sticky: false
 ---
 

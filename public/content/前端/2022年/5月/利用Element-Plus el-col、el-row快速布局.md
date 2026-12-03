@@ -2,8 +2,8 @@
 title: 利用Element-Plus el-col、el-row快速布局
 date: 2022-05-11
 cover: /img/d3.webp
-desc: 利用Element-Plus el-col、el-row快速布局
-tags: [Vue, 前端]
+desc: "el-row 把横向均分 24 份，el-col 的 span 决定占几份，push 与 pull 控制位移，纵向排列给 el-row 加 flex-direction: column。"
+tags: ["前端","Vue3","Element"]
 sticky: false
 ---
 

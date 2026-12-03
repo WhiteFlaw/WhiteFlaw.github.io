@@ -2,8 +2,8 @@
 title: 原生JS跨页面传值的方法
 date: 2021-07-28
 cover: /img/d1.webp
-desc: 原生JS跨页面传值的方法
-tags: [JavaScript, 前端]
+desc: "页面间传值走 localStorage（别用 sessionStorage，关掉就丢）或 URL 拼参，跳过去用 getItem 和 location.search 取。"
+tags: ["JavaScript","浏览器 API"]
 sticky: false
 ---
 

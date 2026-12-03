@@ -2,8 +2,8 @@
 title: javascript监听鼠标按键的补充
 date: 2024-09-21
 cover: /img/d3.webp
-desc: javascript监听鼠标按键的补充
-tags: [JavaScript, 前端]
+desc: "DOM 的 button 只有 1、2、3 三个值，同时按下得自己存状态，不像 IE8 那样一个值就能表示组合键。"
+tags: ["JavaScript","浏览器 API"]
 sticky: false
 ---
 

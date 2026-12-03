@@ -2,8 +2,8 @@
 title: Vue3+TS ref的使用
 date: 2023-07-17
 cover: /img/d4.webp
-desc: Vue3+TS ref的使用
-tags: [Vue, 前端]
+desc: "从获取DOM讲起，理清ref在组合式API里怎么声明、怎么标HTMLDivElement类型，以及忘了return就永远拿到undefined。"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

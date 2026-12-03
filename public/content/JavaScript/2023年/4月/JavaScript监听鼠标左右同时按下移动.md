@@ -2,8 +2,8 @@
 title: JavaScript 基于MutationObserver实现拖拽防抖
 date: 2023-04-06
 cover: /img/d2.webp
-desc: JavaScript 基于MutationObserver实现拖拽防抖
-tags: [JavaScript, 前端]
+desc: "用一个数组记录按下的鼠标键，mousedown 压入、mouseup 弹出，长度到 2 就判定左右同按，再按 eventList[0] 区分先后。"
+tags: ["JavaScript","浏览器 API"]
 sticky: false
 ---
 

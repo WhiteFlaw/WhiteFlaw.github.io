@@ -2,8 +2,8 @@
 title: Vue2 Element 在computed里设置表单校验规则
 date: 2022-08-14
 cover: /img/d1.webp
-desc: Vue2 Element 在computed里设置表单校验规则
-tags: [Vue, 前端]
+desc: "校验规则从 computed 里一条条返回时 Element 不认，得把整个 rules 对象一起放进 computed 返回才生效。"
+tags: ["前端","Vue2","Element","浏览器 API"]
 sticky: false
 ---
 

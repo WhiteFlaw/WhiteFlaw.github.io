@@ -2,8 +2,8 @@
 title: ElementUI-Transfer组件与进度条绑定
 date: 2021-09-17
 cover: /img/d2.webp
-desc: ElementUI-Transfer组件与进度条绑定
-tags: [Vue, 前端]
+desc: "监听 el-transfer 的 change 事件拿到右侧已选项，算出百分比塞给进度条的 percentage，拖动穿梭框进度条就实时变化。"
+tags: ["前端","Vue2","Element"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: Vue3传参修改子组件元素
 date: 2022-05-02
 cover: /img/d2.webp
-desc: Vue3传参修改子组件元素
-tags: [Vue, 前端]
+desc: "父组件传进来的宽高想让子组件内部元素按比例跟着变，就在 computed 里算好几组值分别 return，模板再逐个绑定"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

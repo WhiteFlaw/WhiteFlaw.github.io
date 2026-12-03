@@ -2,8 +2,8 @@
 title: 箭头函数的this指向问题
 date: 2021-05-29
 cover: /img/d6.webp
-desc: 箭头函数的this指向问题
-tags: [JavaScript, 前端]
+desc: "箭头函数不绑定自己的 this，会从定义处向外层作用域找，所以 setTimeout 回调里能直接拿到外层对象的 this。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

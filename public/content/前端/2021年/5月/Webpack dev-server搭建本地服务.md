@@ -2,8 +2,8 @@
 title: Webpack dev-server搭建本地服务
 date: 2021-05-24
 cover: /img/d4.webp
-desc: Webpack dev-server搭建本地服务
-tags: [前端]
+desc: "webpack-dev-server 基于 express 起本地服务，改代码就重新编译进内存并自动刷新，contentBase、port、inline 都能配。"
+tags: ["前端","webpack"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: JavaScript如何更好的实现对象间的交流
 date: 2024-12-21
 cover: /img/d5.webp
-desc: JavaScript如何更好的实现对象间的交流
-tags: [JavaScript]
+desc: "两个深埋在不同体系里的对象要交流，得往上找到共同祖先，由祖先用方法逐级传下去，而不是直接访问对方属性。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

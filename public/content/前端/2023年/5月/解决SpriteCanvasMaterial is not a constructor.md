@@ -2,8 +2,8 @@
 title: 解决SpriteCanvasMaterial is not a constructor
 date: 2023-05-18
 cover: /img/d6.webp
-desc: 解决SpriteCanvasMaterial is not a constructor
-tags: [JavaScript, 前端]
+desc: "Three.js 新版里 SpriteCanvasMaterial 没了，改用 CanvasTexture 配 SpriteMaterial 贴图，属性照旧，效果一样。"
+tags: ["前端","浏览器 API","踩坑记录"]
 sticky: false
 ---
 

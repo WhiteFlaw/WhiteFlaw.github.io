@@ -2,8 +2,8 @@
 title: JavaScipt代理模式虚拟代理
 date: 2022-07-30
 cover: /img/d5.webp
-desc: JavaScipt代理模式虚拟代理
-tags: [JavaScript, 前端]
+desc: "虚拟代理把加载图片的耗时操作挪到代理里，先挂占位图，等 onload 回调再让真实对象换真图，顺手把请求和业务逻辑分开。"
+tags: ["前端","浏览器 API","JavaScript"]
 sticky: false
 ---
 

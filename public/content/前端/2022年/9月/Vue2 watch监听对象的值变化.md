@@ -2,8 +2,8 @@
 title: Vue2 watch监听对象的值变化
 date: 2022-09-01
 cover: /img/d6.webp
-desc: Vue2 watch监听对象的值变化
-tags: [Vue, 前端]
+desc: "props传对象时子组件拿不到新值，整体赋新对象最容易监听，只改属性值则要用computed做深拷贝再watch。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

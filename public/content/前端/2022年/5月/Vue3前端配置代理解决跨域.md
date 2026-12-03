@@ -2,8 +2,8 @@
 title: Vue3前端配置代理解决跨域
 date: 2022-05-06
 cover: /img/d3.webp
-desc: Vue3前端配置代理解决跨域
-tags: [Vue, 前端]
+desc: "vue.config.js 里配 devServer.proxy，靠统一前缀匹配、target 转发、pathRewrite 剥前缀，一个代理接住所有接口。"
+tags: ["前端","Vue3","踩坑记录"]
 sticky: false
 ---
 

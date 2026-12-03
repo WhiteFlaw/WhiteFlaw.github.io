@@ -2,8 +2,8 @@
 title: JavaScript 预解析机制
 date: 2020-12-06
 cover: /img/d5.webp
-desc: JavaScript 预解析机制
-tags: [JavaScript, 前端]
+desc: "浏览器执行 JS 前先把 var 和 function 提到作用域顶部，只提升声明不提升赋值，赋值顺序依旧由上到下。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

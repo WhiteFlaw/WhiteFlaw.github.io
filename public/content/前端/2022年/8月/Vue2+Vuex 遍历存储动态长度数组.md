@@ -2,8 +2,8 @@
 title: Vue2+Vuex 遍历存储动态长度数组
 date: 2022-08-26
 cover: /img/d4.webp
-desc: Vue2+Vuex 遍历存储动态长度数组
-tags: [Vue, 前端]
+desc: "后端返回的对象数组长度不定，先把长度传进Vuex生成等量空对象，再靠深度watch加下标i逐条提交。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

@@ -6,7 +6,7 @@ import Icons from 'unplugin-icons/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import createExternal from 'vite-plugin-external'
-import {genNavPlugin} from './vite-plugin-gen-nav'
+import {genNavPlugin} from './package/vite-plugin-gen-nav'
 import path, {resolve} from "path";
 import IconsResolver from 'unplugin-icons/resolver'
 import {ViteImageOptimizer} from 'vite-plugin-image-optimizer'
@@ -18,9 +18,9 @@ import changelogPlugin from './package/vite-plugin-changelog'
 import { rssPlugin } from './package/vite-plugin-rss'
 import { sitemapPlugin } from './package/vite-plugin-sitemap'
 import {VitePWA} from 'vite-plugin-pwa'
-import {SITE_CONFIG} from "./src/constants";
+import {SITE_CONFIG, CHANGELOG_CONFIG} from "./src/constants";
 import {createSvgIconsPlugin} from "vite-plugin-svg-icons";
-import {autoPasswordHashPlugin} from './vite-plugin-auto-password-hash';
+import {autoPasswordHashPlugin} from './package/vite-plugin-auto-password-hash';
 
 export default defineConfig((config) => {
 
@@ -200,7 +200,7 @@ export default defineConfig((config) => {
             createHtmlPlugin({ minify: true }),
             isProduction&&versionPlugin (),
             autoPasswordHashPlugin(),
-            changelogPlugin({ repo: 'WhiteFlaw/WhiteFlaw.github.io' }),
+            changelogPlugin({ repo: CHANGELOG_CONFIG.repo, limit: CHANGELOG_CONFIG.limit, file: CHANGELOG_CONFIG.file }),
             rssPlugin(),
             sitemapPlugin(),
         ].filter(Boolean),

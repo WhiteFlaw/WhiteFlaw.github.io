@@ -2,8 +2,8 @@
 title: CSS的三大特性
 date: 2020-11-27
 cover: /img/d4.webp
-desc: CSS的三大特性
-tags: [CSS, 前端]
+desc: "同一个元素被多条规则命中时谁说了算，取决于层叠、继承和优先级这三条规则，选择器权重越高越优先。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

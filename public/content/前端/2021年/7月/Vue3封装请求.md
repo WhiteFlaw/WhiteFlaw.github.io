@@ -2,8 +2,8 @@
 title: Vue3封装请求
 date: 2021-07-17
 cover: /img/d5.webp
-desc: Vue3封装请求
-tags: [Vue, 前端]
+desc: "把 axios 请求统一收进 src/api/request.js，演示抽离式写法、并发请求和 config 配置，接口一改只需动一个文件。"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

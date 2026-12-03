@@ -2,8 +2,8 @@
 title: 读Vue 2源码四
 date: 2022-10-16
 cover: /img/d1.webp
-desc: 读Vue 2源码四
-tags: [Vue, 前端]
+desc: "用图示把 Dep 和 Watcher 之间怎么订阅、怎么通知串起来，从 initData 到 defineReactive 重走一遍响应式"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

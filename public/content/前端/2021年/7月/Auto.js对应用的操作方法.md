@@ -2,8 +2,8 @@
 title: Auto.js对应用的操作方法
 date: 2021-10-23
 cover: /img/d2.webp
-desc: Auto.js对应用的操作方法
-tags: [JavaScript, 前端]
+desc: "启动、等待、卸载应用都靠 app.launchApp、waitForActivity 这些命令，配合包名和 Activity 名判断当前停在哪个页面。"
+tags: ["前端","Auto.js"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: Vue-cli 4中的全局样式配置
 date: 2021-06-17
 cover: /img/d4.webp
-desc: Vue-cli 4中的全局样式配置
-tags: [Vue, 前端]
+desc: "装 sass 和 sass-resources-loader，在 vue.config.js 里配好预注入的 scss 文件，各组件就能直接用公共变量和样式。"
+tags: ["前端","CSS","Vue2"]
 sticky: false
 ---
 

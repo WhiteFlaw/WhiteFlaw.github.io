@@ -2,8 +2,8 @@
 title: JavaScript工作者线程
 date: 2024-10-19
 cover: /img/d1.webp
-desc: JavaScript工作者线程
-tags: [JavaScript, 前端]
+desc: "Worker 只能加载同源脚本，靠 postMessage 与 onmessage 跟主线程通信，启动有延迟，terminate 不给清理机会。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

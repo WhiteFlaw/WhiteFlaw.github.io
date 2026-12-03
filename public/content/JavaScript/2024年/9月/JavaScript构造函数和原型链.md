@@ -2,8 +2,8 @@
 title: javascript监听鼠标按键的补充
 date: 2024-09-21
 cover: /img/d2.webp
-desc: javascript监听鼠标按键的补充
-tags: [JavaScript, 前端]
+desc: "构造函数用 new 造对象，prototype 上挂着 constructor，原型链就这么一层层接下去，函数名大写以标明它是类。"
+tags: ["JavaScript","原型与继承"]
 sticky: false
 ---
 

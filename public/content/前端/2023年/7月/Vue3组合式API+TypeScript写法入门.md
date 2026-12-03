@@ -2,8 +2,8 @@
 title: Vue3组合式API+TypeScript写法入门
 date: 2023-07-21
 cover: /img/d6.webp
-desc: Vue3组合式API+TypeScript写法入门
-tags: [Vue, 前端]
+desc: "Vue3组合式API配TS的写法梳理，reactive只收对象、非对象交给ref，赋值时给接口或泛型，函数要注明参数和返回值。"
+tags: ["前端","Vue3","TypeScript"]
 sticky: false
 ---
 

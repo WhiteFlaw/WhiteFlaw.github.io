@@ -2,8 +2,8 @@
 title: 《你不知道的JavaScript》作用域闭包
 date: 2025-03-20
 cover: /img/d2.webp
-desc: 《你不知道的JavaScript》作用域闭包
-tags: [JavaScript]
+desc: "闭包是函数对原作用域的引用；循环里 setTimeout 全打印同一个值，得用立即执行函数为每轮留下独立作用域。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

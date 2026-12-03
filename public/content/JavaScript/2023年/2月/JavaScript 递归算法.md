@@ -2,8 +2,8 @@
 title: JavaScript 递归算法
 date: 2023-02-04
 cover: /img/d4.webp
-desc: JavaScript 递归算法
-tags: [JavaScript, 前端]
+desc: "递归函数必须有基线条件才停得下来，每次自调用都会压入调用栈，可以用断点看 factorial 的栈帧一层层进出。"
+tags: ["JavaScript","数据结构"]
 sticky: false
 ---
 

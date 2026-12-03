@@ -2,8 +2,8 @@
 title: Vue3+Cli4使用Echarts5
 date: 2021-09-14
 cover: /img/d4.webp
-desc: Vue3+Cli4使用Echarts5
-tags: [Vue, 前端]
+desc: "Vue3 里没有 Vue.prototype 可挂，按需引入和全局引入两条路都试过，最后在 main.js 写 import * as echarts 才跑通。"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

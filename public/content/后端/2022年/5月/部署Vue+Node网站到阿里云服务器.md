@@ -2,8 +2,8 @@
 title: 部署Vue+Node网站到阿里云服务器
 date: 2022-05-06
 cover: /img/d6.webp
-desc: 部署Vue+Node网站到阿里云服务器
-tags: [Vue, 后端]
+desc: "SSH 连上阿里云 ECS 装宝塔面板，再在浏览器里传前端包、起 Node 服务、导入数据库，网站就跑起来了"
+tags: ["后端","Node.js","Vue2"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: Vue2 操作Element表格单列数据
 date: 2022-08-15
 cover: /img/d2.webp
-desc: Vue2 操作Element表格单列数据
-tags: [Vue, 前端]
+desc: "在el-table里用v-for外套div、靠v-if判断列名，只给金额那列插千分制函数，后端原始数据保持不变。"
+tags: ["前端","Vue2","Element"]
 sticky: false
 ---
 

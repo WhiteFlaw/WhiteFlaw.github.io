@@ -2,8 +2,8 @@
 title: JavaScript 如何简化代码里的多级判定
 date: 2022-10-26
 cover: /img/d1.webp
-desc: JavaScript 如何简化代码里的多级判定
-tags: [JavaScript, 前端]
+desc: "用 && 这类逻辑运算符替代层层 if-else，把函数开头的前置判定压成一排闸口，Vue 2.6 源码里大量这么写。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

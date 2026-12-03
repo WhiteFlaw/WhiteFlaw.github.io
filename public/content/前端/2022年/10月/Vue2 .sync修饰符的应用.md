@@ -2,8 +2,8 @@
 title: Vue2 .sync修饰符的应用
 date: 2022-10-01
 cover: /img/d2.webp
-desc: Vue2 .sync修饰符的应用
-tags: [Vue, 前端]
+desc: "父子组件同步弹窗 visible 时不用自己写 props 加 $emit，用 .sync 修饰符就够了，附完整对照示例"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

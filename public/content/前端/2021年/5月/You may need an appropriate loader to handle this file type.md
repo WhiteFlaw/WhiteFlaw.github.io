@@ -2,8 +2,8 @@
 title: You may need an appropriate loader to handle this file type
 date: 2021-05-10
 cover: /img/d4.webp
-desc: You may need an appropriate loader to handle this file type
-tags: [前端]
+desc: "装了 css-loader 和 style-loader 仍报要 loader，根因是 webpack、cli 和 loader 版本不搭，换成同期发布的一组就好。"
+tags: ["前端","webpack","踩坑记录"]
 sticky: false
 ---
 

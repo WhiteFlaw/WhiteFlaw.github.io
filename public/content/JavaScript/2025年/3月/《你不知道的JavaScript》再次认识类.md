@@ -2,8 +2,8 @@
 title: 《你不知道的JavaScript》再次认识类
 date: 2025-03-31
 cover: /img/d4.webp
-desc: 《你不知道的JavaScript》再次认识类
-tags: [JavaScript]
+desc: "类只是描述实例该有什么的蓝图，本身动不了数据；子类重写同名方法实现多态，混入那套复制语法不值得。"
+tags: ["JavaScript","原型与继承"]
 sticky: false
 ---
 

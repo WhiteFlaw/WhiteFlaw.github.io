@@ -3,13 +3,16 @@ import { readdir, readFile, stat, mkdir, writeFile,rm } from 'fs/promises'
 import matter from 'gray-matter'
 import type { Plugin } from 'vite'
 import yaml from 'yaml'
+import { countContentChars } from '../src/utils/reading-time'
 
 export function genNavPlugin(navName:string,treeName:string,baseUrl:string): Plugin {
     return {
         name: 'gen-nav',
         async buildStart() {
-            const contentDir = resolve(__dirname, 'public/content')
-            const outDir = resolve(__dirname, 'public/generated')
+            // 用 cwd 而不是 __dirname：本文件在 package/ 下，__dirname 会指错目录。
+            // vite 都是在项目根启动的，cwd 就是根目录。
+            const contentDir = resolve(process.cwd(), 'public/content')
+            const outDir = resolve(process.cwd(), 'public/generated')
 
             await rm(outDir, { recursive: true, force: true })
             await mkdir(outDir, { recursive: true })
@@ -102,7 +105,10 @@ export function genNavPlugin(navName:string,treeName:string,baseUrl:string): Plu
                                 cover: data.cover,
                                 tags: data.tags || [],
                                 excerpt: data.desc || content.trim().split('\n')[0].slice(0, 120) + '...',
-                                sticky: data.sticky || false
+                                sticky: data.sticky || false,
+                                extension: extension,
+                                // 阅读时长按正文字符数算，和文章页用同一个函数
+                                wordCount: countContentChars(content)
                             }
                         } else if (extension === 'html') {
                             // 解析 HTML 文件的元数据
@@ -141,7 +147,9 @@ export function genNavPlugin(navName:string,treeName:string,baseUrl:string): Plu
                                 //@ts-ignore
                                 tags: ['网页'],
                                 excerpt: excerpt,
-                                sticky: false
+                                sticky: false,
+                                extension: extension,
+                                wordCount: countContentChars(raw.replace(/<[^>]*>/g, ''))
                             }
                         } else if (extension === 'txt') {
                             // 解析 TXT 文件的元数据
@@ -160,7 +168,8 @@ export function genNavPlugin(navName:string,treeName:string,baseUrl:string): Plu
                                 tags: ['文本'],
                                 excerpt: excerpt,
                                 sticky: false,
-                                extension: extension
+                                extension: extension,
+                                wordCount: countContentChars(raw)
                             }
                         } else if (['pdf', 'doc', 'docx', 'xls', 'xlsx'].includes(extension)) {
                             // 处理 PDF、Word 和 Excel 文件

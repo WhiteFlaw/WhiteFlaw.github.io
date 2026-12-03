@@ -5,7 +5,7 @@
  *       未认证的 API 每小时只有 60 次额度（按 IP 算），
  *       反复刷新就会 403，模块整块消失 —— 这个反复出现。
  *
- * 方案：构建时拉一次，写成 public/generated/changelog.json。
+ * 方案：构建时拉一次，写成 public/<CHANGELOG_CONFIG.file>（默认 generated/changelog.json）。
  *       前端只读这个静态文件，永远不会限流。
  *
  * 代价：更新日志随部署刷新，不是实时。对「更新日志」这种内容够了。
@@ -57,14 +57,15 @@ async function fetchCommits(repo: string, limit: number): Promise<ChangelogItem[
     .slice(0, limit)
 }
 
-export default function changelogPlugin(options: { repo: string; limit?: number }): Plugin {
-  const { repo, limit = 12 } = options
+export default function changelogPlugin(options: { repo: string; limit?: number; file?: string }): Plugin {
+  const { repo, limit = 12, file = 'generated/changelog.json' } = options
   let config: ResolvedConfig
   let done = false
 
   return {
     name: 'wf-changelog',
-    apply: 'build',
+    // 不限制 apply：dev 也要生成 changelog.json，否则本地跑起来
+    // 移动端和侧栏的「更新日志」永远是空的，改这块等于看不见效果。
 
     configResolved(resolved) {
       config = resolved
@@ -76,14 +77,15 @@ export default function changelogPlugin(options: { repo: string; limit?: number 
       if (done) return
       done = true
 
-      const outDir = path.resolve(config.root, 'public/generated')
-      const outFile = path.join(outDir, 'changelog.json')
+      // 路径和前端读的是同一个常量（src/constants 里的 CHANGELOG_CONFIG.file）
+      const outFile = path.resolve(config.root, 'public', file)
+      const outDir = path.dirname(outFile)
 
       try {
         const items = await fetchCommits(repo, limit)
         fs.mkdirSync(outDir, { recursive: true })
         fs.writeFileSync(outFile, JSON.stringify(items, null, 2), 'utf8')
-        console.log(`✓ 更新日志已生成：${items.length} 条 → public/generated/changelog.json`)
+        console.log(`✓ 更新日志已生成：${items.length} 条 → public/${file}`)
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e)
         // 拉不到不要让构建失败 —— 保留上一次的文件（如果有），

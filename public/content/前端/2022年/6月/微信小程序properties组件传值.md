@@ -2,8 +2,8 @@
 title: 微信小程序properties组件传值
 date: 2022-06-05
 cover: /img/d4.webp
-desc: 微信小程序properties组件传值
-tags: [前端]
+desc: "Vue 的 props 在小程序里叫 properties，子组件声明类型和默认值来接，父组件直接写属性传，加 model: 前缀还能双向绑定。"
+tags: ["前端","微信小程序"]
 sticky: false
 ---
 

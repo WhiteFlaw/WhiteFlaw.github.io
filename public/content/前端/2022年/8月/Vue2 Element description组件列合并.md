@@ -2,8 +2,8 @@
 title: Vue2 Element description组件列合并
 date: 2022-08-16
 cover: /img/d1.webp
-desc: Vue2 Element description组件列合并
-tags: [Vue, 前端]
+desc: "el-descriptions 想让首行 3 列其余 4 列，调 labelStyle 消不掉格子，改用一个大 descriptions 套两个子 descriptions 分区排版。"
+tags: ["前端","Vue2","Element"]
 sticky: false
 ---
 

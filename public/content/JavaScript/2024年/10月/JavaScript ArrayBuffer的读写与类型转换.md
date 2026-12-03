@@ -2,8 +2,8 @@
 title: JavaScript ArrayBuffer的读写与类型转换
 date: 2024-10-01
 cover: /img/d6.webp
-desc: JavaScript ArrayBuffer的读写与类型转换
-tags: [JavaScript, 前端]
+desc: "用 DataView 按指定元素类型给 ArrayBuffer 读写，再按各类型占的字节，把 Int8 数据拼成 Int16 之类的形态。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

@@ -2,8 +2,8 @@
 title: CSS中的Positon属性
 date: 2020-11-19
 cover: /img/d1.webp
-desc: CSS中的Positon属性
-tags: [CSS, 前端]
+desc: "元素挤在文档流里摆不到位置，用 position 的 static、relative、absolute、fixed、sticky 让它们脱离常规布局，顺带提醒浮动塌陷。"
+tags: ["前端","CSS"]
 sticky: false
 ---
 

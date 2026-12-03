@@ -2,8 +2,8 @@
 title: 读Vue 2源码二
 date: 2022-10-23
 cover: /img/d6.webp
-desc: 读Vue 2源码二
-tags: [Vue, 前端]
+desc: "补第一篇留下的支线，讲 initLifecycle 怎么找父级和根实例，事件监听从 processAttrs、addHandler 一路生成到 initEvents。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

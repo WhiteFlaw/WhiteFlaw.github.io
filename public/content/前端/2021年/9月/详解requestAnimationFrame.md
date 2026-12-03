@@ -2,8 +2,8 @@
 title: 详解requestAnimationFrame
 date: 2021-09-01
 cover: /img/d5.webp
-desc: 详解requestAnimationFrame
-tags: [JavaScript, 前端]
+desc: "对比 setInterval 掉帧和屏幕刷新率不同步的毛病，讲清 requestAnimationFrame 为什么能让动画跟上刷新还省电"
+tags: ["前端","浏览器 API"]
 sticky: false
 ---
 

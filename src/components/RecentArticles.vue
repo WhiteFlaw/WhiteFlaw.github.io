@@ -21,7 +21,7 @@
       </p>
     </div>
     
-    <div v-else data-lenis-prevent class="space-y-3 flex-1 min-h-0 overflow-y-auto pr-1 toc-scrollbar">
+    <div v-else data-lenis-prevent class="space-y-3 flex-1 min-h-0 overflow-y-auto pr-1 toc-scrollbar fade-bottom">
       <router-link
         v-for="article in recentArticles"
         :key="article.path"

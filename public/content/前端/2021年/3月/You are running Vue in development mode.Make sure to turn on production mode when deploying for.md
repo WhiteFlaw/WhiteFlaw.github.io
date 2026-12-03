@@ -2,8 +2,8 @@
 title: You are running Vue in development mode.Make sure to turn on production mode when deploying for
 date: 2021-03-29
 cover: /img/d4.webp
-desc: You are running Vue in development mode.Make sure to turn on production mode when deploying for
-tags: [Vue, 前端]
+desc: "控制台一直提示 Vue 跑在开发模式，在引入 Vue 之后加一句 Vue.config.productionTip = false 就能把这条提示消掉。"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

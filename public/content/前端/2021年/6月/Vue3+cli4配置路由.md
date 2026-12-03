@@ -2,8 +2,8 @@
 title: Vue3+cli4配置路由
 date: 2021-06-19
 cover: /img/d2.webp
-desc: Vue3+cli4配置路由
-tags: [Vue, 前端]
+desc: "从 router/index.js 的 routes 写起，一路覆盖路由懒加载、嵌套、动态路由传参，末尾补了 Vue3 的 history 模式配置。"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

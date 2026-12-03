@@ -2,8 +2,8 @@
 title: Vue3 Props父子组件传值
 date: 2021-04-25
 cover: /img/d2.webp
-desc: Vue3 Props父子组件传值
-tags: [Vue, 前端]
+desc: "封装组件时把固定项写死、把尺寸这类可变项用 props 暴露给父组件，子组件用数组形式的动态 style 接收，并做异步监听。"
+tags: ["前端","Vue3"]
 sticky: false
 ---
 

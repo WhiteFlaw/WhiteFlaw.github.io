@@ -2,8 +2,8 @@
 title: 读Vue 2源码五
 date: 2022-11-05
 cover: /img/d3.webp
-desc: 读Vue 2源码五
-tags: [Vue, 前端]
+desc: "从 Object.defineProperty 讲起，看 Observer、Dep 怎么把属性读写变成可被监听的通知，回答何时该更新"
+tags: ["前端","Vue2"]
 sticky: false
 ---
 

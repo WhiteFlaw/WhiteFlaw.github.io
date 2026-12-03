@@ -2,8 +2,8 @@
 title: Vue3 Element-Plus pagination实现翻页
 date: 2022-05-05
 cover: /img/d6.webp
-desc: Vue3 Element-Plus pagination实现翻页
-tags: [Vue, 前端]
+desc: "Vue3 里做翻页，total 和 v-model:current-page 必须传，配好 layout、background，再按当前页码切出数据渲染。"
+tags: ["前端","Vue3","Element"]
 sticky: false
 ---
 

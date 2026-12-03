@@ -2,8 +2,8 @@
 title: Git基础指令
 date: 2021-07-21
 cover: /img/d6.webp
-desc: Git基础指令
-tags: [前端]
+desc: "从集中式和分布式版本控制的差别讲起，把 git init、status、add、commit、log 这些日常指令按使用场景串了一遍。"
+tags: ["前端","Git"]
 sticky: false
 ---
 

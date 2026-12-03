@@ -2,8 +2,8 @@
 title: JavaScript正确的分析报错信息
 date: 2023-01-14
 cover: /img/d2.webp
-desc: JavaScript正确的分析报错信息
-tags: [JavaScript, 前端]
+desc: "控制台和终端的报错要从下往上看调用栈，先读第一行说明，再顺路径找到自己代码里的出错行，TypeError 多半是 undefined 引起。"
+tags: ["JavaScript","踩坑记录"]
 sticky: false
 ---
 

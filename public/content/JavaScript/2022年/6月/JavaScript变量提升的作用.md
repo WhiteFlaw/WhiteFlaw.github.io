@@ -2,8 +2,8 @@
 title: JavaScript变量提升的作用
 date: 2022-06-22
 cover: /img/d4.webp
-desc: JavaScript变量提升的作用
-tags: [JavaScript, 前端]
+desc: "变量提升发生在预解析阶段，声明提前分配内存、函数可先调用，赋值还留在原位，所以先调用函数表达式会报 TypeError。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

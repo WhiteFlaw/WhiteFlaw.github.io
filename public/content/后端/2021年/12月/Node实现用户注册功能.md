@@ -2,8 +2,8 @@
 title: Node实现用户注册功能
 date: 2021-12-01
 cover: /img/d3.webp
-desc: Node实现用户注册功能
-tags: [Node, 后端]
+desc: "注册功能从前端弹窗一路做到加密入库，controllers、models、utils 各自该放什么也顺带理清了"
+tags: ["后端","Node.js"]
 sticky: false
 ---
 

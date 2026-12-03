@@ -2,8 +2,8 @@
 title: JavaScript数据结构 队列
 date: 2023-01-08
 cover: /img/d3.webp
-desc: JavaScript数据结构 队列
-tags: [JavaScript, 前端]
+desc: "队列先进先出，用对象加 count、lowestCount 两个指针实现入队、出队、peek 和 isEmpty，避开数组 shift 的性能损耗。"
+tags: ["JavaScript","数据结构"]
 sticky: false
 ---
 

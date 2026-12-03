@@ -2,8 +2,8 @@
 title: JavaScript用requestAnimationFrame与定时器做节流
 date: 2024-09-27
 cover: /img/d5.webp
-desc: JavaScript用requestAnimationFrame与定时器做节流
-tags: [JavaScript, 前端]
+desc: "单靠 requestAnimationFrame 管不住推入次数，单靠计时器又有误差，两者搭配才既能限流又不掉帧。"
+tags: ["JavaScript","浏览器 API","性能优化"]
 sticky: false
 ---
 

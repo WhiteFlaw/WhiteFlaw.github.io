@@ -2,8 +2,8 @@
 title: WARNING in configuration The ‘mode‘ option hasnot been set, webpack will fallback
 date: 2021-05-10
 cover: /img/d3.webp
-desc: WARNING in configuration The ‘mode‘ option hasnot been set, webpack will fallback
-tags: [前端]
+desc: "webpack 5.36 里配置文件写了 mode 也没用，命令行还得带 --mode=development，否则照样警告并 fallback 到 production。"
+tags: ["前端","webpack","踩坑记录"]
 sticky: false
 ---
 

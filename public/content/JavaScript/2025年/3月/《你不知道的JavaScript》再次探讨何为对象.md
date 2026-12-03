@@ -2,8 +2,8 @@
 title: 《你不知道的JavaScript》再次探讨何为对象
 date: 2025-03-23
 cover: /img/d2.webp
-desc: 《你不知道的JavaScript》再次探讨何为对象
-tags: [JavaScript]
+desc: "简单基本类型不是对象，typeof null 为 object 是二进制判断的历史 bug，字面量会在需要时被引擎自动装箱。"
+tags: ["JavaScript"]
 sticky: false
 ---
 

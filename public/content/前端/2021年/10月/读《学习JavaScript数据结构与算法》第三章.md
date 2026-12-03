@@ -2,8 +2,8 @@
 title: 读《学习JavaScript数据结构与算法》第三章
 date: 2021-10-21
 cover: /img/d6.webp
-desc: 读《学习JavaScript数据结构与算法》第三章
-tags: [JavaScript, 前端]
+desc: "数组的增删、排序、拼接这些方法过了一遍，又补上 ES6 的 for...of、find、from、fill、includes 等新接口和二维数组用法。"
+tags: ["前端","数据结构","JavaScript"]
 sticky: false
 ---
 
