@@ -113,7 +113,7 @@ JavaScript 基于`reduce()`方法对数组内多对象的同属性运算, `reduc
 
 每页的表格结构基本是这样:
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/9月/JavaScript%20reduce实现对象数组内同属性运算/1.png)
+![在这里插入图片描述](../../../img/2022年/9月/JavaScript%20reduce实现对象数组内同属性运算/1.png)
 
 右侧大栏目下应为14个子栏目, 对应数据结构中14个trxnAmt数字项.
 每行为一个对象, 那么跨对象求和的话需要计算纵向total, 也就是末行total.
@@ -181,7 +181,7 @@ getColEventTotal({ commit }, mainSearchRes) {
 
 在几次传值运算失败后我决定先写个demo测试一下：
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/9月/JavaScript%20reduce实现对象数组内同属性运算/2.png)
+![在这里插入图片描述](../../../img/2022年/9月/JavaScript%20reduce实现对象数组内同属性运算/2.png)
 
 如图， 如果不进行数字转换直接输出前后值字符串，第一个旧值一旦进行一次相加就会变成`undefined`.
 我不太理解为什么两个数字相加能够得到`undefined`.
@@ -298,7 +298,7 @@ function getColEventTotal() {
 
 getColEventTotal()
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/9月/JavaScript%20reduce实现对象数组内同属性运算/3.png)
+![在这里插入图片描述](../../../img/2022年/9月/JavaScript%20reduce实现对象数组内同属性运算/3.png)
 成功.
 
 ---
@@ -360,7 +360,7 @@ function getColEventTotal() {
 getColEventTotal()
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/9月/JavaScript%20reduce实现对象数组内同属性运算/4.png)
+![在这里插入图片描述](../../../img/2022年/9月/JavaScript%20reduce实现对象数组内同属性运算/4.png)
 
 
 ---

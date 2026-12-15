@@ -130,7 +130,7 @@ sticky: false
 ```
 LiveServer:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/1.gif)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/1.gif)
 
 # 二、拆分HDR生效代码
 ```javascript
@@ -144,8 +144,8 @@ hdrCubeMap = new HDRCubeTextureLoader()
   });
 ```
 `.setPath`, 是`HDRCubeTextureLoader类`从`Loader基类`继承而来:
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/2.png)
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/3.png)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/2.png)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/3.png)
 
 ---
 
@@ -192,11 +192,11 @@ HDRCubeTextureLoader源码: [hithub-HDRCubeTextureLoader](https://github.com/mrd
 看源码...
 super()作为函数调用时代表父类的构造函数, ES6要求子类的构造函数必须调用一次super();
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/4.png)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/4.png)
 
 先检测传入的是不是数组, 如果不是, 后面的遍历操作会受到影响:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/5.png)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/5.png)
 
 也可以看出load里可以调用`onLoad`, `onProgress`, `onError`三个回调函数.
 
@@ -212,22 +212,22 @@ setDataType( value ) {
 如果传入数组, 那么正常执行,
 令texture等于CubeTexture() new出的构造对象, 然后根据实际传入的值来改动texture.
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/6.png)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/6.png)
 
 里面的`loadHDRData`方法, 基于hdr文件改动`CubeTexture()`生成的初始贴图`texture` :
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/7.png)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/7.png)
 
 最后的`loaded == 6`也是可见这个方法针对HDR文件数量为6的情况.
 这样会返回6份不同的, 处理完的贴图, 放在texture.image数组里.
 
 下面的循环语句遍历每一个文件, 为其执行`loadHDRData()`, 生成贴图：
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/8.png)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/8.png)
 
 `HDRCubeTextureLoader`最后返回1个`texture`, `texture.images`内包含着6张根据HDR文件解析出的贴图:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/9.png)
+![在这里插入图片描述](../../../img/2022年/7月/Three.js%20HDRCubeTextureLoader%20基于多个HDR文件的场景渲染思路/9.png)
 然后将texture传给:
 
 ```javascript

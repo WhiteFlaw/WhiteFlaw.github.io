@@ -16,9 +16,9 @@ sticky: false
 
 <font color=#999AAA >配置webpack.config.js完成;webpack & webpack-cli安裝完成;css-loader & style-loader安裝到上級文件夾完成,執行打包時輸入webpack顯示如下:
 
-![在这里插入图片描述](../../../img/前端/2021年/5月/You%20may%20need%20an%20appropriate%20loader%20to%20handle%20this%20file%20type/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/5月/You%20may%20need%20an%20appropriate%20loader%20to%20handle%20this%20file%20type/1.jpeg)
 也沒有生成Hash值
-![在这里插入图片描述](../../../img/前端/2021年/5月/You%20may%20need%20an%20appropriate%20loader%20to%20handle%20this%20file%20type/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/5月/You%20may%20need%20an%20appropriate%20loader%20to%20handle%20this%20file%20type/2.jpeg)
 "您或許需要loader來處理這種類型的文件",但我已經安裝了正確的loader.
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -36,7 +36,7 @@ webpack-cli3.3.12
 style-loader1.1.3   
 css-loader3.6.0 
 組合,輸入webpack指令成功打包,打包指令加入路徑亦成功打包;
-![在这里插入图片描述](../../../img/前端/2021年/5月/You%20may%20need%20an%20appropriate%20loader%20to%20handle%20this%20file%20type/3.jpeg)
+![在这里插入图片描述](../../../img/2021年/5月/You%20may%20need%20an%20appropriate%20loader%20to%20handle%20this%20file%20type/3.jpeg)
 
 
 

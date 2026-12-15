@@ -14,7 +14,7 @@ sticky: false
 # 前言
 需求是`description`需要做成首行3列, 剩余行为4列, 额, 我说的是算上标签, 就像这样:
 
-![在这里插入图片描述](../../../img/前端/2022年/8月/Vue2%20Element%20description组件列合并/1.png)
+![在这里插入图片描述](../../../img/2022年/8月/Vue2%20Element%20description组件列合并/1.png)
 
 你可能会说"啊, 你这个笨蛋为什么不去用`labelStyle`或者`contentStyle`来消减表格呢?"
 我肯定是试过的啦...不行嘛.
@@ -29,7 +29,7 @@ sticky: false
 这个想法多少是有点天真.
 当我把`labelStyle`设置为`display:none`时整个`content`格子直接向左塌陷到了`label`的原位置并且它自身的宽度把整个一列的`label`全都撑的胀起来:
 
-![在这里插入图片描述](../../../img/前端/2022年/8月/Vue2%20Element%20description组件列合并/2.png)
+![在这里插入图片描述](../../../img/2022年/8月/Vue2%20Element%20description组件列合并/2.png)
 不要用`width`..我试过了, 会有一些比较恐怖的效果.
 不过我确实没有试过用`::v-deep`操作`element`内部属性然后设置样式来消减宽度.
 
@@ -99,7 +99,7 @@ sticky: false
 ```
 表格局部空缺的问题解决了, 然而仍旧不能完全令人满意, 虽然可以通过宽度调节达到效果, 但是label难以居中, 并且, 没有了`el-description`本身的table规格, 这个表格的对齐方式并不稳定, 最上层很容易和下层错位:
 
-![在这里插入图片描述](../../../img/前端/2022年/8月/Vue2%20Element%20description组件列合并/3.png)
+![在这里插入图片描述](../../../img/2022年/8月/Vue2%20Element%20description组件列合并/3.png)
 
 
 ---
@@ -110,7 +110,7 @@ sticky: false
 总体思路还是单独处理`el-description-item`, 但使用了官方提供的属性, 也是更加规范的方法.
 `column`属性规定的是一行几个`item`, 注意一个完整的`item`在不加style的情况下是由`label`和`content`组成的一对横向格子.
 `span`规定描述列表的列数, 一列是由一个完整的`item`起头, 注意一个完整的`item`在不加style的情况下是由`label`和`content`组成的一对横向格子.
-![在这里插入图片描述](../../../img/前端/2022年/8月/Vue2%20Element%20description组件列合并/4.png)
+![在这里插入图片描述](../../../img/2022年/8月/Vue2%20Element%20description组件列合并/4.png)
 
 
 ```html

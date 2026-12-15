@@ -51,7 +51,7 @@ console.log(自定义名.属性之一);
     console.log("这是req:" + req);
     console.log(url);
 ```
-![在这里插入图片描述](../../../img/后端/2021年/11月/WHATWG%20API——url.parse()的替代方案/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/11月/WHATWG%20API——url.parse()的替代方案/1.jpeg)
 
 变量外面套大括号:
 不加括号相当于把req对象赋给局部变量host
@@ -90,7 +90,7 @@ console.log("port: " + myURL.port);
 console.log("hash: " + myURL.hash); */
 ```
 结果:
-![在这里插入图片描述](../../../img/后端/2021年/11月/WHATWG%20API——url.parse()的替代方案/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/11月/WHATWG%20API——url.parse()的替代方案/2.jpeg)
 因为URL里没有某些部分的内容, 所以后面4句没有进行输出.
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">

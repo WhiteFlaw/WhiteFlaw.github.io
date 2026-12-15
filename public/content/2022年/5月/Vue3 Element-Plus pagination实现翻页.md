@@ -14,7 +14,7 @@ sticky: false
 # 前言
 在Vue3环境下快速呈现一个基本的pagination, 能实现换页.
 但是没有换页动画.
-![在这里插入图片描述](../../../img/前端/2022年/5月/Vue3%20Element-Plus%20pagination实现翻页/1.gif)
+![在这里插入图片描述](../../../img/2022年/5月/Vue3%20Element-Plus%20pagination实现翻页/1.gif)
 
 ---
 

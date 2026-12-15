@@ -49,12 +49,12 @@ function comput(par1, par2) {
 ```javascript
 comput("string", 3);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/1.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/1.png)
 而对于能够转换为Number的字符串, 就可以成功转为Number参与运算得到Number.
 ```javascript
 comput("6", 3);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/2.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/2.png)
 
 ---
 
@@ -65,12 +65,12 @@ comput("6", 3);
 ```javascript
 comput("string", true);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/3.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/3.png)
 而对于其他运算方法, 在String可以转换为Number的情况下, 由于true会转换为1, false会转换为0, 所以会得到Number.
 ```javascript
 comput("6", true);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/4.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/4.png)
 
 ---
 
@@ -81,13 +81,13 @@ comput("6", true);
 ```javascript
 comput("string", undefined);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/5.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/5.png)
 对于可以转为Number的String, 也会优先进行类型的转换, 但是由于undefined会稳定的转为NaN, 所以依旧是无济于事的NaN了.
 
 ```javascript
 comput("6", undefined);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/6.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/6.png)
 
 ---
 
@@ -99,12 +99,12 @@ String当然还是分为可转换为Number和不可转换Number的类型, 并且
 comput("string", null);
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/7.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/7.png)
 
 ```javascript
 comput("6", null);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/8.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/8.png)
 
 ---
 
@@ -115,26 +115,26 @@ String和Array,
 ```javascript
 comput("string", []);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/9.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/9.png)
 
 这种情况下String可以转换为Number, 根据乘法和减法的区别来看, 空字符串在运算时转换为了Number类型值0;
 
 ```javascript
 comput("6", []);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/10.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/10.png)
 
 排除加法, 这种情况下String无法成功转为Number, 结果会是NaN和String的运算. 
 
 ```javascript
 comput("string", [1, 2, 3]);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/11.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/11.png)
 对于可转为Number类型的String, 
 ```javascript
 comput("6", [1, 2, 3]);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/12.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/12.png)
 
 ---
 
@@ -144,13 +144,13 @@ comput("6", [1, 2, 3]);
 comput("string", {});
 comput("6", {});
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/13.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/13.png)
 
 ```javascript
 comput("string", { name: "baiX" });
 comput("6", { name: "baiX" });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/14.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/14.png)
 
 ---
 
@@ -160,7 +160,7 @@ comput("6", { name: "baiX" });
 comput("string", function () { });
 comput("6", function () { });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/15.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/15.png)
 工程量略大啊...
 感觉做了一个错误的选择哈哈...
 
@@ -175,7 +175,7 @@ comput("6", function () { });
 comput(3, "string");
 comput(3, "3");
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/16.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/16.png)
 
 ---
 
@@ -184,7 +184,7 @@ comput(3, "3");
 comput(3, true);
 comput(3, true);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/17.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/17.png)
 
 ---
 
@@ -193,7 +193,7 @@ comput(3, true);
 comput(3, undefined);
 comput(3, undefined);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/18.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/18.png)
 
 ---
 
@@ -202,7 +202,7 @@ comput(3, undefined);
 comput(3, null);
 comput(3, null);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/19.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/19.png)
 
 ---
 
@@ -211,11 +211,11 @@ comput(3, null);
 ```javascript
 comput(3, []);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/20.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/20.png)
 ```javascript
 comput(3, [1, 2, 3]);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/21.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/21.png)
 
 ---
 
@@ -225,7 +225,7 @@ comput(3, [1, 2, 3]);
 comput(3, {});
 comput(3, { name: "baiX" });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/22.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/22.png)
 
 ---
 
@@ -234,7 +234,7 @@ comput(3, { name: "baiX" });
 ```javascript
 comput(3, function () { });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/23.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/23.png)
 
 ---
 
@@ -247,7 +247,7 @@ comput(3, function () { });
 comput(true, "string");
 comput(true, "3");
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/24.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/24.png)
 
 ---
 
@@ -256,7 +256,7 @@ comput(true, "3");
 ```javascript
 comput(true, 33);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/25.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/25.png)
 undefined, null, Boolean在和Number类型进行运算时, 加法运算不会进行拼接字符串操作.
 
 ---
@@ -267,14 +267,14 @@ undefined, null, Boolean在和Number类型进行运算时, 加法运算不会进
 ```javascript
 comput(true, undefined);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/26.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/26.png)
 ### null
 布尔值和null;
 
 ```javascript
 comput(true, null);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/27.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/27.png)
 
 ---
 
@@ -284,7 +284,7 @@ comput(true, null);
 comput(true, []);
 comput(true, [1, 2, 3]);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/28.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/28.png)
 
 ---
 
@@ -294,7 +294,7 @@ comput(true, [1, 2, 3]);
 comput(true, {});
 comput(true, { name: "baiX" });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/29.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/29.png)
 
 ---
 
@@ -303,7 +303,7 @@ comput(true, { name: "baiX" });
 ```javascript
 comput(true, function () { });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/30.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/30.png)
 
 ---
 
@@ -318,7 +318,7 @@ null和字符串
 comput(null, "string");
 comput(null, "3");
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/31.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/31.png)
 
 ---
 
@@ -328,7 +328,7 @@ Null进行Number类型转换为0, true进行Number类型转换为1.
 ```javascript
 comput(null, true);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/32.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/32.png)
 
 ---
 
@@ -338,7 +338,7 @@ null和undefined
 ```javascript
 comput(null, undefined);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/33.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/33.png)
 
 ---
 
@@ -349,7 +349,7 @@ null和数字
 ```javascript
 comput(null, 33);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/34.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/34.png)
 
 ### Array
 null和数组
@@ -358,7 +358,7 @@ null和数组
 comput(null, []);
 comput(null, [1, 2, 3]);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/35.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/35.png)
 
 ---
 
@@ -369,7 +369,7 @@ null和对象
 comput(null, {});
 comput(null, { name: "baiX" });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/36.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/36.png)
 
 ---
 
@@ -382,7 +382,7 @@ null和函数
 ```javascript
 comput(null, function () {});
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/37.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/37.png)
 
 ---
 
@@ -400,7 +400,7 @@ comput(undefined, "string");
 comput(undefined, "3");
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/38.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/38.png)
 
 ---
 
@@ -412,7 +412,7 @@ comput(undefined, "3");
 comput(undefined, true);
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/39.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/39.png)
 
 ---
 
@@ -424,7 +424,7 @@ PS: 加法运算: 因为NaN属于Number类型, 所以加法运算实质上是Num
 comput(undefined, 33);
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/40.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/40.png)
 
 ---
 
@@ -434,7 +434,7 @@ undefined和null运算, 根据结果来看双方至少有一方被转换为NaN, 
 ```javascript
 console.log(Number(null))
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/41.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/41.png)
 
 那么仅有可能是undefined的转换产生了NaN.
 而NaN + "null"的结果又为"NaNnull":
@@ -456,7 +456,7 @@ console.log(null + 9) //9
 ```javascript
 comput(undefined, null);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/42.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/42.png)
 这样的话结果也说得通.
 
 ---
@@ -471,7 +471,7 @@ console.log(typeof String([]));
 console.log(String([]));
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/43.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/43.png)
 
 ```javascript
 comput(undefined, []);
@@ -479,7 +479,7 @@ comput(undefined, [1, 2, 3]);
 ```
 而undefined依旧会向Number转换成为NaN, String与NaN的运算除了被识别为拼接字符串的加法, 其他都将被计算为NaN, 这样结果就说的通了.
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/44.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/44.png)
 
 ---
 
@@ -493,7 +493,7 @@ comput(undefined, { name: "baiX" });
 ```
 可见的是, 不论Object是否为空, 解析出的字符串都是一样的(话说从后端拿到的Object直接输出也是这样的, 有时候不太方便.).
 那么就相当于是进行Number类型的NaN和普通String的运算了, 结果也可以预计.
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/45.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/45.png)
 
 ---
 
@@ -507,7 +507,7 @@ undefined和函数
 comput(undefined, function () { });
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/46.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/46.png)
 还是不太理解为何加法不会发生Number类型转换, 如果底层本就如此....
 
 ---
@@ -526,7 +526,7 @@ comput([1, 2, 3], "string");
 comput([], "3");
 comput([1, 2, 3], "3");
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/47.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/47.png)
 
 ---
 
@@ -538,7 +538,7 @@ comput([1, 2, 3], "3");
 comput([], true);
 comput([1, 2, 3], true);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/48.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/48.png)
 
 ---
 
@@ -549,7 +549,7 @@ comput([1, 2, 3], true);
 comput([], 33);
 comput([1, 2, 3], 33);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/49.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/49.png)
 
 ---
 
@@ -560,7 +560,7 @@ comput([1, 2, 3], 33);
 comput([], null);
 comput([1, 2, 3], null);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/50.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/50.png)
 
 ---
 
@@ -571,7 +571,7 @@ comput([1, 2, 3], null);
 comput([], undefined);
 comput([1, 2, 3], undefined);
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/51.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/51.png)
 
 ---
 
@@ -583,7 +583,7 @@ comput([1, 2, 3], undefined);
 comput([], { name: "baiX" });
 comput([1, 2, 3], { name: "baiX" });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/52.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/52.png)
 
 ---
 
@@ -594,7 +594,7 @@ comput([1, 2, 3], { name: "baiX" });
 comput([], function () { });
 comput([1, 2, 3], function () { });
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/53.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/53.png)
 
 ---
 
@@ -602,7 +602,7 @@ comput([1, 2, 3], function () { });
 # Function
 函数和其他类型
 这个真的没什么好说的了, 我觉得从上面的测试也可以预计到结果:
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript类型隐式转换规律/54.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript类型隐式转换规律/54.png)
 
 # 总结一些规律
 String和所有类型执行加法都是直接将对方转化为字符串后拼接, 执行其他运算法时会在自身进行Number类型转换后参加运算.

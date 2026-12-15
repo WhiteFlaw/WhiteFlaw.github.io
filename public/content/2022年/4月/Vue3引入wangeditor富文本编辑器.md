@@ -69,7 +69,7 @@ onMounted(() => {
 </div>
 ```
 这样我们的编辑器就已经有个雏形了, 上面的工具栏可能略有不同, 这个可以手动配, 待会再说.
-![在这里插入图片描述](../../../img/前端/2022年/4月/Vue3引入wangeditor富文本编辑器/1.jpeg)
+![在这里插入图片描述](../../../img/2022年/4月/Vue3引入wangeditor富文本编辑器/1.jpeg)
 我们先要能拿到内容, 实现基本编辑功能.
 
 ---
@@ -101,7 +101,7 @@ editor.customConfig.onchange = (html) => {  //参数html即已经转化HTML格�
 editor.create()
 }）
 ```
-![在这里插入图片描述](../../../img/前端/2022年/4月/Vue3引入wangeditor富文本编辑器/2.jpeg)
+![在这里插入图片描述](../../../img/2022年/4月/Vue3引入wangeditor富文本编辑器/2.jpeg)
 也可以在旁边做一个能解析html的区域, 实时显示文章成品的样子, 用新的html不断覆盖旧的html就可以.
 
 ## 4.配置工具栏
@@ -122,7 +122,7 @@ editor.config.fontNames = [
         "微软雅黑",
       ];
 ```
-![在这里插入图片描述](../../../img/前端/2022年/4月/Vue3引入wangeditor富文本编辑器/3.jpeg)
+![在这里插入图片描述](../../../img/2022年/4月/Vue3引入wangeditor富文本编辑器/3.jpeg)
 
 那我们来做吧, 下面是onMounted中的所有代码了.
 ```javascript

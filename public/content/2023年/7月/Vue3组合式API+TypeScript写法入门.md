@@ -18,11 +18,11 @@ sticky: false
 原本打算结合class-component, Vue3不推荐就不用了: [OverView|Vue Class Component](https://class-component.vuejs.org/).
 而且是不再推荐基于类的组件写法, 推荐单文件组件, 组合式 API和setup语法糖.
 
-![在这里插入图片描述](../../../img/前端/2023年/7月/Vue3组合式API+TypeScript写法入门/1.png)
+![在这里插入图片描述](../../../img/2023年/7月/Vue3组合式API+TypeScript写法入门/1.png)
 
 而且这个库也好久没更新了: [vue-class-component npm](https://www.npmjs.com/package/vue-class-component?activeTab=versions)
 
-![在这里插入图片描述](../../../img/前端/2023年/7月/Vue3组合式API+TypeScript写法入门/2.png)
+![在这里插入图片描述](../../../img/2023年/7月/Vue3组合式API+TypeScript写法入门/2.png)
 
 ---
 

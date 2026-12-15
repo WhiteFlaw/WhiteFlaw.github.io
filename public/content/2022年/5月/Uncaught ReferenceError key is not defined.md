@@ -21,7 +21,7 @@ for(key in data.newArr) {
 ```
 Uncaught ReferenceError: key is not defined
 ```
-![在这里插入图片描述](../../../img/前端/2022年/5月/Uncaught%20ReferenceError%20key%20is%20not%20defined/1.jpeg)
+![在这里插入图片描述](../../../img/2022年/5月/Uncaught%20ReferenceError%20key%20is%20not%20defined/1.jpeg)
 
 ---
 

@@ -26,7 +26,7 @@ sticky: false
 requestAnimationFrame,
 字面意思"请求动画帧",估计该理解成"对动画的帧提出要求".
 通过控制回调函数的调用时机,它对动画过程的控制也确实精确到了帧,这是我这样理解的原因;
-![在这里插入图片描述](../../../img/前端/2021年/9月/详解requestAnimationFrame/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/详解requestAnimationFrame/1.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 # 二.动画的原理
@@ -76,7 +76,7 @@ requestAnimationFrame会让 [回调函数的执行频率] 与 [屏幕刷新的�
 # 四、如何使用requestAnimationFrame
 ## 1.直接使用:回调函数
 这个东西的用法其实跟setInterval()是一样的,但是...我想你应该在前面看到了这张图片:
-![在这里插入图片描述](../../../img/前端/2021年/9月/详解requestAnimationFrame/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/详解requestAnimationFrame/2.jpeg)
 是的,区别就是它不能完成自主调用,也不能写出来就无限次执行,你得在这个受它调用的回调函数最后再调用它一次他才能执行下一次,就像这样:
 
 ```typescript

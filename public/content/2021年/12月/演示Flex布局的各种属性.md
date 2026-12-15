@@ -39,13 +39,13 @@ sticky: false
 }
 ```
 
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/1.jpeg)
 ### flex-start
 对齐主轴开始方向,也就是一股脑的挤在主轴开始的一端:
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/2.jpeg)
 ### flex-end
 对齐主轴结束方向, 集中挤在主轴结束的一端:
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/3.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/3.jpeg)
 
 ### space-around
 令所有flex-Item的左右`margin`相同,但这意味着flex-Item之间的距离将会为2 * `margin`, 而主轴首末的flex-item与容器的距离为1 * `margin`:
@@ -61,7 +61,7 @@ sticky: false
   justify-content: space-around;
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/4.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/4.jpeg)
 时常会...不那么漂亮.
 
 ### space-evenly
@@ -77,7 +77,7 @@ sticky: false
   justify-content: space-evenly;
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/5.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/5.jpeg)
 
 ### space-between
 两端对齐,中间均匀分布,跟`space-evenly`的效果是一样的, 就是这个的首末会贴边.
@@ -92,7 +92,7 @@ sticky: false
   justify-content: space-between;
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/6.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/6.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -113,9 +113,9 @@ sticky: false
 }
 ```
 在交叉轴方向居中对齐, 也就是默认情况下的纵向居中对齐:
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/7.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/7.jpeg)
 在`justify-content:center`的情况下使用这个属性来达到横纵居中的效果, 就像这样:
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/8.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/8.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ### flex-start
@@ -132,7 +132,7 @@ sticky: false
 }
 ```
 在交叉轴方向  向交叉轴开始处对齐,默认情况下也就是对齐上部:
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/9.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/9.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ### flex-end
@@ -149,7 +149,7 @@ sticky: false
   align-items: flex-end;
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/10.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/10.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ### stretch
@@ -169,7 +169,7 @@ sticky: false
 }
 ```
 你可以看到它是直接将flex-item在交叉轴方向拉长, 而不是进行对齐.
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/11.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/11.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -190,7 +190,7 @@ sticky: false
   align-content:center;
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/12.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/12.jpeg)
 
 你可以看到顺利的完成了对齐, 即便没有多行情况出现.
 所以我有端猜想这个属性与`flex-wrap`的值挂钩, wrap允许换行后, 即便不实际出现换行, `align-content`属性也可以被启用;
@@ -199,10 +199,10 @@ sticky: false
 
 举例: 现在有10个box, 一行排不下的情况下它们去到了第二行.
 这是`align-items:center`提供的对齐方式, 你可以看到中间莫名的多了空白区域, 两行沿中线对称了.
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/13.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/13.gif)
 
 这是`align-content:center`的对齐方式:
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/14.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/14.gif)
 就是这样了, 它的优先级始终是比`align-items`要高的, 参考下方示例, 不论单行还是多行情况, 对齐方式在`align-items: flex-start;`和`align-content:center;`中都选择了center居中对齐.
 
 所以我觉得需要媒体查询或者别的甚麽来改变对齐方式的话,最好不要把两者放在一起使用,在大屏单行下使用`align-items`,在小屏多行环境下选择`align-content`.
@@ -226,7 +226,7 @@ sticky: false
 }
 ```
 
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/15.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/15.jpeg)
 center前面已经展示过两次啦...
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
@@ -245,7 +245,7 @@ center前面已经展示过两次啦...
   align-content: space-around; 
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/16.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/16.gif)
 看起来有点像直接使用`align-items:center`.......是吧?
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
@@ -265,7 +265,7 @@ center前面已经展示过两次啦...
   align-content: space-evenly; 
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/17.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/17.gif)
 你可以看到图中所有的间距都是相等的, 而不是像`align-content: space-around`中那样, 中间大两边小.
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
@@ -289,7 +289,7 @@ center前面已经展示过两次啦...
 }
 ```
 
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/18.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/18.gif)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -310,7 +310,7 @@ center前面已经展示过两次啦...
 ```
 以下是未经`align-content`处理过的换行:
 
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/19.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/19.gif)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -352,7 +352,7 @@ center前面已经展示过两次啦...
   background-color: rgb(74, 155, 74);        }  
 ```
 这里所有box的宽度都是一样的,所以我们用 [触碰到文字基线] 来判定一个box被压缩的速度, 首先碰到基线的(即横向尺寸不再改变的)就是被压缩的最狠的.
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/20.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/20.gif)
 
 肉眼可见的是`flex-shrink`的值越大被压缩的速度就越快, 比如这里box5最先碰到基线.
 
@@ -387,7 +387,7 @@ flex-Items能收缩到的最小尺寸为你设定的 `min-width` & `min-height`.
   background-color: rgb(229, 154, 231);
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/21.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/21.gif)
 
 在主轴上没有剩余空间时, `flex-grow`属性不会生效, 当然, 你可以提前把它添加上.
 上面这个图...向右扩张就有剩余空间了, 所以会生效的.
@@ -434,9 +434,9 @@ flex-Items能收缩到的最小尺寸为你设定的 `min-width` & `min-height`.
   background-color: rgb(218, 95, 95);
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/22.gif)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/22.gif)
 可以看到600px的时候刚刚好能够到达容器的极限尺寸:
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/23.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/23.jpeg)
 写flex布局的时候偶尔遇到主轴方向不能设置大小的情况, 这个属性应该也能帮得上忙.
 
 
@@ -445,13 +445,13 @@ flex-Items能收缩到的最小尺寸为你设定的 `min-width` & `min-height`.
 如果flex-Item主轴向尺寸小于flex-item的内容尺寸(或者小于baseline), 那就是谁值大按谁的来(前提是没被压缩).
 比如width:10px, flex-basis:20px 和 width:20px 和 basis10, 这时候box已经完全容纳不下文字了,  所以这两种组合下, box都会是20px:
 
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/24.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/24.jpeg)
 
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/25.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/25.jpeg)
 
 但只要是flex-item主轴向尺寸大于flex-item中内容的尺寸, `flex-basis`的优先级就明显要高,无论width大于还是小于`flex-basis`, 尺寸都以`flex-basis`为准(前提是flex-item没被压缩):
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/26.jpeg)
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/27.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/26.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/27.jpeg)
 那至于在flex布局中使用`width`还是`flex-basis`还是你自己斟酌喽...
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
@@ -484,7 +484,7 @@ flex-Items能收缩到的最小尺寸为你设定的 `min-width` & `min-height`.
 }
 ```
 下面是效果:
-![在这里插入图片描述](../../../img/前端/2021年/12月/演示Flex布局的各种属性/28.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/演示Flex布局的各种属性/28.jpeg)
 可见添加了`order`属性的box1, box2, box3都依照顺序排列到了未添加`order`的元素的后面.
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">

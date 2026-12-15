@@ -182,7 +182,7 @@ module.exports = {    //在路由中间件中导入使用
 不管你是不是把它写到对象里或者其他甚麽地方, art文件中只要是双括号里的变量都可以被res.render()传入值.
 但是注意只能传字符串, 传数组之类的会undefined:
 
-![在这里插入图片描述](../../../img/后端/2021年/11月/Node借助art-template进行后端渲染/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/11月/Node借助art-template进行后端渲染/1.jpeg)
 
 art文件默认不提供格式化和代码规范检索功能, 但因为我们要做html模板所以...
 额, 我是说如果你也用VSCode的话...
@@ -305,7 +305,7 @@ let html = template.render(templateStr, {
 ```
 
 最终效果:
-![在这里插入图片描述](../../../img/后端/2021年/11月/Node借助art-template进行后端渲染/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/11月/Node借助art-template进行后端渲染/2.jpeg)
 
 # 总结
 基本理了一下路子...

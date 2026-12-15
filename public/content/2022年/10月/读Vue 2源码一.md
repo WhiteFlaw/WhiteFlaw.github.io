@@ -102,11 +102,11 @@ provide注入的值作为data, props, computed等的入口, provide注入, injec
 ### 1.2.1.`vm`与`options`
 `this`(即vm):
 
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码一/1.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码一/1.png)
 
 options, 本处指传入`_init``的`options`:
 
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码一/2.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码一/2.png)
 
 `options`中有诸多属性, `new Vue()`传入的配置只是更改了其中一部分属性的值.
 
@@ -262,7 +262,7 @@ Vue.extend = function (extendOptions: Object): Function {
   console.log(this)
   console.log(Vue)
 ```
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码一/3.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码一/3.png)
 
 ---
 
@@ -315,7 +315,7 @@ if (Ctor.super) {
   console.log(superOptions)
   console.log(cachedSuperOptions)
 ```
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码一/4.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码一/4.png)
 这是一个父子类都没有变化的情况. 所以`superOptions`和`cachedSuperOptions`相同.
 
 ---
@@ -396,11 +396,11 @@ export function resolveConstructorOptions(Ctor: Class<Component>) {
 执行结果:
 父组件:
 
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码一/5.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码一/5.png)
 
 子组件(输出3次每次相同):
 
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码一/6.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码一/6.png)
 
 ---
 

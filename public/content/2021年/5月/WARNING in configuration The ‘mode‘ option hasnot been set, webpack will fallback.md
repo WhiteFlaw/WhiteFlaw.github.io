@@ -19,7 +19,7 @@ sticky: false
 webpack & webpack-cli安裝完成;
 css-loader & style-loader安裝到上級文件夾完成,
 執行打包時輸入webpack顯示如下:
-![在这里插入图片描述](../../../img/前端/2021年/5月/WARNING%20in%20configuration%20The%20‘mode‘%20option%20hasnot%20been%20set,%20webpack%20will%20fallback/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/5月/WARNING%20in%20configuration%20The%20‘mode‘%20option%20hasnot%20been%20set,%20webpack%20will%20fallback/1.jpeg)
 提示我沒有配置mode項
 <font color=#999AAA >
 
@@ -30,10 +30,10 @@ css-loader & style-loader安裝到上級文件夾完成,
 <font color=#999AAA >
 我先去檢查了webpack.config.js中的mode配置,
 
-![在这里插入图片描述](../../../img/前端/2021年/5月/WARNING%20in%20configuration%20The%20‘mode‘%20option%20hasnot%20been%20set,%20webpack%20will%20fallback/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/5月/WARNING%20in%20configuration%20The%20‘mode‘%20option%20hasnot%20been%20set,%20webpack%20will%20fallback/2.jpeg)
 沒有問題
 后去檢查package.json裏的script配置
-![在这里插入图片描述](../../../img/前端/2021年/5月/WARNING%20in%20configuration%20The%20‘mode‘%20option%20hasnot%20been%20set,%20webpack%20will%20fallback/3.jpeg)
+![在这里插入图片描述](../../../img/2021年/5月/WARNING%20in%20configuration%20The%20‘mode‘%20option%20hasnot%20been%20set,%20webpack%20will%20fallback/3.jpeg)
 沒有配置mode,於是加了這段
 
 ```javascript

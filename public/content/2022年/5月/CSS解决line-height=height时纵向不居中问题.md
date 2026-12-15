@@ -13,7 +13,7 @@ sticky: false
 
 # 前言
 在封装组件时发现的一个问题, line-height=height无法居中(虽然不是第一次遇到但是每次都让人眼前一黑).
-![在这里插入图片描述](../../../img/前端/2022年/5月/CSS解决line-height=height时纵向不居中问题/1.jpeg)
+![在这里插入图片描述](../../../img/2022年/5月/CSS解决line-height=height时纵向不居中问题/1.jpeg)
 
 名字下面一行怎么都居中不了, 试了一下是line-height直接失效了, 给什么值也没用.
 

@@ -88,7 +88,7 @@ position属性用于为目标元素确定位置（确定漂浮态位置），其
     <div class="b"></div>
 ```
 
-![在这里插入图片描述](../../../img/前端/2020年/11月/CSS中的position属性/1.jpeg)
+![在这里插入图片描述](../../../img/2020年/11月/CSS中的position属性/1.jpeg)
 如果页面塌陷,蓝色应当遮住灰色,灰色会塌陷到浏览器上缘.
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 

@@ -272,7 +272,7 @@ export default class Watcher {
 ---
 
 ## 1.9 initData图示
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码四/1.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码四/1.png)
 
 ---
 
@@ -371,7 +371,7 @@ function createComputedGetter (key) {
 ---
 
 ## 2.4 initComputed图示
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码四/2.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码四/2.png)
 
 ---
 

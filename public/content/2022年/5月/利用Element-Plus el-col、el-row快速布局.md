@@ -32,7 +32,7 @@ style="flex-direction: column;"
 当el-row中仅有一个el-col时, 该el-col默认占据全部的24份, 填满el-row.
 但是如果多个el-col情况下不加, 效果会比较糟糕, 第一个el-col依旧占据第一行的全部24份, 但是其他el-col会被挤到换行(倒也不会挤出el-row), 就像这样:
 黄, 蓝, 绿, 分别为第一二三个el-col, 都不传span值.
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/1.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/1.png)
 
 ```html
   <el-row class="dark">
@@ -73,7 +73,7 @@ style="flex-direction: column;"
 ```
 
 就说正常加span的情况下, 页面使用el-row后, 横向距离被等量的分为24份, el-col的span属性决定的是"这个el-col在横向占据24分之几个el-row".
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/2.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/2.png)
 比如这次span分别是8、5、8, 那么剩下3份空间没用上, 也就是右边的灰色部分, 暴露出el-row的颜色.
 
 ## push & pull
@@ -96,7 +96,7 @@ push和pull不会影响“横向被分为24份”这个规则, 比如第一个el
 </el-row>
 ```
 虽然依旧各占8份, 但是蓝盒子被左右两侧遮盖了.
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/3.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/3.png)
 所有el-col没有发生尺寸上的变化.
 
 ---
@@ -147,7 +147,7 @@ push和pull不会影响“横向被分为24份”这个规则, 比如第一个el
   </el-col>
 </el-row>
 ```
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/4.gif)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/4.gif)
 
 其实写案例的时候还发现了一个问题, 响应式方案里的属性是可以继承的, 这样说倒也不准确...
 
@@ -166,7 +166,7 @@ push和pull不会影响“横向被分为24份”这个规则, 比如第一个el
 </el-col>
 ```
 然后lg状态就变成这样了, 你可以看到蓝块左侧空出来了一块, 这就是lg方案从md偷的push:2.
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/5.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/5.png)
 这个时候再规定lg的push为0:
 
 ```html
@@ -178,14 +178,14 @@ push和pull不会影响“横向被分为24份”这个规则, 比如第一个el
   <div></div>
 </el-col>
 ```
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/6.gif)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/6.gif)
 所以用响应式的时候, 规定方案要把每一项都详细规定好, 避免从其他方案继承到属性, 出现一些奇怪的效果.
 
 
 pull在响应式方案里有时会失效, 比如我们现在这个例子, 我给了第三个col一个lg状态下的pull:1, 什么效果都没有:
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/7.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/7.png)
 但是在xs方案中, pull:1生效了:
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/8.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/8.png)
 也不是因为没有多余空间可以移动的问题, 事实是有多余空间它也无效...
 没能解决这个问题.
 
@@ -229,7 +229,7 @@ offset规定col左侧的间隔份数, 它是真的能把col给挤到下一行的
 </el-row>
 ```
 效果:
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/9.gif)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/9.gif)
 不要offset来做换行, 用响应式或者在el-row添加
 ```css
 style="flex-direction: column;" 
@@ -271,14 +271,14 @@ style="flex-direction: column;"
 
 </el-row>
 ```
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/10.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/10.png)
 
 现在把gutter增加到80, 可以看到, el-col之间的距离始终是不变的:0, 但是除去最左边的组件, 每个el-col的子元素和它们所在el-col的左边距都增加了.
 
 这次增加是由el-col宽度的双向扩大和子元素向右位移共同完成的:
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/11.gif)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/11.gif)
 那么这是对于一个子元素, 如果对于多个同在一行的子元素, 全部子元素的左边距也并不会都增加:
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/12.gif)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/12.gif)
 这些子元素更像是被看作一个整体.
 
 ---
@@ -310,9 +310,9 @@ el-row中所有el-col的横向对齐方式.
 ```
 那现在可以看到现在el-col都挤到中央了, 其实这个挺像justify-content的.([弹性布局](https://blog.csdn.net/qq_52697994/article/details/121884589))
 他们封装的时候是不是就拿这个直接给justify-content传值的...我猜...
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/13.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/13.png)
 然后space-between情况下:
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/14.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/14.png)
 均匀分布两侧贴边.
 
 在el-col分多行的情况下:justify="end":
@@ -342,7 +342,7 @@ el-row中所有el-col的横向对齐方式.
 </el-row>
 ```
 效果:
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/15.gif)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/15.gif)
 
 
 ## align
@@ -358,11 +358,11 @@ el-row中所有el-col的纵向对齐方式, 前提是纵向还有空间, 所以�
 align="bottom"
 ```
 
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/16.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/16.png)
 ```javascript
 align="middle"
 ```
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/17.png)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/17.png)
 多行情况:
 
 ```html
@@ -414,7 +414,7 @@ align="middle"
   height: 100px;
 }
 ```
-![在这里插入图片描述](../../../img/前端/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/18.gif)
+![在这里插入图片描述](../../../img/2022年/5月/利用Element-Plus%20el-col、el-row快速布局/18.gif)
 
 ---
 

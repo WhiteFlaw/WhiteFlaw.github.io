@@ -604,7 +604,7 @@ function createComputedGetter (key) { // 计算属性名
 两个计算属性会输出两次, 每次处理一个计算属性:
 计算属性名`compiledMarkdown`, `this._computedWatchers`:
 
-![在这里插入图片描述](../../../img/前端/2022年/10月/读Vue%202源码三/1.png)
+![在这里插入图片描述](../../../img/2022年/10月/读Vue%202源码三/1.png)
 `Dep`是根据`Observer`的通知来了解页面状况从而通知`Watcher`的, 观察到`Dep`内正好有个`notify`通知函数:
 `src/core/observer/dep.js`
 ```javascript

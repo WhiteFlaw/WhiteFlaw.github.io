@@ -75,7 +75,7 @@ varson.prototype = new vardad();  //第二段链
 console.log(varson.prototype.num);
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/6月/JavaScript继承与原型链/1.png)
+![在这里插入图片描述](../../../img/2022年/6月/JavaScript继承与原型链/1.png)
 
 ---
 

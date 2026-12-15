@@ -24,7 +24,7 @@ db是数据库英文"database"的首字母简写.
 ```sql
 show dbs
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/1.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ## 2.切换并开始操作某数据库
@@ -33,7 +33,7 @@ show dbs
 ```sql
 use 数据库名
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/2.jpeg)
 数据库名不可加引号.
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -44,7 +44,7 @@ use 数据库名
 db.dropDatabase()
 ```
 
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/3.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/3.jpeg)
 
 不要传参数.
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
@@ -53,7 +53,7 @@ db.dropDatabase()
 MongoDB中集合的概念, 就像是MySQL中的"数据表".
 
 ## 1.创建一个集合
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/4.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/4.jpeg)
 上图反例, 不要创建以中文命名的集合.
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -63,7 +63,7 @@ MongoDB中集合的概念, 就像是MySQL中的"数据表".
 ```sql
 db.getCollectionNames()
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/5.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/5.jpeg)
 不要传参数.
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -72,7 +72,7 @@ db.getCollectionNames()
 ```sql
 db.getCollection('xxx')
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/6.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/6.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -90,7 +90,7 @@ db.集合名.insert([{属性名1:'属性值1',属性名2:'属性值2',属性名3
 ```sql
 db.集合名.insert([{属性名1:'属性值1'},db.集合名.insert([{属性名1:'属性值1',属性名2:'属性值2',属性名3:'属性值3'}])])
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/7.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/7.jpeg)
 db.collection1.find()见下.
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -99,7 +99,7 @@ db.collection1.find()见下.
 ```sql
 db.集合名.find()
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/8.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/8.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ## 4.条件查询
@@ -119,7 +119,7 @@ db.集合名.find()
 | `db.集合名.find({name:/^??/})` | 查询name属性值以"??"开头的所有记录 |
 | `db.集合名.find({name:/??$/})` | 查询name属性值以"??"结尾的所有记录 |
 现在我写入了4条人物信息数据用于演示:
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/9.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/9.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -127,31 +127,31 @@ db.集合名.find()
 ```sql
 db.collection1.find({sex:'female',age:{$gte:17, $lt:25},hobby:'sleep'})
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/10.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/10.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ```sql
 db.collection1.find({age:{$gt:15, $lt:18}})
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/11.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/11.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ```sql
 db.collection1.find({name:/^i/, sex: /male/})
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/12.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/12.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ```sql
 db.baoguo.find({sex:/^f/, age:{$gte:17, $lt:27}, hobby:/ee/})
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/13.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/13.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ```sql
 db.collection1.find({name:/o$/, sex: /^fe/, hobby:/ep$/})
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/14.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/14.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ## 5.更新式存入 
@@ -175,13 +175,13 @@ db.集合名.save({属性名1:'属性值1',属性名2:'属性值2',属性名3:'�
 db.集合名.update({name:25}, {$set:{name:"io"}, false, true);
                    条件           修改为
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/15.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/15.jpeg)
 值得一提的是, 在你选择`$set`这种方法后, 如果选择更新的数据是先前不具有的, 会直接添加而不是报错.
 比如上图执行结束后在下图最后一条记录中新添加了`"newData": "io"`.
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/16.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/16.jpeg)
 这里如果`$set`newData1的话, 先前的"one"会被替换为"io".
 再比如:
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/17.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/17.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -194,21 +194,21 @@ db.集合名.update({name:25}, {$set:{name:"io"}, false, true);
                             条件           修改为
 ```
 现在我写入了4条人物信息数据用于演示:
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/18.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/18.jpeg)
 我们来让io再小一岁:
 
 ```sql
 db.collection1.update({name:'io'},{$inc:{age: -1}},false, true)
 //寻找name为io的记录, 向其age属性加-1
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/19.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/19.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 注意这个方法只能往数字类型上拼接数字类型, 否则会报错.
 向字符串值拼接数字和字符串:
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/20.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/20.jpeg)
 向数字值拼接字符串:
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/21.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/21.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ## 7.查询并显示去重后的数据
@@ -217,7 +217,7 @@ db.collection1.update({name:'io'},{$inc:{age: -1}},false, true)
 ```sql
 db.集合名.distinct("数据名")
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/22.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/22.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ## 8.将记录进行排序
@@ -226,12 +226,12 @@ db.集合名.distinct("数据名")
 |--|--|
 | db.集合名.find(查找条件).sort({age:1}) | 将所有数据依据年龄升序排列 |
 | db.集合名.find(查找条件).sort({age:-1}) | 将所有数据依据年龄降序排列 |
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/23.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/23.jpeg)
 你也可以规定仅仅将哪些数据进行筛选排序.
 ```sql
 db.collection1.find({name:/o/}).sort({age:-1})
 ```
-![在这里插入图片描述](../../../img/后端/2021年/12月/MongoDB常用数据库命令/24.jpeg)
+![在这里插入图片描述](../../../img/2021年/12月/MongoDB常用数据库命令/24.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ## 9.删除记录
