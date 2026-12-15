@@ -29,7 +29,7 @@ sticky: false
 模型完成之后要进行渲染, 渲染完成后我们将会从相机的角度看到渲染后的模型.
 不管是Blender还是3DMAX, 都有相机的概念:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/1.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/1.png)
 相机前面的锥形区域代表摄像的区域, 当然, 不会这么近视.
 
 ### ArrayCamera() 
@@ -108,7 +108,7 @@ scene.add( camera ); //将camera加入场景
 
 の...近远端面的概念可能有些难以理解, 我引用一下官方的例子:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/2.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/2.png)
 
 近远端面之间的空间是可见部分, 远于远端面的模型不可见, 近于近端面的模型也是不可见的.
 new一个构造函数会得到一个对象, 那么对carema进行操作也理所应当可以改动new OrthographicCamera时传入的参数:
@@ -171,7 +171,7 @@ const carema = new THREE.PerspectiveCamera(
 scene.add(carema);  //将相机加入场景
 ```
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/3.gif)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/3.gif)
 这个示意图是加入物体才看得到黄色方块, 加上相机轨道控制器才可以转动(所以其实转动是在改变相机的位置), 不过就是看这个相机的效果, 就是普通的手机相机效果.
 
 ---
@@ -183,27 +183,27 @@ scene.add(carema);  //将相机加入场景
 以下参考该例:
 [three.js官网 - webgl_effects_stereo源码](https://github.com/mrdoob/three.js/blob/master/examples/webgl_effects_stereo.html)
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/4.png)
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/5.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/4.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/5.png)
 我需要找到和那个stereo相关的东西, 在末尾我发现了这样一个函数, 在末尾调用了effect的render方法:
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/6.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/6.png)
 
 好吧, 我去看了一下这个封装, 如果在使用的时候new封装好的构造函数并传入渲染器, 那么:
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/7.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/7.png)
 
 之后还调用setSize方法, 不过这跟我们要说的相机没什么关系:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/8.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/8.png)
 
 他们在最后调用的那个封装在stereo里的render方法, 也就是这个, 传入了一个PerspectiveCamera和一个场景, 问题主要是这个PerspectiveCamera在里面发生了什么:
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/9.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/9.png)
 
 那么可以看到的是在第4行调用了stereoCamera的`update()`并且了传入了一个PerspectiveCamera, 看一眼stereo的`.update()`的说明:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/10.gif)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/10.gif)
 意思应该是stereoCamera()本身也并不能单独使用(亲测不行), 它基于其他相机的普通摄影效果, 将最终效果改造为立体摄影效果, 可以看到, 相比于透视和正交相机, stereo给人身临其境的感觉——以自己为中心对四周的观察.
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/11.gif)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/11.gif)
 
 ---
 
@@ -216,7 +216,7 @@ const axeHelper = new THREE.AxesHelper('5'); //传入坐标轴长度, Str,num均
 scene.add(axeHelper);  //将坐标系添加到场景
 ```
 只是加上这两句就好了, 使用方便, 不要顾虑那么多...
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/12.gif)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/12.gif)
 注意Three.js的辅助坐标系和建模软件默认状态下的设置是不一样的, 它的Z轴是浏览器里的Z轴, 是指向用户方向的, 而Y轴(绿色轴)是指向上方.
 
 ---
@@ -275,7 +275,7 @@ window.addEventListener('resize', () => {
 })
 ```
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/13.gif)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/13.gif)
 
 ---
 
@@ -283,7 +283,7 @@ window.addEventListener('resize', () => {
 这东西要是跟CSS那样慢慢调就有点地狱了...
 如果有一个可以快捷改变各项属性, 并且即时视觉反馈的插件, 事情会轻松很多吧.
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/14.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/14.png)
 首先npm下载gui引入
 
 ```javascript
@@ -301,7 +301,7 @@ gui.add(cube.position, "x");
 `step()`规定值每次改变的单位, 它可以以很高频率改变, 但每次仍旧必须是`step()`规定的单位.
 这些都属于gui.controller:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/15.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/15.png)
 举例:
 
 ```javascript
@@ -370,7 +370,7 @@ window.addEventListener("dblclick", () => {
 ### Geometry
 直接使用已经构建好的类生成模型.
 这些模型其实也是基于BufferGeometry构建的, 只是进行了一些封装, 所以可以直接new出来:
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/16.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/16.png)
 
 基本模式:
 
@@ -383,7 +383,7 @@ const geometry = new THREE.BoxGeometry( 1, 1, 1 );
 ```javascript
 cubeGeometry.parameters = { width: 1, height: 1, depth: 1 };
 ```
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/17.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/17.png)
 
 基本就是这个使用模式, 但是Geometry的类太多, 这里不一一列举了...
 全部类(生成各种基础形状):
@@ -476,7 +476,7 @@ const vertices = new Float32Array([
 //创建缓冲区数据对象
 geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));  
 ```
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/18.png)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/18.png)
 
 注意一下在构建模型的时候尽量多使用三角形而避免其他多边形, 建模的时候会有一个"布线"的操作, 这个操作的结果直接决定了后续对模型进行精细调整时的方便程度, 也决定了后续程序的计算量, 对布满三角形的模型外表面进行调整将会省力很多, 因为一个三角形必是一个平面而四边形可能有个点凹下去什么的形成一些奇怪的形状增加计算量.
 
@@ -492,7 +492,7 @@ const cubeMaterial = new THREE.MeshBasicMaterial({ xxx: xxx, xxx: xxx });
 ```
 然后用一个变量来存储你的材质, 方便后面调用方法和设置属性, 比如Color吧:
 
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/19.gif)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/19.gif)
 那就是这样:
 
 ```javascript
@@ -515,7 +515,7 @@ Mesh( geometry : BufferGeometry, material : Material )
 scene.add(cube);
 ```
 同样的, 也是最好用一个变量来存储渲染后的模型, 我们输出一下cube看看:
-![在这里插入图片描述](../../../img/前端/2022年/7月/3日Three.js笔记/)
+![在这里插入图片描述](../../../img/2022年/7月/3日Three.js笔记/)
 渲染好的模型上有很多可操作的属性, 比如这里设置一下`position`:
 这些属性基本都继承自carema, object3D, Vector3这些基类, 所以不知道怎么设置的话可以去这些基类的文档查找.
 

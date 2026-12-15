@@ -30,7 +30,7 @@ const path = require('path');
 ## getFileMime()方法
 这个方法能够接收传入的文件扩展名, 然后在mime.json中查找相应字符串(像"text/html"这种格式的)并返回, 而我们会在封装static()方法时用到这种字符串来界定响应头.
 如你所见, 这里存着各种扩展名对应的contentType;
-![在这里插入图片描述](../../../img/后端/2021年/10月/NodeJS实现静态web/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/NodeJS实现静态web/1.jpeg)
 
 嗯...然后我们开始吧,先封装getFileMime处理好mime.json的数据, 准备给static用.
 

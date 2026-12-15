@@ -18,7 +18,7 @@ sticky: false
 ---
 
 # 一、原因分析
-![在这里插入图片描述](../../../img/前端/2021年/9月/CSS如何让hover效果平滑过渡回初始状态/1.gif)
+![在这里插入图片描述](../../../img/2021年/9月/CSS如何让hover效果平滑过渡回初始状态/1.gif)
 hover中的transition在鼠标划过时被触发,但在鼠标离开后,hover中的CSS样式瞬间消失,导致动画消失并且样式直接回到无hover状态.
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">

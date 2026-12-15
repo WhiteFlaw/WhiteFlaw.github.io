@@ -20,7 +20,7 @@ sticky: false
 
 # 一、实现原理
 利用Element穿梭框提供的change事件来触发特定方法handleChange(),
-![在这里插入图片描述](../../../img/前端/2021年/9月/ElementUI-Transfer组件与进度条绑定/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/ElementUI-Transfer组件与进度条绑定/1.jpeg)
 
 向方法内传入参数event来获取:
 发生改变的是哪边工作表( 'right' / 'left' );
@@ -108,8 +108,8 @@ data()中加入allTask数组和finishedTask数组,表示左右所有事项和右
     },
 ```
 然后就可以了,最下面是进度条:
-![在这里插入图片描述](../../../img/前端/2021年/9月/ElementUI-Transfer组件与进度条绑定/2.jpeg)
-![在这里插入图片描述](../../../img/前端/2021年/9月/ElementUI-Transfer组件与进度条绑定/3.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/ElementUI-Transfer组件与进度条绑定/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/ElementUI-Transfer组件与进度条绑定/3.jpeg)
 
 # 三、完整代码
 我已经减掉那些无关代码了:

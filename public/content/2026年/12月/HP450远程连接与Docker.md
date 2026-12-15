@@ -53,7 +53,7 @@ sticky: false
 
 打开 https://my.zerotier.com ，注册账号，点 **Create A Network**，会得到一个 16 位的 Network ID。
 
-![ZeroTier 网络成员](../../../img/后端/2026年/12月/HP450远程连接与Docker/1.jpg)
+![ZeroTier 网络成员](../../../img/2026年/12月/HP450远程连接与Docker/1.jpg)
 
 这个 ID 就是后面两台机器要加入的网络。
 
@@ -68,7 +68,7 @@ sudo zerotier-cli join <NetworkID>
 
 装完会打印一个 node address，`join` 返回 `200 join OK` 就成了。
 
-![join 成功](../../../img/后端/2026年/12月/HP450远程连接与Docker/2.jpg)
+![join 成功](../../../img/2026年/12月/HP450远程连接与Docker/2.jpg)
 
 然后回 my.zerotier.com 的 Members 页面，把这台设备勾选授权（Authorized）。
 
@@ -94,7 +94,7 @@ ssh <用户名>@<虚拟IP>
 
 第一次会问 fingerprint，输 `yes`，再输密码（不显示字符）。
 
-![SSH 登录成功](../../../img/后端/2026年/12月/HP450远程连接与Docker/3.jpg)
+![SSH 登录成功](../../../img/2026年/12月/HP450远程连接与Docker/3.jpg)
 
 看到 `<用户名>@hp450:~$` 就算通了。以后所有操作都在这一个窗口里，不用再接老本的键盘显示器。
 
@@ -123,7 +123,7 @@ sudo usermod -aG docker $USER
 
 `usermod` 之后要重新登录（或者 `newgrp docker`），组权限才会生效。
 
-![Docker 安装完成](../../../img/后端/2026年/12月/HP450远程连接与Docker/4.jpg)
+![Docker 安装完成](../../../img/2026年/12月/HP450远程连接与Docker/4.jpg)
 
 ## 4.2 验证
 

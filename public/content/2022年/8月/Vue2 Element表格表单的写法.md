@@ -93,7 +93,7 @@ dataOri: [
   </el-table-column>
 </el-table>
 ```
-![在这里插入图片描述](../../../img/前端/2022年/8月/Vue2%20Element表格表单的写法/1.png)
+![在这里插入图片描述](../../../img/2022年/8月/Vue2%20Element表格表单的写法/1.png)
 
 ---
 

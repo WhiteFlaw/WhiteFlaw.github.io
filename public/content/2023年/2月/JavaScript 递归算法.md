@@ -64,22 +64,22 @@ console.log(factorial(5));
 ```
 在基线打断点, 暂停执行, 然后刷新页面, 让调用栈回到初始状态:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/2月/JavaScript%20递归算法/1.png)
+![在这里插入图片描述](../../../img/2023年/2月/JavaScript%20递归算法/1.png)
 
 `factorial(3)`调用.
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/2月/JavaScript%20递归算法/2.png)
+![在这里插入图片描述](../../../img/2023年/2月/JavaScript%20递归算法/2.png)
 
 `factorial(3)`: 等待`factorial(2)`.
 `factorial(3)`调用.
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/2月/JavaScript%20递归算法/3.png)
+![在这里插入图片描述](../../../img/2023年/2月/JavaScript%20递归算法/3.png)
 
 `factorial(2)`: 等待`factorial(1)`,
 `factorial(3)`: 等待`factorial(2)`.
 `factorial(3)`调用.
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/2月/JavaScript%20递归算法/4.png)
+![在这里插入图片描述](../../../img/2023年/2月/JavaScript%20递归算法/4.png)
 
 ---
 

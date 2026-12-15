@@ -42,7 +42,7 @@ sticky: false
             btn.style.animation = "shining 2s";
         })
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/HTML5%20classList操作类名/1.gif)
+![在这里插入图片描述](../../../img/2021年/9月/HTML5%20classList操作类名/1.gif)
 然后觉得应该先移除animation动画属性,然后在下次触发的时候再现场添加,这样一来即便每次添加都只能执行一次,也足够完成效果..
 那么我就有了两种选择:直接单独给animation一个类,然后操作这个类,或者直接移除animation属性;
 我选择操作类来间接改变animation属性,这样似乎会方便一些(你明明是忘了怎么改变CSS属性吧?)...
@@ -81,7 +81,7 @@ element.classList.add(需要加入使用的类名1,需要加入使用的类名2,
 ```javascript
 document.getElementById("div1").classList.add("class1");
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/HTML5%20classList操作类名/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/HTML5%20classList操作类名/2.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 # 二、classList.remove()
@@ -102,7 +102,7 @@ element.classList.remove(需要被移除的类名1,需要被移除的类名2, �
 document.getElementById("div1").classList.add("class1");
 document.getElementById("div1").classList.remove("class1");
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/HTML5%20classList操作类名/3.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/HTML5%20classList操作类名/3.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -136,7 +136,7 @@ element.classList.replace("旧类名", "新类名");
 document.getElementById("div1").classList.add("class1");       
 document.getElementById("div1").classList.replace("class1", "class2");
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/HTML5%20classList操作类名/4.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/HTML5%20classList操作类名/4.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 # 四、classList.toggle()
@@ -176,7 +176,7 @@ document.getElementById("div1").classList.add("class1");
 document.getElementById("div1").classList.toggle("class2", "true");
 //事实上第二个参数无论传哪个布尔值都没看到对样式有任何影响;
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/HTML5%20classList操作类名/5.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/HTML5%20classList操作类名/5.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 # 五、classList.contains()
@@ -197,7 +197,7 @@ document.getElementById("div1").classList.add("class1", "class2");
 console.log(document.getElementById("div1").classList.contains("class5", "class3"));
 console.log(document.getElementById("div1").classList.contains("class1", "class3"));
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/HTML5%20classList操作类名/6.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/HTML5%20classList操作类名/6.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 

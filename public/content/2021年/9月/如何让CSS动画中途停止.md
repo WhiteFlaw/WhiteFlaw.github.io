@@ -59,7 +59,7 @@ animation-play-state
                 i = 1;
             }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/如何让CSS动画中途停止/1.gif)
+![在这里插入图片描述](../../../img/2021年/9月/如何让CSS动画中途停止/1.gif)
 
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">

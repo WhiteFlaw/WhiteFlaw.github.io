@@ -21,7 +21,7 @@ sticky: false
 
 # 一、安装vue-axios
 这东西不能替代axios, axios还是要装的, vue-axios可选装.
-![在这里插入图片描述](../../../img/前端/2021年/9月/Vue3使用vue-axios/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/Vue3使用vue-axios/1.jpeg)
 
 
 ```typescript
@@ -56,7 +56,7 @@ app
 
 app.mount('#app')
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/Vue3使用vue-axios/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/9月/Vue3使用vue-axios/2.jpeg)
 可以看到Vue3直接引入会栈溢出, 但引入Vue-axios可以解决这个问题, 实现像引入普通插件一样引入axios:
 
 ```javascript
@@ -104,7 +104,7 @@ function getList() {
 
 //</script>
 ```
-![在这里插入图片描述](../../../img/前端/2021年/9月/Vue3使用vue-axios/3.gif)
+![在这里插入图片描述](../../../img/2021年/9月/Vue3使用vue-axios/3.gif)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 

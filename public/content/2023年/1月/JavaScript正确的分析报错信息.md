@@ -44,7 +44,7 @@ xxxx Error: xxxxx报错信息xxxxx                  最终报错文件:行编号
 项目配置问题报错直接百度.
 如果是自己代码的问题, 先看报错信息第一句大写开头的人话, 大体了解一下错误原因, 之后需要定位错误, 中间部分通常展示该错误导致了哪些地方出现了其他错误, 这并不是我们需要的, 直接去报错信息最下面往上看.
 如果少了东西, 那么你能操作的, 或者说, 真正因为你的操作出错的那个地方, 通常显示在倒数几个路径, 检查看看有没有自己熟悉的路径.
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/1.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/1.png)
 参考最后一行, 缺少文件于`./algos/models`, 缺少文件`deep_annotation_interface.h5`
 
 ---
@@ -57,55 +57,55 @@ Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'x
 ```
 常见如`undefined`错误, `undefined`在`JavaScirpt`执行过程中基本要做特殊判定和处理来过滤出去, 这种类型表示这个变量在内存里有开辟空间但是空间里什么都没有, 别人能用的方法和操作它不能用, 和其他类型一起加入运算会出错.
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/2.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/2.png)
 
 可以来验证一下:
 从最后一行开始:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/3.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/3.png)
 
 `data.js--active_world, 428行第19字`:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/4.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/4.png)
 428行, 4格缩进, `a`在第19列.
 
 428行`world`是引入的`world.js`的`world`类原型有`activate`方法, 看倒数第二行报错:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/5.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/5.png)
 
 去`world.js`寻找`active`方法, 致错位置行481列18:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/6.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/6.png)
 之后下一个报错在`world.go`, 此处也调用了`world.go`.
 寻找`world.go`, 错误位置应当在`world.go`内部, 行495列22:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/7.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/7.png)
 `on_finished`由`world.active`作为参数接收, 来到下一个报错位置:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/8.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/8.png)
 `editor.js` `on_finished`2375行26列
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/9.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/9.png)
  发现报错函数作为参数传入`this.data.active_world`, 去`data.js`寻找`active_world`:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/10.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/10.png)
 发现`world.active`的`on_finished`参数也由此传入, 即调用`on_finished`相当于调用`editor.js`的`on_load_world_finished`, 这时候去看报错信息寻找下一处执行位置:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/11.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/11.png)
 `on_load_world_finished`, 下一处报错位置:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/12.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/12.png)
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/13.png)
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/14.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/13.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/14.png)
 行2591列32, 输出一下b, 没问题, forEach会有问题? 该是`add_label`的问题, `floatLabelManager`引入自`floatLabel.js`.
 
 中间两行看不懂(估计是forEach的影响), 直接往上看:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/15.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/15.png)
 
 定位最终报错位置:
 
-![在这里插入图片描述](../../../img/JavaScript/2023年/1月/JavaScript正确的分析报错信息/16.png)
+![在这里插入图片描述](../../../img/2023年/1月/JavaScript正确的分析报错信息/16.png)
 
 ---
 

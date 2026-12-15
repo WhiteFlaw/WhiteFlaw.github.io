@@ -55,7 +55,7 @@ INSERT INTO 数据表名(列首1, 列首2, 列首3) VALUES(值1, 值2, 值3);
 
 # 六、存入(添加)多条记录
 该方法引自CSDN博主"热爱编程的孩子",亲测有效:
-[如何用insert into values插入多条数据](../../../img/后端/2021年/9月/27日MySQL命令/1.jpeg)
+[如何用insert into values插入多条数据](../../../img/2021年/9月/27日MySQL命令/1.jpeg)
 公式:
 ```sql
 INSERT INTO 数据表名 (列首1,列首2,列首3,...)

@@ -78,7 +78,7 @@ let numbers = [1, 2, 3, 4, 5];
 numbers.pop();
 console.log(numbers);
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/1.jpeg)
 pop()方法固定只移除最后一个元素, 给参数也没用...
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -92,7 +92,7 @@ for(let i = 0; i < numbers.length; i++) {
 
 这相当于在数组序列号不变的情况下将所有数组元素整体左移了一个单位,
 但在这种情况下输出数组会发现数组的长度依旧未被改变,这说明数组中必然有一个元素的值为undefined:
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/2.jpeg)
 可以看到, 我们只是把数组第一位的值用第二位进行了覆盖, 第一位并未被删除.
 
 但在实战中我们一般使用shift方法:
@@ -264,7 +264,7 @@ console.log(numbers);
 numbers.sort()
 console.log(numbers);
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/3.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/3.jpeg)
 你可以看到用sort排序後又變成了亂七八糟的樣子, 因爲sort()進行排序時, 發現元素不是字符串, 它會试图把数组元素转换成字符串再进行比较.
 那就不用它默認的排序方式了, 反正sort支持傳入compareFunction比較函數,:
 
@@ -321,7 +321,7 @@ let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 console.log(numbers.toString());
 ```
 然後就直接變成這樣了, 這樣一般都沒法直接用, 還得拆吧拆吧之類的處理一下...
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/4.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/4.jpeg)
 然後就是join了, 這個方法特點就是你可以指定各個數組元素拆分後以什麽東西進行連接(原本在數組裏不是逗號嘛), 然後拆開之後你可以把它變成"1QAQ2QAQ3QAQ4"或者"1@2@3"之類的這種 (這其實有點像PHP裏的那個implode方法)...
 示例:
 
@@ -329,7 +329,7 @@ console.log(numbers.toString());
 const numberString = numbers.join("QAQ");
 console.log(numbersString);
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/5.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/5.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 # 五、ES6数组的新功能
@@ -363,7 +363,7 @@ for (const key名稱 of 數組名) {
   console.log(key名稱);
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/6.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/6.jpeg)
 你可以看到在for...of語句中,key不再是for中的索引號, 而是各個數組元素;
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -413,7 +413,7 @@ for(const [index, item] of aEntries) {
 }
 ```
 
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/7.png)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/7.png)
 
 ---
 
@@ -435,7 +435,7 @@ for(const key of aEntries) {
   console.log(key);
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/8.png)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/8.png)
 
 至於後面那個done,它在英文中有"已完成"的意思,放在這裏即"是否已完成", 
 如果它的值為false説明這個數組還沒被迭代完成, 你可以看到, 儅數組迭代到了末尾,done變爲true;
@@ -453,7 +453,7 @@ for (let i = 0; i <= array.length; i++) {
    console.log(aValues.next());
 }
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/9.png)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/9.png)
 
 done的作用同keys(), 用以判定當前數組是否迭代完成;
 
@@ -512,7 +512,7 @@ let numbers2 = Array.from(numbers);
 //from()利用numbers數組生成新數組numbers2
 console.log(numbers2);
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/10.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/10.jpeg)
 但這樣直接全盤搬過來似乎意義不大, 大多數時候我們需要進行篩選來創建新的數組, 這下第二個參數位就能派上用場了, 它支持傳入一個用於過濾值的函數:
 
 ```javascript
@@ -521,7 +521,7 @@ let evens = Array.from(numbers, i => (i % 2 == 0));
 //並根據數組元素的奇偶來決定填充的布爾值;
 console.log(evens);
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/11.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/11.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -546,7 +546,7 @@ let numbersCopy = Array.of(...numbers4);
 //相當於let numbersCopy = Array.of(1, 2, 3, 4);
 console.log(numbersCopy);
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/12.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/12.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ## fill() - 使用靜態值來填充數組: 
@@ -564,7 +564,7 @@ let numbersCopy = Array.of(1, 2, 3, 4, 5, 6);
 numbersCopy.fill(0, 2, 4);
 console.log(numbersCopy);
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/13.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/13.jpeg)
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
 ## copyWithin() - 令數組某一段與另一段相同: 
@@ -696,7 +696,7 @@ f64a[2] = f64a[0] + f64a[1];
 console.log(f64a);
 ```
 
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/14.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/14.jpeg)
 
 "使用WebGL API、进行位操作、处理文件和图象时， 类型数组都可以大展拳脚。 它用起来和普通数组毫无二致，本章所学的数组方法和功能都可以用于类型数组。" 其实出自书中的这句话有错误。
 
@@ -735,7 +735,7 @@ var dataView = new DataView(buf);
 dataView.getUint8(0) // 0
 ```
 以不带符号的8位整数格式，读取第一个元素得到0，因为ArrayBuffer对象内默认所有位都是0:
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第三章/15.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第三章/15.jpeg)
 [可以点这看看大佬写的](https://www.jianshu.com/p/5a841d6d7cc3)
 
 ---

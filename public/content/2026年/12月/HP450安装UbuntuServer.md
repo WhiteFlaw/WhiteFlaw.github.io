@@ -41,23 +41,23 @@ UEFI Firmware Settings
 
 这里我犯了一个错误：直接把光猫的网线拔了连接到电脑上。老本等 DHCP 分配 IP，但光猫在桥接模式下不跑 DHCP 服务器，自然等不到地址；就算手动配 IP，也没有 NAT 和 DNS，出去了也上不了网。
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/1.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/1.jpg)
 
 后面发现这个问题了，把路由器的网线拔了接过来，联网成功。
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/2.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/2.jpg)
 
 ## 1.3 设置镜像源
 
 然后来到下一步从镜像里下包，我用的是阿里云镜像。这步只要开始 `reading package lists` 之后就可以 `Done` 走下一步了，不用等它跑完。
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/3.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/3.jpg)
 
 ## 1.4 存储页报「找不到磁盘」
 
 从这里噩梦开始了，各种问题接连出现，先是这个：
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/7.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/7.jpg)
 
 有东西在占用存储。先看到 no disks，怀疑是光驱，尝试解除占用，没用。
 
@@ -65,9 +65,9 @@ UEFI Firmware Settings
 
 于是退出安装器，回到老电脑 Windows 界面，让那边电脑上的 DSH 排查原因。然后本日最大的乌龙出现了：
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/8.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/8.jpg)
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/9.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/9.jpg)
 
 这老电脑里居然有张盘……
 
@@ -75,13 +75,13 @@ UEFI Firmware Settings
 
 ## 1.6 重新探测，还是找不到
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/4.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/4.jpg)
 
 subiquity 在这一步做的是 block probing：枚举块设备、读取分区表和文件系统信息，生成可安装的磁盘列表。
 
 我们想整盘装 sda，但是列表里找不到它。最开始推断是没探测到，所以重新探测了一下：
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/6.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/6.jpg)
 
 但还是没有。**重跑探测解决不了，因为探测其实没失败——是结果被过滤了。**
 
@@ -89,7 +89,7 @@ subiquity 在这一步做的是 block probing：枚举块设备、读取分区�
 
 再次推测：sda6 被 casper 挂成了 `/cdrom`，导致整盘被判为「使用中」，列表里看不到它。
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/5.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/5.jpg)
 
 `lsblk` 里能直接看到 `sda6` 挂着 `/cdrom`，`fuser` 显示占用者是 `kernel mount /cdrom`——不是某个进程在读写，是内核挂载。
 
@@ -107,7 +107,7 @@ subiquity 在这一步做的是 block probing：枚举块设备、读取分区�
 
 但问题还是出现了：
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/10.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/10.jpg)
 
 Guided storage 的下拉只有 Kingston U 盘（28.8G），没有那块 465.8G 的 ST500LT012——因为 sda 被 sda6 的挂载状态挡掉了，整盘被判定「使用中」，从候选里过滤了。
 
@@ -115,23 +115,23 @@ Guided storage 的下拉只有 Kingston U 盘（28.8G），没有那块 465.8G �
 
 这个问题必须解决。我在老电脑上让 DSH 检查 sda6（Windows 下盘符 `U:`），发现共 27 个文件：
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/11.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/11.jpg)
 
 把这些文件删掉（格式化也行），清到只剩 `System Volume Information`：
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/12.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/12.jpg)
 
 这样重启后 casper 扫描时找不到 `casper` 目录，就不会再挂 sda6，整块盘就回到安装列表里了。
 
 ## 2.3 重启，看到整盘
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/13.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/13.jpg)
 
 `Use an entire disk` 的下拉里终于出现了 `ST500LT012 465.8G`。
 
 ## 2.4 分区安装
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/14.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/14.jpg)
 
 分区确认：`/` 464.7G ext4，`/boot/efi` 1.0G fat32。然后一路装完，重启。
 
@@ -139,7 +139,7 @@ Guided storage 的下拉只有 Kingston U 盘（28.8G），没有那块 465.8G �
 
 后面就是装 SSH 和其他软件，结束后来到：
 
-![在这里插入图片描述](../../../img/后端/2026年/12月/HP450安装UbuntuServer/15.jpg)
+![在这里插入图片描述](../../../img/2026年/12月/HP450安装UbuntuServer/15.jpg)
 
 就成功了。
 

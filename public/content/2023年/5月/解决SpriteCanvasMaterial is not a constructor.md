@@ -82,7 +82,7 @@ for (let i = 0; i < 1500; i++) {
 }
 ```
 
-![在这里插入图片描述](../../../img/前端/2023年/5月/解决SpriteCanvasMaterial%20is%20not%20a%20constructor/1.png)
+![在这里插入图片描述](../../../img/2023年/5月/解决SpriteCanvasMaterial%20is%20not%20a%20constructor/1.png)
 
 我没有用Canvas作为`CanavsTexture`的参数而是一个`img`, 实际上`THREE.CanvasTexture()`也可以基于`HTMLImageElement`元素创建纹理贴图, 在创建`CanvasTexture`对象时, 如果传入的参数是一个`HTMLImageElement`元素, 
 则`CanvasTexture`对象会在内部创建一个新的`Canvas`元素, 并将`HTMLImageElement`元素的内容绘制到该元素上, 然后将该元素作为纹理贴图返回. 

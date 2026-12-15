@@ -102,7 +102,7 @@ const defaultProps = {  //规定
 }
 ```
 效果:
-![在这里插入图片描述](../../../img/前端/2022年/4月/Vue3%20Element-Plus%20Tree组件的使用/1.jpeg)
+![在这里插入图片描述](../../../img/2022年/4月/Vue3%20Element-Plus%20Tree组件的使用/1.jpeg)
 
 ---
 

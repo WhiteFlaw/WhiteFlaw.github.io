@@ -287,7 +287,7 @@ for(const [index, item] of aEntries) {
 }
 ```
 
-![在这里插入图片描述](../../../img/JavaScript/2022年/8月/读《学习JavaScript数据结构与算法》第三章补/1.png)
+![在这里插入图片描述](../../../img/2022年/8月/读《学习JavaScript数据结构与算法》第三章补/1.png)
 
 
 ---
@@ -310,7 +310,7 @@ for(const key of aEntries) {
   console.log(key);
 }
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/8月/读《学习JavaScript数据结构与算法》第三章补/2.png)
+![在这里插入图片描述](../../../img/2022年/8月/读《学习JavaScript数据结构与算法》第三章补/2.png)
 
 
 至於後面那個done,它在英文中有"已完成"的意思,放在這裏即"是否已完成", 
@@ -329,7 +329,7 @@ for (let i = 0; i <= array.length; i++) {
    console.log(aValues.next());
 }
 ```
-![在这里插入图片描述](../../../img/JavaScript/2022年/8月/读《学习JavaScript数据结构与算法》第三章补/3.png)
+![在这里插入图片描述](../../../img/2022年/8月/读《学习JavaScript数据结构与算法》第三章补/3.png)
 
 done的作用同keys(), 用以判定當前數組是否迭代完成;
 

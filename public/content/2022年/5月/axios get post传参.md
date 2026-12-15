@@ -176,7 +176,7 @@ getArticleById(req, res, next) {
 },
 ```
 后端输出:
-![在这里插入图片描述](../../../img/前端/2022年/5月/axios%20get%20post传参/1.png)
+![在这里插入图片描述](../../../img/2022年/5月/axios%20get%20post传参/1.png)
 
 ---
 

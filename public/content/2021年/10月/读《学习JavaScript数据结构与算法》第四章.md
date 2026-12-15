@@ -63,7 +63,7 @@ class Stack {
 既然是基于数组的栈, 那我们就使用与数组方法同名的自定义方法吧...
 考虑到函数同名的问题,个人不推荐把这些自定义方法写在class Stack外面;
 举例:写了push之后JS会马上判定为数组的push方法并且报错你没加分号而不是判定它为一个自定义方法:
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第四章/1.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第四章/1.jpeg)
 但是写在类里面你就不用担心这种奇怪的问题, 那我就直接展示在类里面的写法:
 
 ```javascript
@@ -126,7 +126,7 @@ console.log(myStack);
 ```
 相当于myStack.push(3, 5, 6), 但是定义push方法时定义了只能传一个参;
 故只有第一个参数3会被传入class Stack数组items里的第0位
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第四章/2.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第四章/2.jpeg)
 
 另外在测试pop方法的时候发现栈似乎有些特性...
 先push两个元素进去, 输出得到结果A.
@@ -143,7 +143,7 @@ myStack.pop();
 console.log(myStack); //70行;
 ```
 
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第四章/3.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第四章/3.jpeg)
 
 <hr style=" border:solid; width:100px; height:1px;" color=#000000 size=1">
 
@@ -253,7 +253,7 @@ console.log(Object.getOwnPropertyNames(stack));
 console.log(Object.keys(stack));
 ```
 
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第四章/4.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第四章/4.jpeg)
 
 ## 基于ES6 Symbol实现的半私有类
 书中先尝试使用ES6 Symbol类型实现类, 来达到保护栈内元素不受损伤的目的.
@@ -295,7 +295,7 @@ console.log(objectSymbols);   //输出经过处理的myStack
 console.log(myStack.length);  //直接输出长度
 console.log(objectSymbols.length);  //输出经过处理后的长度
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第四章/5.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第四章/5.jpeg)
 经过处理后的myStack返回的是symbol属性stackItems, 由于处理后只能返回symbol属性, 最终结果的详细程度反倒不如直接输出myStack高;
 
 ## 基于ES6 weakMap实现的私有类
@@ -334,7 +334,7 @@ console.log(myStack);
 console.log(Object.getOwnPropertyNames(myStack));
 console.log(Object.keys(myStack));
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第四章/6.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第四章/6.jpeg)
 依靠这种简单的手段, 我们几乎不能获取到任何栈内部的数据和构造信息, 不能直接访问.
 
 
@@ -395,7 +395,7 @@ function decimalToBinary(decNumber) {
 
 console.log(decimalToBinary(33333));
 ```
-![在这里插入图片描述](../../../img/前端/2021年/10月/读《学习JavaScript数据结构与算法》第四章/7.jpeg)
+![在这里插入图片描述](../../../img/2021年/10月/读《学习JavaScript数据结构与算法》第四章/7.jpeg)
 
 # 总结
 下篇将是第四章《队列和双端队列》，可能会咕一段时间了，最近出了好多事情，有点累了。
