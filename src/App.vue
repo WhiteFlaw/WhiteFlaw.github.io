@@ -92,7 +92,7 @@ button{
   display: flex;
   align-items: center;
   padding: 16px;
-  background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+  background: linear-gradient(135deg, var(--theme-600) 0%, var(--theme-800) 100%);
   color: white;
   border-radius: 12px;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
@@ -139,7 +139,7 @@ button{
 
 .btn-update {
   background: white;
-  color: #667eea;
+  color: var(--theme-600);
 }
 
 .btn-update:hover {
@@ -221,6 +221,6 @@ button{
 
 /* 暗色主题适配 */
 .dark .update-content {
-  background: linear-gradient(135deg, #5b21b6 0%, #3b1578 100%);
+  background: linear-gradient(135deg, var(--theme-700) 0%, var(--theme-900) 100%);
 }
 </style>

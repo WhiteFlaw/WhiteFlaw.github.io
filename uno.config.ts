@@ -1,5 +1,6 @@
 import {defineConfig} from 'unocss'
 import {presetWind3, presetIcons, transformerVariantGroup, transformerDirectives} from 'unocss'
+import { THEME_PRIMARY, THEME_SHADES, themeCSSVariables } from './src/constants/theme'
 
 export default defineConfig({
     presets: [
@@ -11,6 +12,10 @@ export default defineConfig({
                 'vertical-align': 'middle',
             }
         }),
+    ],
+    // 主题色的 CSS 变量（--theme-50 ~ --theme-950）跟着 src/constants/theme.ts 走
+    preflights: [
+        { getCSS: () => themeCSSVariables() },
     ],
     transformers: [transformerVariantGroup(), transformerDirectives()],
     shortcuts: {
@@ -29,7 +34,7 @@ export default defineConfig({
         'icon-btn-sm': 'w-9 h-9 flex-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 transition-colors cursor-pointer',
         // PDF 工具栏按钮
         'pdf-toolbar-btn': 'flex-center w-9 h-9 border-none bg-transparent text-gray-700 dark:text-gray-300 rounded cursor-pointer transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed',
-        // 图标徽章（赛博朋克品红渐变）
+        // 图标徽章（主题色渐变）
         'badge': 'w-9 h-9 rounded-xl bg-gradient-to-br from-cyber-600 to-cyber-800 flex-center',
         // 玻璃态导航栏按钮
         'glass-nav-btn': 'flex items-center p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer',
@@ -37,7 +42,7 @@ export default defineConfig({
         'theme-toggle-btn': 'p-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer',
         // 卡片链接包装器
         'card-link': 'cursor-pointer block',
-        // 暗色主题三色：只留中性灰阶，强调色交给 primary（紫）
+        // 暗色主题三色：只留中性灰阶，强调色交给主题色（primary）
         'theme-title': 'dark:text-[#f3f4f6]',
         'theme-text': 'dark:text-[#d1d5db]',
         'theme-panel': 'dark:bg-[rgba(17,17,19,0.72)]',
@@ -89,22 +94,10 @@ export default defineConfig({
             serif: ['"Songti SC"', '"STSong"', '"Source Han Serif SC"', '"Noto Serif SC"', 'SimSun', 'serif'],
         },
         colors: {
-            // 赛博朋克主题色：暗夜紫为主（低饱和、低亮度，避免"白天感"）
-            primary: '#7c3aed',
-            // cyber 色阶 —— 全站高亮色统一用它（原先散落各处的 blue-* 已整体替换）
-            cyber: {
-                50: '#f5f3ff',
-                100: '#ede9fe',
-                200: '#ddd6fe',
-                300: '#c4b5fd',
-                400: '#a78bfa',
-                500: '#7c3aed',
-                600: '#6d28d9',
-                700: '#5b21b6',
-                800: '#4c1d95',
-                900: '#3b1578',
-                950: '#2e1065',
-            },
+            // 主题色都来自 src/constants/theme.ts，换色只改那一处
+            primary: THEME_PRIMARY,
+            // cyber 色阶 —— 全站高亮色统一用它
+            cyber: THEME_SHADES,
         },
         animation: {
             keyframes: {

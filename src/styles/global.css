@@ -10,7 +10,7 @@ router-link {
 
 /* ===== 可访问性：可见焦点状态 ===== */
 *:focus-visible {
-  outline: 2px solid #7c3aed;
+  outline: 2px solid var(--theme-500);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -18,7 +18,7 @@ router-link {
 button:focus-visible,
 a:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #7c3aed;
+  outline: 2px solid var(--theme-500);
   outline-offset: 2px;
 }
 
@@ -161,11 +161,11 @@ canvas {
     right top, right top,
     left bottom, left bottom,
     right bottom, right bottom;
-  color: rgba(167, 139, 250, 0.9);
+  color: rgba(var(--theme-400-rgb), 0.9);
 }
 
 .dark .card-corner::after {
-  color: rgba(196, 181, 253, 0.9);
+  color: rgba(var(--theme-300-rgb), 0.9);
 }
 
 .card-corner:hover::after {

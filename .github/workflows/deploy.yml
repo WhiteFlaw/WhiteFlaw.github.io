@@ -27,6 +27,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          # gen-nav 要拿每个内容文件的最近 git 提交时间，浅克隆会让所有文件看着一样新
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

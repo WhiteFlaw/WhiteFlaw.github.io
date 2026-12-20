@@ -19,7 +19,7 @@
             :max="totalPages" 
             :placeholder="t('pageNumber')"
             @keyup.enter="jumpToPage"
-            class="w-20 px-2 py-1 border border-gray-300 dark:border-dark-600 rounded-1.5 text-sm text-center bg-white dark:bg-dark-900 text-gray-800 dark:text-gray-100 focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(124,58,237,0.1)] dark:focus:shadow-[0_0_0_3px_rgba(109,40,217,0.2)]"
+            class="w-20 px-2 py-1 border border-gray-300 dark:border-dark-600 rounded-1.5 text-sm text-center bg-white dark:bg-dark-900 text-gray-800 dark:text-gray-100 focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(var(--theme-500-rgb),0.1)] dark:focus:shadow-[0_0_0_3px_rgba(var(--theme-600-rgb),0.2)]"
           />
           <button @click="jumpToPage" :title="t('jumpToPage')" class="pdf-toolbar-btn">{{ t('jump') }}</button>
         </div>
