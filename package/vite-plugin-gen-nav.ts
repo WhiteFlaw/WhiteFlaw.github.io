@@ -1,9 +1,43 @@
-import { resolve } from 'path'
+import { relative, resolve } from 'path'
+import { execFileSync } from 'node:child_process'
 import { readdir, readFile, stat, mkdir, writeFile,rm } from 'fs/promises'
 import matter from 'gray-matter'
 import type { Plugin } from 'vite'
 import yaml from 'yaml'
 import { countContentChars } from '../src/utils/reading-time'
+
+/**
+ * 每个内容文件最近一次 git 提交时间（%cI，ISO 8601）。
+ * 一次 git log 扫完整个 public/content，避免逐文件起进程。
+ * 没有 git 历史时（浅克隆、未提交的新文件）返回空表，调用处再回退到 date。
+ */
+function lastCommitTimes(): Map<string, string> {
+    const times = new Map<string, string>()
+    try {
+        const out = execFileSync(
+            'git',
+            ['log', '--pretty=format:__COMMIT__%cI', '--name-only', '-z', '--', 'public/content'],
+            { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
+        )
+        let time = ''
+        for (const chunk of out.split('\0')) {
+            if (!chunk) continue
+            if (chunk.startsWith('__COMMIT__')) {
+                const lineEnd = chunk.indexOf('\n')
+                if (lineEnd < 0) continue
+                time = chunk.slice('__COMMIT__'.length, lineEnd).trim()
+                const pathName = chunk.slice(lineEnd + 1).trim()
+                if (pathName && !times.has(pathName)) times.set(pathName, time)
+            } else {
+                const pathName = chunk.trim()
+                if (pathName && !times.has(pathName)) times.set(pathName, time)
+            }
+        }
+    } catch (err) {
+        console.warn('读取 git 提交时间失败，updated 将回退到 date:', (err as Error).message)
+    }
+    return times
+}
 
 export function genNavPlugin(navName:string,treeName:string,baseUrl:string): Plugin {
     return {
@@ -16,6 +50,7 @@ export function genNavPlugin(navName:string,treeName:string,baseUrl:string): Plu
 
             await rm(outDir, { recursive: true, force: true })
             await mkdir(outDir, { recursive: true })
+            const updatedTimes = lastCommitTimes()
 
             const nav: any[] = []
             const tree = { type: 'folder', title: '根目录', path: '/', children: [] as any[] }
@@ -63,7 +98,7 @@ export function genNavPlugin(navName:string,treeName:string,baseUrl:string): Plu
                         // 正确处理文件URL，确保中文字符被正确编码
                         const fileUrl = `/content${route}.${extension}`;
                         
-                        let                        itemData = {
+                        let itemData: any = {
                             type: 'post',
                             title: slug,
                             path: route,
@@ -187,6 +222,10 @@ export function genNavPlugin(navName:string,treeName:string,baseUrl:string): Plu
                                 extension: extension
                             }
                         }
+                        // 最近一次 git 提交时间；拿不到时回退到发布日期
+                        const relFromRoot = relative(process.cwd(), fp).replace(/\\/g, '/')
+                        itemData.updated = updatedTimes.get(relFromRoot) || itemData.date || lastModifyTime
+
                         let coverPath = itemData.cover;
                         if (coverPath && !coverPath.startsWith('http') && baseUrl!=='/') {
                             // 如果 cover 不以 http 开头，并且存在基础路径，则加上基础路径

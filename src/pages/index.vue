@@ -1,6 +1,6 @@
 <template>
   <div
-      class="min-h-screen bg-transparent flex flex-col lg:pb-0" style="padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));">
+      class="index-page min-h-screen bg-transparent flex flex-col">
     <!-- Header -->
     <AppNavBar :show-back="false" :show-menu="true" @menu-click="toggleMobileMenu" />
 
@@ -150,7 +150,7 @@
 
                 <div class="p-4 flex flex-col flex-1">
                   <!-- 标题 -->
-                  <h2 class="text-base font-bold text-gray-900 theme-title leading-snug line-clamp-2 group-hover:text-cyber-600 dark:group-hover:text-cyber-400 transition-colors">
+                  <h2 class="text-base font-bold text-cyber-600 dark:text-cyber-400 leading-snug line-clamp-2 group-hover:text-cyber-700 dark:group-hover:text-cyber-300 transition-colors">
                     {{ post.title }}
                   </h2>
 
@@ -243,7 +243,7 @@
                     </h4>
                     <p class="text-xs text-gray-500 theme-text mt-1 flex items-center">
                       <IconCarbonTime class="w-3 h-3 mr-1" />
-                      {{ formatDate(post.date) }}
+                      {{ formatDate(post.updated || post.date) }}
                     </p>
                   </div>
                 </router-link>
@@ -660,7 +660,14 @@ onMounted(async () => {
     })
 
     allPosts.value = sorted
-    latestPosts.value = sorted.slice(0, 10)
+    // 侧栏「最近更新」按最后一次提交时间排，不参与置顶
+    latestPosts.value = [...posts]
+      .sort((a: any, b: any) => {
+        const byUpdated = new Date(b.updated || b.date).getTime() - new Date(a.updated || a.date).getTime()
+        if (byUpdated !== 0) return byUpdated
+        return new Date(b.date).getTime() - new Date(a.date).getTime()
+      })
+      .slice(0, 4)
     tree.value = await treeRes.json()
   } catch (err) {
     console.error('加载失败:', err)
@@ -697,5 +704,12 @@ onUnmounted(() => {
 .slide-up-fade-leave-to {
   opacity: 0;
   transform: translateY(20px);
+}
+
+/* 移动端底部有固定导航栏，给页面留出它的高度；桌面端不预留，避免 footer 下面多出一块空白 */
+@media (max-width: 1023px) {
+  .index-page {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 </style>

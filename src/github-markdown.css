@@ -62,13 +62,13 @@ html *::after {
    浅色底上不宜用霓虹色，关键字/字符串取同色相的深色版以保证对比度 */
 .markdown-body pre code .hljs-comment,
 .markdown-body pre code .hljs-quote {
-  color: #7c5c8a;
+  color: var(--theme-700);
   font-style: italic;
 }
 .markdown-body pre code .hljs-keyword,
 .markdown-body pre code .hljs-selector-tag,
 .markdown-body pre code .hljs-type {
-  color: #6d28d9;
+  color: var(--theme-600);
 }
 .markdown-body pre code .hljs-string,
 .markdown-body pre code .hljs-addition {
@@ -76,26 +76,26 @@ html *::after {
 }
 .markdown-body pre code .hljs-number,
 .markdown-body pre code .hljs-literal {
-  color: #c026d3;
+  color: var(--theme-500);
 }
 .markdown-body pre code .hljs-built_in,
 .markdown-body pre code .hljs-builtin-name {
-  color: #8b2fd6;
+  color: var(--theme-600);
 }
 .markdown-body pre code .hljs-function .hljs-title,
 .markdown-body pre code .hljs-title.function_,
 .markdown-body pre code .hljs-title {
-  color: #7c3aed;
+  color: var(--theme-500);
 }
 .markdown-body pre code .hljs-variable,
 .markdown-body pre code .hljs-attr {
-  color: #6d28d9;
+  color: var(--theme-600);
 }
 .markdown-body pre code .hljs-params {
   color: #24292e;
 }
 .markdown-body pre code .hljs-meta {
-  color: #5b21b6;
+  color: var(--theme-700);
 }
 .markdown-body pre code .hljs-deletion {
   color: #b31d28;
@@ -103,7 +103,7 @@ html *::after {
 }
 .markdown-body pre code .hljs-selector-class,
 .markdown-body pre code .hljs-selector-id {
-  color: #8b2fd6;
+  color: var(--theme-600);
 }
 .markdown-body pre code .hljs-tag {
   color: #0a7d8c;
@@ -112,28 +112,28 @@ html *::after {
   color: #0a7d8c;
 }
 .markdown-body pre code .hljs-attribute {
-  color: #6d28d9;
+  color: var(--theme-600);
 }
 .markdown-body pre code .hljs-symbol,
 .markdown-body pre code .hljs-bullet {
   color: #e36209;
 }
 .markdown-body pre code .hljs-section {
-  color: #7c3aed;
+  color: var(--theme-500);
   font-weight: bold;
 }
 
 /* highlight.js 暗色主题 (Cyberpunk Dark)
-   深色底上可以用霓虹色：关键字品红、字符串青、注释暗紫 */
+   深色底上可以用霓虹色：关键字主题色、字符串青、注释青色 */
 .dark .markdown-body pre code .hljs-comment,
 .dark .markdown-body pre code .hljs-quote {
-  color: #7a6b9a;
+  color: var(--theme-700);
   font-style: italic;
 }
 .dark .markdown-body pre code .hljs-keyword,
 .dark .markdown-body pre code .hljs-selector-tag,
 .dark .markdown-body pre code .hljs-type {
-  color: #a78bfa;
+  color: var(--theme-400);
 }
 .dark .markdown-body pre code .hljs-string,
 .dark .markdown-body pre code .hljs-addition {
@@ -141,26 +141,26 @@ html *::after {
 }
 .dark .markdown-body pre code .hljs-number,
 .dark .markdown-body pre code .hljs-literal {
-  color: #e879f9;
+  color: var(--theme-300);
 }
 .dark .markdown-body pre code .hljs-built_in,
 .dark .markdown-body pre code .hljs-builtin-name {
-  color: #c77dff;
+  color: var(--theme-300);
 }
 .dark .markdown-body pre code .hljs-function .hljs-title,
 .dark .markdown-body pre code .hljs-title.function_,
 .dark .markdown-body pre code .hljs-title {
-  color: #d98cff;
+  color: var(--theme-300);
 }
 .dark .markdown-body pre code .hljs-variable,
 .dark .markdown-body pre code .hljs-attr {
-  color: #9d7bff;
+  color: var(--theme-400);
 }
 .dark .markdown-body pre code .hljs-params {
   color: #e6edf3;
 }
 .dark .markdown-body pre code .hljs-meta {
-  color: #c4b5fd;
+  color: var(--theme-300);
 }
 .dark .markdown-body pre code .hljs-deletion {
   color: #ffa198;
@@ -168,7 +168,7 @@ html *::after {
 }
 .dark .markdown-body pre code .hljs-selector-class,
 .dark .markdown-body pre code .hljs-selector-id {
-  color: #d98cff;
+  color: var(--theme-300);
 }
 .dark .markdown-body pre code .hljs-tag {
   color: #4de0d8;
@@ -177,14 +177,14 @@ html *::after {
   color: #4de0d8;
 }
 .dark .markdown-body pre code .hljs-attribute {
-  color: #9d7bff;
+  color: var(--theme-400);
 }
 .dark .markdown-body pre code .hljs-symbol,
 .dark .markdown-body pre code .hljs-bullet {
   color: #ffa657;
 }
 .dark .markdown-body pre code .hljs-section {
-  color: #d98cff;
+  color: var(--theme-300);
   font-weight: bold;
 }
 
@@ -197,14 +197,14 @@ html *::after {
   .markdown-body{
     /* dark */
     color-scheme: dark;
-    --focus-outlineColor: #6d28d9;
+    --focus-outlineColor: var(--theme-600);
     --fgColor-default: #f0f6fc;
     --fgColor-muted: #9198a1;
-    --fgColor-accent: #a78bfa;
+    --fgColor-accent: var(--theme-400);
     --fgColor-success: #3fb950;
     --fgColor-attention: #d29922;
     --fgColor-danger: #f85149;
-    --fgColor-done: #ab7df8;
+    --fgColor-done: var(--theme-300);
     --bgColor-default: #0d1117;
     --bgColor-muted: #151b23;
     --bgColor-neutral-muted: #656c7633;
@@ -212,15 +212,15 @@ html *::after {
     --borderColor-default: #3d444d;
     --borderColor-muted: #3d444db3;
     --borderColor-neutral-muted: #3d444db3;
-    --borderColor-accent-emphasis: #6d28d9;
+    --borderColor-accent-emphasis: var(--theme-600);
     --borderColor-success-emphasis: #238636;
     --borderColor-attention-emphasis: #9e6a03;
     --borderColor-danger-emphasis: #da3633;
-    --borderColor-done-emphasis: #8957e5;
+    --borderColor-done-emphasis: var(--theme-500);
     --color-prettylights-syntax-comment: #9198a1;
     --color-prettylights-syntax-constant: #79c0ff;
     --color-prettylights-syntax-constant-other-reference-link: #a5d6ff;
-    --color-prettylights-syntax-entity: #d2a8ff;
+    --color-prettylights-syntax-entity: var(--theme-300);
     --color-prettylights-syntax-storage-modifier-import: #f0f6fc;
     --color-prettylights-syntax-entity-tag: #7ee787;
     --color-prettylights-syntax-keyword: #ff7b72;
@@ -245,7 +245,7 @@ html *::after {
     --color-prettylights-syntax-markup-changed-bg: #5a1e02;
     --color-prettylights-syntax-markup-ignored-text: #f0f6fc;
     --color-prettylights-syntax-markup-ignored-bg: #1158c7;
-    --color-prettylights-syntax-meta-diff-range: #d2a8ff;
+    --color-prettylights-syntax-meta-diff-range: var(--theme-300);
     --color-prettylights-syntax-sublimelinter-gutter-mark: #3d444d;
   }
 }
@@ -253,14 +253,14 @@ html *::after {
   .markdown-body{
     /* light */
     color-scheme: light;
-    --focus-outlineColor: #5b21b6;
+    --focus-outlineColor: var(--theme-700);
     --fgColor-default: #1f2328;
     --fgColor-muted: #59636e;
-    --fgColor-accent: #5b21b6;
+    --fgColor-accent: var(--theme-700);
     --fgColor-success: #1a7f37;
     --fgColor-attention: #9a6700;
     --fgColor-danger: #d1242f;
-    --fgColor-done: #8250df;
+    --fgColor-done: var(--theme-600);
     --bgColor-default: #ffffff;
     --bgColor-muted: #f6f8fa;
     --bgColor-neutral-muted: #818b981f;
@@ -268,15 +268,15 @@ html *::after {
     --borderColor-default: #d1d9e0;
     --borderColor-muted: #d1d9e0b3;
     --borderColor-neutral-muted: #d1d9e0b3;
-    --borderColor-accent-emphasis: #5b21b6;
+    --borderColor-accent-emphasis: var(--theme-700);
     --borderColor-success-emphasis: #1a7f37;
     --borderColor-attention-emphasis: #9a6700;
     --borderColor-danger-emphasis: #cf222e;
-    --borderColor-done-emphasis: #8250df;
+    --borderColor-done-emphasis: var(--theme-600);
     --color-prettylights-syntax-comment: #59636e;
     --color-prettylights-syntax-constant: #0550ae;
     --color-prettylights-syntax-constant-other-reference-link: #0a3069;
-    --color-prettylights-syntax-entity: #6639ba;
+    --color-prettylights-syntax-entity: var(--theme-600);
     --color-prettylights-syntax-storage-modifier-import: #1f2328;
     --color-prettylights-syntax-entity-tag: #0550ae;
     --color-prettylights-syntax-keyword: #cf222e;
@@ -301,7 +301,7 @@ html *::after {
     --color-prettylights-syntax-markup-changed-bg: #ffd8b5;
     --color-prettylights-syntax-markup-ignored-text: #d1d9e0;
     --color-prettylights-syntax-markup-ignored-bg: #0550ae;
-    --color-prettylights-syntax-meta-diff-range: #8250df;
+    --color-prettylights-syntax-meta-diff-range: var(--theme-600);
     --color-prettylights-syntax-sublimelinter-gutter-mark: #818b98;
   }
 }
