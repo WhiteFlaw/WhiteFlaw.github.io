@@ -1,7 +1,7 @@
 <template>
   <div class="article-detail-wrapper">
     <Transition name="fade" mode="out-in">
-      <div v-if="showLightbox" class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out" @click="showLightbox = false">
+      <div v-if="showLightbox" class="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out" @click="showLightbox = false">
         <img :src="lightboxImg" class="max-w-full max-h-screen object-contain rounded-sm shadow-2xl animate-zoom-in" :alt="t('lightboxImage')" @click.stop />
         <button class="absolute top-6 right-6 text-white/50 hover:text-white p-2 transition-colors" @click="showLightbox = false" aria-label="Close Lightbox">
           <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
