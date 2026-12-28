@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{height:100%;margin:0;background:#0a1610;overflow:hidden;}
+  body{display:flex;flex-direction:column;}
+  canvas{display:block;width:100vw;height:100vh;}
+  #curtain{position:fixed;inset:0;background:#000;z-index:10;opacity:1;
+           transition:opacity .9s ease;cursor:pointer;
+           display:flex;align-items:center;justify-content:center;}
+  #curtain.hidden{opacity:0;pointer-events:none;}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="curtain"></div>
+<script>
+(function () {
+  'use strict';
+
+  var COLORS = {
+    stem: 'rgb(110,182,74)',
+    stemDark: 'rgb(70,130,60)',
+    flower: 'rgb(246,251,222)',
+    flowerDark: 'rgb(190,210,170)',
+    flowerWhite: [246, 251, 222],
+    flowerGray: [190, 210, 170],
+    flowerRed: [200, 22, 32],   // 点击后的血红色
+    glow: 'rgba(228,240,222,'
+  };
+
+  // ============ 工具 ============
+  var seed = 7;
+  function rnd() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  function rgbOf(a) {
+    return 'rgb(' + Math.round(a[0]) + ',' + Math.round(a[1]) + ',' + Math.round(a[2]) + ')';
+  }
+
+  function mixColor(a, b, k) {
+    return rgbOf([
+      a[0] + (b[0] - a[0]) * k,
+      a[1] + (b[1] - a[1]) * k,
+      a[2] + (b[2] - a[2]) * k
+    ]);
+  }
+
+  function easeInOut(k) {
+    return k * k * (3 - 2 * k);
+  }
+
+  function dot(g, x, y, color, size) {
+    g.fillStyle = color;
+    g.fillRect(x - size / 2, y - size / 2, size, size);
+  }
+
+  // 点状茎：沿贝塞尔曲线按固定弧长撒点
+  function stem(g, x0, y0, x1, y1, bend, color, width) {
+    var mx = (x0 + x1) / 2 + bend;
+    var my = (y0 + y1) / 2;
+    var prevX = null, prevY = null, acc = 0;
+    for (var i = 0; i <= 220; i++) {
+      var t = i / 220;
+      var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1;
+      var y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1;
+      if (prevX === null) {
+        dot(g, x, y, color, width);
+        prevX = x; prevY = y;
+      } else {
+        acc += Math.hypot(x - prevX, y - prevY);
+        if (acc >= 6) {
+          dot(g, x, y, color, width);
+          acc = 0;
+        }
+        prevX = x; prevY = y;
+      }
+    }
+  }
+
+  // ============ 状态 ============
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+
+  var W = 0, H = 0;
+
+  // 内容
+  var flowers = [];
+  var fireflies = [];
+  var petals = [];
+  var flySprite = null;
+  var horizonC = null;
+  var farC = null, midC = null, nearC = null;
+
+  // 交互状态
+  var now = 0;
+  var started = false;
+  var mouseX = -9999, mouseY = -9999;
+  var lastMouseX = -9999, lastMouseY = -9999;
+  var curtain = null;
+
+  // ============ 构建 ============
+  function buildFlySprite() {
+    flySprite = document.createElement('canvas');
+    flySprite.width = flySprite.height = 64;
+    var g = flySprite.getContext('2d');
+    var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, 'rgba(255,255,235,1)');
+    grad.addColorStop(0.25, 'rgba(230,255,200,0.75)');
+    grad.addColorStop(0.6, 'rgba(160,240,150,0.22)');
+    grad.addColorStop(1, 'rgba(120,220,120,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 64, 64);
+  }
+
+  function buildFlowers() {
+    seed = (Date.now() & 0x7fffffff) || 7;
+    flowers = [];
+
+    function make(depth, x, y1, sc, dark, n, rx, amp) {
+      var f = {
+        depth: depth,
+        x: x,
+        y0: 1 + rnd() * (depth === 0 ? 0.22 : depth === 1 ? 0.18 : 0.12),
+        y1: y1,
+        dx: (rnd() - 0.5) * 0.10,
+        bend: (rnd() - 0.5) * 120,
+        sc: sc,
+        dark: dark,
+        n: n,
+        rx: rx,
+        phase: rnd() * Math.PI * 2,
+        speed: 0.7 + rnd() * 0.8,
+        amp: amp * (0.7 + rnd() * 0.6),
+        hover: 0,
+        reactT: undefined,
+        umbels: []
+      };
+
+      for (var k = 0; k < n; k++) {
+        var a = Math.PI * (0.08 + 0.84 * k / (n - 1));
+        var petalOffsets = [];
+        for (var j = 0; j < 8; j++) {
+          petalOffsets.push([(rnd() - 0.5) * 18, (rnd() - 0.5) * 18]);
+        }
+        f.umbels.push({
+          ex: Math.cos(a) * rx * sc,
+          ey: -Math.sin(a) * rx * sc * 0.42,
+          petals: petalOffsets
+        });
+      }
+      flowers.push(f);
+    }
+
+    var farSegs = 92;
+    for (var i = 0; i < farSegs; i++) {
+      make(0, (i + rnd()) / farSegs, 0.72 + rnd() * 0.13, 0.40 + rnd() * 0.20, true, 5 + Math.floor(rnd() * 3), 38 + rnd() * 18, 7);
+    }
+    for (var i = 0; i < 34; i++) {
+      make(1, rnd(), 0.83 + rnd() * 0.11, 0.80 + rnd() * 0.24, false, 6 + Math.floor(rnd() * 3), 64 + rnd() * 22, 11);
+    }
+    for (var i = 0; i < 30; i++) {
+      make(2, rnd(), 0.88 + rnd() * 0.12, 1.10 + rnd() * 0.30, false, 6 + Math.floor(rnd() * 3), 78 + rnd() * 24, 16);
+    }
+  }
+
+  function buildFireflies() {
+    fireflies = [];
+
+    function make(layer, n, rMin, rMax) {
+      for (var i = 0; i < n; i++) {
+        var cx = rnd();
+        if (cx > 0.36 && cx < 0.64) cx = cx < 0.5 ? 0.35 : 0.65;
+
+        var f = {
+          layer: layer,
+          x: cx,
+          y: 0.05 + rnd() * 0.58,
+          r: rMin + rnd() * (rMax - rMin),
+          phase: rnd() * Math.PI * 2,
+          speed: 0.4 + rnd() * 0.8,
+          drift: 8 + rnd() * 18,
+          offset: rnd() * 40,
+          interval: 26 + rnd() * 20,
+          restDur: 9 + rnd() * 5,
+          target: 0
+        };
+
+        // 停靠目标：活动范围内最近的花
+        var best = 0, bestDist = Infinity;
+        for (var j = 0; j < flowers.length; j++) {
+          var fl = flowers[j];
+          var d = (f.x - fl.x) * (f.x - fl.x) + (f.y - fl.y1) * (f.y - fl.y1);
+          if (d < bestDist) { bestDist = d; best = j; }
+        }
+        f.target = best;
+        fireflies.push(f);
+      }
+    }
+
+    make(0, 34, 2, 5);
+    make(1, 6, 16, 30);
+  }
+
+  function buildPetals() {
+    petals = [];
+    for (var i = 0; i < 26; i++) {
+      petals.push({
+        bx: rnd(),
+        by: 0.64 + rnd() * 0.32,
+        rx: 18 + rnd() * 55,
+        ry: 10 + rnd() * 28,
+        phase: rnd() * Math.PI * 2,
+        speed: 0.22 + rnd() * 0.38,
+        rot: rnd() * Math.PI
+      });
+    }
+  }
+
+  function buildHorizon() {
+    horizonC = document.createElement('canvas');
+    horizonC.width = W;
+    horizonC.height = H;
+    var g = horizonC.getContext('2d');
+
+    var s = 424242;
+    function hr() {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    }
+
+    for (var i = 0; i < 520; i++) {
+      var x = hr() * W;
+      var y = (0.68 + hr() * 0.16) * H;
+      var sz = 2 + hr() * 2;
+      for (var j = 0; j < 6; j++) {
+        g.fillStyle = COLORS.flowerDark;
+        g.fillRect(x + (hr() - 0.5) * 12 - sz / 2, y + (hr() - 0.5) * 7 - sz / 2, sz, sz);
+      }
+    }
+  }
+
+  // ============ 绘制 ============
+  function drawOne(g, f, time) {
+    var stemColor = f.dark ? COLORS.stemDark : COLORS.stem;
+
+    // 点击反应：抖动 + 白花渐变到血红
+    var react = time - (f.reactT === undefined ? -999 : f.reactT);
+    var shake = 0, mix = 0;
+    if (react >= 0 && react < 2.7) {
+      shake = Math.sin(react * 55) * 6 * Math.exp(-react * 5);
+      if (react < 0.3) mix = react / 0.3;
+      else if (react < 2.1) mix = 1;
+      else mix = Math.max(0, 1 - (react - 2.1) / 0.6);
+    }
+
+    var base = f.dark ? COLORS.flowerGray : COLORS.flowerWhite;
+    var petalColor = mix > 0 ? mixColor(base, COLORS.flowerRed, mix) : rgbOf(base);
+
+    var sway = Math.sin(time * f.speed + f.phase) * f.amp;
+    var x0 = f.x * W;
+    var y0 = f.y0 * H;
+    var y1 = f.y1 * H;
+    var x1 = x0 + f.dx * W + sway + shake;
+
+    if (f.hover > 0.01) {
+      x1 += Math.sin(time * 9 + f.phase) * 5 * f.hover;
+    }
+
+    stem(g, x0, y0, x1, y1, f.bend + sway * 0.4, stemColor, 4);
+
+    for (var i = 0; i < f.umbels.length; i++) {
+      var u = f.umbels[i];
+      var ex = x1 + u.ex;
+      var ey = y1 + u.ey;
+      var steps = Math.max(2, Math.round(Math.hypot(ex - x1, ey - y1) / 6));
+      for (var k = 0; k <= steps; k++) {
+        var t = k / steps;
+        dot(g, x1 + (ex - x1) * t, y1 + (ey - y1) * t, stemColor, 4);
+      }
+      for (var k = 0; k < u.petals.length; k++) {
+        dot(g, ex + u.petals[k][0], ey + u.petals[k][1], petalColor, 4);
+      }
+    }
+
+    // 花头的白色荧光
+    g.globalAlpha = 0.30;
+    g.drawImage(flySprite, x1 - 30, y1 - 30, 60, 60);
+    g.globalAlpha = 1;
+  }
+
+  function drawLayer(list, buf, time, blur, alpha) {
+    var lctx = buf.getContext('2d');
+    lctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < list.length; i++) drawOne(lctx, list[i], time);
+
+    ctx.filter = blur > 0 ? 'blur(' + blur + 'px)' : 'none';
+    ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+    ctx.drawImage(buf, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.filter = 'none';
+  }
+
+  function drawBug(x, y, t, phase, scale, resting) {
+    var wing = resting ? 0.25 : 0.3 + 0.7 * Math.abs(Math.sin(t * 11 + phase));
+    var gap = 6;
+
+    dot(ctx, x, y, 'rgb(250,255,242)', 4);
+
+    var w = gap * 1.5 * wing * scale;
+    dot(ctx, x - w, y - gap * 0.9, 'rgb(222,246,200)', 4);
+    dot(ctx, x + w, y - gap * 0.9, 'rgb(222,246,200)', 4);
+    dot(ctx, x - w * 0.85, y + gap * 0.7, 'rgb(210,240,190)', 4);
+    dot(ctx, x + w * 0.85, y + gap * 0.7, 'rgb(210,240,190)', 4);
+  }
+
+  function drawFireflies(layer, time) {
+    var landDur = 2.0;
+
+    for (var i = 0; i < fireflies.length; i++) {
+      var f = fireflies[i];
+      if (f.layer !== layer) continue;
+
+      var fl = flowers[f.target];
+      var landX = fl.x * W + fl.dx * W + Math.sin(time * fl.speed + fl.phase) * fl.amp;
+      var landY = fl.y1 * H - 4;
+
+      var flyX = f.x * W + Math.sin(time * f.speed + f.phase) * f.drift;
+      var flyY = f.y * H + Math.cos(time * f.speed * 0.8 + f.phase) * f.drift;
+
+      var cyc = (time + f.offset) % f.interval;
+      var canRest = f.y > 0.5;
+      var x, y, resting = false;
+
+      if (canRest && cyc < landDur) {
+        var k = easeInOut(cyc / landDur);
+        x = flyX + (landX - flyX) * k;
+        y = flyY + (landY - flyY) * k;
+      } else if (canRest && cyc < f.restDur) {
+        x = landX; y = landY; resting = true;
+      } else if (canRest && cyc < f.restDur + landDur) {
+        var k = easeInOut((cyc - f.restDur) / landDur);
+        x = landX + (flyX - landX) * k;
+        y = landY + (flyY - landY) * k;
+      } else {
+        x = flyX; y = flyY;
+      }
+
+      var a = resting ? 0.75 : 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(time * (0.6 + f.speed) + f.phase));
+      ctx.globalAlpha = a;
+      ctx.drawImage(flySprite, x - f.r, y - f.r, f.r * 2, f.r * 2);
+      ctx.globalAlpha = 1;
+
+      if (layer === 1) drawBug(x, y, time, f.phase, 1.5, resting);
+    }
+  }
+
+  function drawPetals(time) {
+    for (var i = 0; i < petals.length; i++) {
+      var p = petals[i];
+      var x = p.bx * W + Math.sin(time * p.speed + p.phase) * p.rx;
+      var y = p.by * H + Math.cos(time * p.speed * 0.8 + p.phase) * p.ry;
+      var a = 0.45 + 0.3 * (0.5 + 0.5 * Math.sin(time * 0.9 + p.phase));
+
+      ctx.globalAlpha = a;
+      ctx.drawImage(flySprite, x - 9, y - 9, 18, 18);
+      ctx.globalAlpha = 1;
+
+      var r = p.rot + time * 0.25;
+      var c = Math.cos(r), s = Math.sin(r);
+      dot(ctx, x + c * 3, y + s * 3, 'rgb(250,255,246)', 3);
+      dot(ctx, x - c * 3, y - s * 3, 'rgb(236,248,230)', 3);
+    }
+  }
+
+  function drawFlourish(cx, cy, scale, flip) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, flip ? -scale : scale);
+    ctx.strokeStyle = COLORS.glow + '0.42)';
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+
+    function half(dir) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(18 * dir, -16, 52 * dir, -10, 74 * dir, 4);
+      ctx.bezierCurveTo(96 * dir, 18, 74 * dir, 34, 56 * dir, 18);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(46 * dir, 8, 4.5, 0, Math.PI * 1.6);
+      ctx.stroke();
+    }
+
+    half(1);
+    half(-1);
+
+    ctx.beginPath();
+    ctx.moveTo(0, -7);
+    ctx.lineTo(6, 0);
+    ctx.lineTo(0, 7);
+    ctx.lineTo(-6, 0);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawFrame() {
+    var m = 14;
+
+    ctx.strokeStyle = COLORS.glow + '0.22)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+
+    ctx.strokeStyle = COLORS.glow + '0.10)';
+    ctx.strokeRect(m + 5, m + 5, W - (m + 5) * 2, H - (m + 5) * 2);
+
+    drawFlourish(W / 2, 30, 1, false);
+    drawFlourish(W / 2, H - 30, 1, true);
+  }
+
+  // ============ 渲染 ============
+  function layout() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W;
+    canvas.height = H;
+
+    farC = document.createElement('canvas');
+    midC = document.createElement('canvas');
+    nearC = document.createElement('canvas');
+    farC.width = midC.width = nearC.width = W;
+    farC.height = midC.height = nearC.height = H;
+
+    buildHorizon();
+    if (flowers.length === 0) {
+      buildFlowers();
+      buildFireflies();
+    }
+  }
+
+  function render(time) {
+    ctx.clearRect(0, 0, W, H);
+
+    var far = [], mid = [], near = [];
+    for (var i = 0; i < flowers.length; i++) {
+      var f = flowers[i];
+      if (f.depth === 0) far.push(f);
+      else if (f.depth === 1) mid.push(f);
+      else near.push(f);
+    }
+
+    // 中景 hover：只有鼠标移动时才拂动，静止后衰减
+    var mouseMoved = Math.hypot(mouseX - lastMouseX, mouseY - lastMouseY);
+    lastMouseX = mouseX;
+    lastMouseY = mouseY;
+    var moving = mouseMoved > 1.5;
+
+    for (var i = 0; i < mid.length; i++) {
+      var mf = mid[i];
+      var mx = mf.x * W + mf.dx * W;
+      var my = mf.y1 * H;
+      var isNear = Math.hypot(mouseX - mx, mouseY - my) < 90;
+      mf.hover += ((isNear && moving ? 1 : 0) - mf.hover) * 0.18;
+    }
+
+    // 地平线花絮
+    ctx.filter = 'blur(2.5px)';
+    ctx.drawImage(horizonC, 0, 0);
+    ctx.filter = 'none';
+
+    // 后景
+    drawLayer(far, farC, time, 1.6);
+
+    // 后景萤火
+    drawFireflies(0, time);
+
+    // 中景 / 前景
+    drawLayer(mid, midC, time, 0, 0.82);
+    drawLayer(near, nearC, time, 8);
+
+    // 前景萤火与花瓣
+    drawFireflies(1, time);
+    drawPetals(time);
+
+    // 边框
+    drawFrame();
+  }
+
+  // ============ 交互 ============
+  function bindInteractions() {
+    curtain = document.getElementById('curtain');
+
+    curtain.addEventListener('click', function () {
+      if (started) return;
+      started = true;
+      curtain.classList.add('hidden');
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    canvas.addEventListener('click', function (e) {
+      var mx = e.clientX, my = e.clientY;
+
+      // 点花
+      var best = -1, bestDist = 80;
+      for (var i = 0; i < flowers.length; i++) {
+        var f = flowers[i];
+        var d = Math.hypot(mx - (f.x * W + f.dx * W), my - (f.y1 * H));
+        if (d < bestDist) { bestDist = d; best = i; }
+      }
+      if (best >= 0) flowers[best].reactT = now;
+    });
+  }
+
+  // ============ 启动 ============
+  var t0 = 0;
+
+  function loop(ts) {
+    if (!t0) t0 = ts;
+    now = (ts - t0) / 1000;
+    render(now);
+    requestAnimationFrame(loop);
+  }
+
+  buildFlySprite();
+  buildFlowers();
+  buildFireflies();
+  buildPetals();
+  layout();
+  bindInteractions();
+
+  window.addEventListener('resize', layout);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
