@@ -1,4 +1,5 @@
-import {defineConfig, type Plugin} from 'vite'
+import {defineConfig, type Plugin, type Connect} from 'vite'
+import {existsSync, readFileSync} from 'node:fs'
 import vue from '@vitejs/plugin-vue'
 import UnoCSS from 'unocss/vite'
 import Pages from 'vite-plugin-pages'
@@ -21,6 +22,27 @@ import {VitePWA} from 'vite-plugin-pwa'
 import {SITE_CONFIG, CHANGELOG_CONFIG} from "./src/constants";
 import {createSvgIconsPlugin} from "vite-plugin-svg-icons";
 import {autoPasswordHashPlugin} from './package/vite-plugin-auto-password-hash';
+
+// Vite dev 的 SPA 回退会把 public 下的 html 也改写成 index.html。
+// 给 /embed/ 开个例外：dev 时也原样返回 public 里的静态网页，线上走静态托管不受影响。
+const serveEmbedPagesPlugin: Plugin = {
+    name: 'serve-embed-pages',
+    apply: 'serve',
+    enforce: 'pre',
+    configureServer(server) {
+        const embedRoot = resolve(server.config.publicDir, 'embed')
+        const middleware: Connect.NextHandleFunction = (req, res, next) => {
+            if (!req.url || !req.url.startsWith('/embed/')) return next()
+            let pathname: string
+            try { pathname = decodeURIComponent(req.url.split('?')[0]) } catch { return next() }
+            const filePath = resolve(server.config.publicDir, pathname.slice(1))
+            if (!filePath.startsWith(embedRoot) || !existsSync(filePath)) return next()
+            res.setHeader('Content-Type', 'text/html; charset=utf-8')
+            res.end(readFileSync(filePath))
+        }
+        server.middlewares.use(middleware)
+    },
+}
 
 export default defineConfig((config) => {
 
@@ -65,11 +87,15 @@ export default defineConfig((config) => {
             UnoCSS(),
             Icons({compiler: 'vue3', autoInstall: true}),  // 新增：自动按需加载所有 iconify-icon
             genNavPlugin(WF_BLOG_NAV_NAME,WF_BLOG_TREE_NAME,base),
+            serveEmbedPagesPlugin,
             VitePWA({
                 registerType: 'autoUpdate',
                 workbox: {
                     globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
                     maximumFileSizeToCacheInBytes: 5000000, // 5MB
+                    // 独立的静态网页（比如 reveal-demo）是直接打开的页面；
+                    // 不排除的话 SW 的 SPA 导航回退会把 index.html 顶上去，变成整个博客。
+                    navigateFallbackDenylist: [/\/embed\//],
                     // 优化缓存策略：优先缓存导航数据和文章
                     runtimeCaching: [
                         {
