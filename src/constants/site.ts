@@ -49,7 +49,7 @@ export const GISCUS_CONFIG = {
 // 太冷门的标签留在文章里，不占筛选栏。
 const hotTagsStr = getEnvVar(
   'VITE_HOT_TAGS',
-  '前端, JavaScript, Vue2, Vue3, Element, 后端, 数据结构, 踩坑记录, 浏览器 API, CSS, Node.js, webpack, 微信小程序, Auto.js, 数据库, 计算机基础, 原型与继承, 性能优化'
+  '前端, JavaScript, Vue2, Vue3, Element, 后端, 数据结构, AI绘图, 踩坑记录, 浏览器 API, CSS, Node.js, webpack, 微信小程序, Auto.js, 数据库, 计算机基础, 原型与继承, 性能优化'
 ) || ''
 // @ts-ignore
 export const HOT_TAGS = hotTagsStr.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0)

@@ -93,6 +93,8 @@ export default defineConfig((config) => {
                 workbox: {
                     globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
                     maximumFileSizeToCacheInBytes: 5000000, // 5MB
+                    // 这张图有 11.5MB，超过预缓存上限；不预缓存，线上由图片 runtimeCaching 按需缓存。
+                    globIgnores: ['**/img/2027年/1月/基于Krea2和白垩光插件生成风格化海报/6.png'],
                     // 独立的静态网页（比如 reveal-demo）是直接打开的页面；
                     // 不排除的话 SW 的 SPA 导航回退会把 index.html 顶上去，变成整个博客。
                     navigateFallbackDenylist: [/\/embed\//],
